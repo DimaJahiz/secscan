@@ -13,7 +13,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-slate?style=flat-square)](LICENSE)
 [![SecScan Pro](https://img.shields.io/badge/SecScan_Pro-%2450_One--Time-f59e0b?style=flat-square)](https://getsecscan.com)
 
-[Built for Vibe Coding](#built-for-vibe-coding--ship-fast-with-ai-without-shipping-vulnerabilities) · [Quick Start](#quick-start-cli) · [AI Agent Install](#multi-ide--ai-agent-installation) · [Live Output](#what-a-scan-looks-like) · [Free vs Pro](#community-free-vs-secscan-pro) · **[Upgrade to SecScan Pro ->](https://getsecscan.com)**
+[Built for Vibe Coding](#built-for-vibe-coding--ship-fast-with-ai-without-shipping-vulnerabilities) · [Quick Start](#quick-start-cli) · [AI Agent Install](#multi-ide--ai-agent-installation) · [Free vs Pro](#community-free-vs-secscan-pro) · [Changelog](CHANGELOG.md) · **[Upgrade to SecScan Pro ->](https://getsecscan.com)**
 
 </div>
 
