@@ -1,0 +1,238 @@
+<div align="center">
+
+# SecScan
+
+**Zero-dependency static security scanner, sanitizer-aware taint engine & AI-agent fix skill — built for Vibe Coding, AI-Assisted Development & Production Engineering Teams.**
+
+*Ship fast with Cursor, Claude Code, Antigravity, Windsurf, Bolt, Lovable, v0, and Replit without shipping vulnerabilities. Find SQLi, XSS, IDOR, SSRF, RCE, auth flaws, and leaked secrets locally in milliseconds — zero `pip install`, zero Docker, zero cloud uploads.*
+
+[![Version](https://img.shields.io/badge/version-2.14.0-0ea5e9?style=flat-square)](https://getsecscan.com)
+[![Edition](https://img.shields.io/badge/edition-Community_Free-22c55e?style=flat-square)](#community-free-vs-secscan-pro)
+[![Rules](https://img.shields.io/badge/rules-226_Free_%7C_499_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
+[![Python](https://img.shields.io/badge/python-3.8%2B_stdlib_only-3b82f6?style=flat-square)](#quick-start-cli)
+[![License: MIT](https://img.shields.io/badge/license-MIT-slate?style=flat-square)](LICENSE)
+[![SecScan Pro](https://img.shields.io/badge/SecScan_Pro-%2450_One--Time-f59e0b?style=flat-square)](https://getsecscan.com)
+
+[Built for Vibe Coding](#built-for-vibe-coding--ship-fast-with-ai-without-shipping-vulnerabilities) · [Quick Start](#quick-start-cli) · [AI Agent Install](#multi-ide--ai-agent-installation) · [Live Output](#what-a-scan-looks-like) · [Free vs Pro](#community-free-vs-secscan-pro) · **[Upgrade to SecScan Pro ->](https://getsecscan.com)**
+
+</div>
+
+---
+
+## Why SecScan?
+
+Software now ships at AI speed — whether you are vibe coding an MVP in **Cursor, Claude Code, Antigravity, Windsurf, Bolt, Lovable, v0, or Replit**, or reviewing high-velocity PRs on a production engineering team. Traditional SAST tools require Docker containers, heavy JVM/Node toolchains, cloud accounts, or per-seat SaaS subscriptions just to tell you that an endpoint has SQL injection or a Stripe key was committed to `.env`.
+
+**SecScan** runs as a single pure-Python standard-library engine that works equally well from your terminal **and** natively as an AI coding agent skill (`SKILL.md`) across **Antigravity, Claude Code, Cursor, Windsurf, and OpenAI Codex CLI**.
+
+| Principle | What It Means in Practice |
+|---|---|
+| **100% Local & Air-Gapped** | Zero telemetry, zero cloud APIs, zero external binaries. Your proprietary source code and secrets never leave your machine. |
+| **Sanitizer-Aware Taint Engine** | Goes far beyond noisy grep patterns — traces untrusted request data through assignments, concatenations, and loops while respecting casts, allow-lists, and escapers. |
+| **Human-in-the-Loop AI Fixing** | Built specifically for AI coding agents: scans read-only, verifies false positives, proposes minimal diffs backed by vetted recipes, and asks explicit approval before every single edit. |
+| **Zero Dependencies & Sub-Second Speed** | Pure Python 3.8+ stdlib with file-level superset regex prefiltering and fast-skip taint indexing. Runs cleanly anywhere Python exists. |
+| **Strict Secret Redaction** | Detected API keys, tokens, and credentials are automatically redacted (`sk_l****`) in terminal, JSON, and Markdown outputs — raw secret values are never echoed back. |
+
+---
+
+## Built for Vibe Coding — Ship Fast with AI Without Shipping Vulnerabilities
+
+AI coding assistants optimize for *"make it work right now."* That speed is a superpower — until an AI-scaffolded feature goes live with classic, exploitable bugs that pass every functional test:
+
+- **Hardcoded API keys & `.env` leaks** — Stripe, OpenAI, Anthropic, AWS, or database credentials left inside source files, client bundles, or tracked `.env` configs.
+- **SQL injection** — string-interpolated queries (`SELECT ... WHERE id = ${id}`) generated for quick CRUD routes instead of parameterized bindings.
+- **Broken auth & IDOR** — endpoints reading or mutating records straight from client-supplied IDs without ownership checks, loose token comparisons, or trusting client cookies for roles.
+- **Unsafe `innerHTML` & XSS** — unescaped template interpolation, `innerHTML` / `dangerouslySetInnerHTML`, and reflected request output wired straight into the DOM.
+- **Missing CSRF protection & rate limits** — state-changing forms, auth flows, and webhook handlers scaffolded without CSRF token checks or abuse guards.
+- **SSRF** — AI-written link previewers, webhook dispatchers, and media fetchers calling `fetch()` / `requests.get()` / `curl` on unvalidated user URLs.
+- **Insecure CORS & missing security headers** — overly permissive origins (`Access-Control-Allow-Origin: *` with credentials), cookies missing `HttpOnly`/`Secure`/`SameSite`, or exposed server/config paths.
+
+### One Offline Command: Scan -> Verify -> Fix (One Approved Diff at a Time)
+
+Export from **Bolt, Lovable, v0, or Replit** — or run right inside **Cursor, Claude Code, Antigravity, or Windsurf** — before you push or deploy:
+
+```bash
+python3 scripts/secscan.py scan . --no-host --format brief --fail-on never
+```
+
+1. **Scan in milliseconds (100% offline)** — runs sanitizer-aware taint analysis, deterministic security rules, and redacted secret scanning locally with zero cloud uploads.
+2. **Verify with zero fluff** — ranks findings by severity and confidence (`high` / `med` / `low`) and walks surrounding sanitizers, casts, and allow-lists so real bugs stand out immediately from false positives.
+3. **Fix one approved diff at a time** — whether driving the `scan-audit-fix` agent skill or running `explain`, `recipes`, and `apply`, every change is a minimal, syntax-verified diff with automatic rollback (`.secscan/backup/`) that never touches a line until you explicitly approve it.
+
+---
+
+## What's Included in Community (Free)
+
+- **226 deterministic & taint security rules** covering PHP, JavaScript/TypeScript, Python, HTML/Templates, WordPress basics, Shell, Docker, Nginx, and Apache configs ([full catalog](references/RULES-FREE.md)).
+- **3-language sanitizer-aware taint engine** (PHP, JavaScript/TypeScript, Python) tracking SQLi, Reflected/DOM XSS, LFI/RFI, Path Traversal, Command Injection, Code Injection, SSRF, Open Redirect, Deserialization, SSTI, XXE, and NoSQLi.
+- **29 secret detection rules** (20 essential provider signatures — Stripe, AWS, Google/GCP, GitHub, GitLab, OpenAI, Anthropic, Slack, Discord, Telegram, SendGrid, Mailgun, PEM keys, JWTs — plus Shannon entropy, `.env`, and DB URL credential checks).
+- **16 safe mechanical autofixes** (`apply` / `undo` / `fix`) with automatic timestamped backups under `.secscan/backup/`, syntax verification (`php -l`, `node --check`, `py_compile`), and automatic rollback on syntax error.
+- **17 vetted remediation recipes** (`explain <rule>` & `recipes [topic]`) with copy-ready secure patterns in PHP, JavaScript/Node, Python, and HTML ([recipes guide](references/fix-recipes.md)).
+- **4 clean output formats**: `brief` (token-efficient AI summary), `text`, `json`, and `md`.
+- **1 AI Agent Skill**: `scan-audit-fix` (`SKILL.md`) ready for instant drop-in across major AI IDEs and CLI agents.
+
+---
+
+## What a Scan Looks Like
+
+Running `python3 scripts/secscan.py scan . --no-host --format brief --fail-on never` on a sample web project produces compact, confidence-ranked, secret-redacted output in milliseconds:
+
+```text
+SCAN SUMMARY  secscan v2.14.0 (Community Free)  |  7 findings: HIGH=6 MED=1 LOW=0
+!! 2 possible exposed credentials -> they must be ROTATED, not just removed (never print their values)
+
+Hot files (HIGH/MED/LOW): .env (3/0/0); api/users.php (2/1/0); server.js (1/0/0)
+
+Top 7 of 7 HIGH/MED findings (sorted by severity, then confidence):
+  1. [HIGH] conf=high taint-php-xss  api/users.php:4  id=d0baee23
+       Reflected XSS: request data written to output without escaping  (CWE-79)
+       > echo '<h1>User: ' . $_GET['name'] . '</h1>'
+  2. [HIGH] conf=high taint-js-cmdi  server.js:3  id=f275752c
+       User input reaches a shell command (command injection)  (CWE-78)
+       > cp.exec('ping -c 1 ' + req.query.host, (e, out) => res.send(out))
+  3. [HIGH] conf=high cfg-unquoted-secret  .env:1  id=d20c918f
+       Secret/password stored unquoted in a config or .env file  (CWE-798)
+       > STRIPE_SECRET=sk_l****
+  4. [HIGH] conf=med  taint-php-sqli  api/users.php:3  id=b1cb1728
+       User input reaches an SQL query (SQL injection)  (CWE-89)
+       > $rows = $pdo->query("SELECT * FROM users WHERE id = $id")->fetchAll()
+  5. [HIGH] conf=med  file-sensitive  .env  id=5dd14a4e
+       .env credentials file present  (CWE-538)
+       > (file)
+  6. [HIGH] conf=med  sec-stripe-live  .env:1  id=961ca2c3
+       Stripe LIVE secret key in source  (CWE-798)
+       > STRIPE_SECRET=sk_l****
+  7. [MED] conf=low  php-idor-query  api/users.php:3  id=2902f3fd
+       Record fetched/changed by a client-supplied id with no visible ownership condition (possible IDOR)  (CWE-639)
+       > $rows = $pdo->query("SELECT * FROM users WHERE id = $id")->fetchAll();
+```
+
+---
+
+## Quick Start (CLI)
+
+Requirements: **Python 3.8+** — nothing to install.
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/DimaJahiz/secscan.git
+cd secscan
+
+# 2. Compact AI/developer scan of any repository or folder
+python3 scripts/secscan.py scan /path/to/your-project --no-host --format brief --fail-on never
+
+# 3. Export structured JSON or Markdown reports
+python3 scripts/secscan.py scan /path/to/your-project --format json --fail-on never > secscan.json
+python3 scripts/secscan.py scan /path/to/your-project --format md --fail-on never > SECURITY_REPORT.md
+
+# 4. Inspect rules, deep explanations, and secure fix recipes
+python3 scripts/secscan.py rules --cwe
+python3 scripts/secscan.py explain taint-php-sqli
+python3 scripts/secscan.py recipes sqli
+
+# 5. Preview and apply a single mechanical autofix (with automatic backup & syntax verification)
+python3 scripts/secscan.py apply <finding-id> /path/to/your-project
+python3 scripts/secscan.py apply <finding-id> /path/to/your-project --yes
+
+# 6. Roll back the last autofix session cleanly
+python3 scripts/secscan.py undo /path/to/your-project --yes
+
+# 7. Run the built-in self-test suite
+python3 scripts/selftest_free.py
+```
+
+---
+
+## Multi-IDE & AI Agent Installation
+
+SecScan ships with a clean, token-efficient `SKILL.md` right at the repository root. Clone or copy this directory into your IDE or coding agent's skills folder:
+
+| AI IDE / Coding Agent | Project-Level Skill Path | Global Skill Path |
+|---|---|---|
+| **Antigravity** | `<repo>/.agents/skills/scan-audit-fix/` | `~/.gemini/config/skills/scan-audit-fix/` |
+| **Claude Code** | `<repo>/.claude/skills/scan-audit-fix/` | `~/.claude/skills/scan-audit-fix/` |
+| **Cursor** | `<repo>/.cursor/skills/scan-audit-fix/` | `~/.cursor/skills/scan-audit-fix/` |
+| **Windsurf** | `<repo>/.windsurf/skills/scan-audit-fix/` | `~/.codeium/windsurf/skills/scan-audit-fix/` |
+| **OpenAI Codex CLI** | `<repo>/.agents/skills/scan-audit-fix/` | `~/.codex/skills/scan-audit-fix/` |
+| **Standalone CLI** | Anywhere in your repo | Invoke `scripts/secscan.py` directly |
+
+Once installed, prompt your agent naturally:
+- *"Run `scan-audit-fix` on this project and give me a security summary."*
+- *"Audit `api/` with `scan-audit-fix` and walk me through fixes one at a time."*
+- *"Explain rule `taint-php-sqli` and show me the secure recipe."*
+
+---
+
+## Project Configuration (`.secscan.json`)
+
+Place an optional `.secscan.json` in your project root (CLI flags always take precedence):
+
+```json
+{
+  "exclude": ["legacy/", "generated/"],
+  "disable": ["php-weak-hash"],
+  "severity": {
+    "js-cookie-flags": "MED"
+  },
+  "min_severity": "low",
+  "min_confidence": "med",
+  "pedantic": false
+}
+```
+
+Suppress a verified false positive inline only after review:
+- Same line: `// secscan-ignore: validated against strict allow-list`
+- Previous line: `# secscan-ignore-next`
+
+---
+
+## Community (Free) vs SecScan Pro
+
+SecScan Community is open-source (MIT) and free forever for core web SAST.
+
+For production teams, security engineers, agencies, and serious indie builders, **[SecScan Pro (Founder's Edition — $50 one-time)](https://getsecscan.com)** unlocks the complete engine, **2 dedicated Pro skills**, the **offline Local Web UI scanner**, CI/CD SARIF integration, and **weekly curated threat intelligence updates** — with **no recurring SaaS subscription**.
+
+| Capability | Community (Free) | [SecScan Pro — $50 One-Time](https://getsecscan.com) |
+|---|:---:|:---:|
+| **Detection Rules** | **226** core rules | **499** full rules (+ weekly drops) |
+| **Secrets Engine** | **29** essential rules | **63** provider signatures (2026 Cloud/AI/SaaS/Registries) + `--history` git leak scan |
+| **Taint Analysis Engine** | 3 languages (PHP, JS/TS, Python) | **6 languages** (+ Go, Java/Kotlin, C#/.NET) + **Cross-File Route-Graph Auditor** |
+| **Enterprise, Cloud/IaC, Mobile & AI Packs** | Basic syntax checks | Full Rust, Swift/iOS, C/C++, Rails, Flutter/Dart, Kotlin/Android, Terraform, K8s, OWASP LLM Top 10, GraphQL |
+| **2026 KEV, 0-Day & Supply-Chain Packs** | — | Full host/runtime CVEs (PHP2Shell, Linux kernel, glibc, Nginx, Apache, Node, Go, OpenSSH, Java, Postgres, Redis, WordPress/Drupal/Django/Laravel/Next.js) + npm/PyPI/IDE/MCP/CI worm IOCs |
+| **Report Formats** | `brief`, `text`, `json`, `md` | + **Executive Standalone HTML Report** (Score `0–100`, Grade `A+–F`, charts, print-to-PDF) & **GitHub Code Scanning SARIF 2.1.0** |
+| **Fast PR & Pre-Commit Git Diff Mode** | — | `--changed`, `--staged`, `--base-ref` (merge-base aware, exact git-index blobs) + `--write-baseline` |
+| **Multi-Scanner SARIF Triage & 3-Gate Patching** | — | `triage` (CodeQL/Semgrep/Trivy/Bandit dedupe & citation verification) + isolated 3-gate `patch-check` |
+| **Authorized Live HTTP Surface Prober (`probe`)** | — | TLS expiry, HSTS/CSP/`__Host-` cookies, CORS reflection, `OPTIONS`/`TRACE`, soft-404 canary path audit |
+| **Local Non-Destructive PoC Confirmation (`verify`)** | — | Confirms taint findings against localhost/authorized staging with proof |
+| **AI Agent Skills Included** | **1 Skill** (`scan-audit-fix` Free) | **2 Pro Skills**: `scan-audit-fix` Pro + `surface-pentest-harden` (live probing, 5-phase deep audit, Business-Logic Abuse Backlog, server hardening) |
+| **Local Scanner & Offline Web UI (`127.0.0.1`)** | CLI only | Standalone CLI + **Zero-dependency Local Web UI** bound strictly to `127.0.0.1` with one-click HTML/SARIF/JSON/MD export |
+| **CI/CD & Pre-Commit Templates** | — | Production-ready GitHub Actions SARIF workflow + Git pre-commit hook + multi-IDE installer |
+| **Weekly Threat Intelligence Updates** | Community releases | **Weekly curated CVE / KEV / supply-chain releases** via private `getsecscan.com` portal |
+| **License & Pricing** | MIT · Free Forever | Commercial Lifetime · **$50 One-Time Founder's Edition** |
+
+<div align="center">
+
+### Ready for the complete security suite?
+
+**[Get SecScan Pro (Founder's Edition — $50 One-Time) -> https://getsecscan.com](https://getsecscan.com)**
+
+*One-time payment. No subscriptions. No cloud lock-in. Weekly threat packs delivered via your private download portal.*
+
+</div>
+
+---
+
+## Verification & Self-Test
+
+Every commit in Community Edition is verified against an automated recall, precision, gating, and self-scan test suite:
+
+```bash
+python3 scripts/selftest_free.py
+```
+
+---
+
+## License & Attribution
+
+- **License**: Released under the [MIT License](LICENSE). Copyright (c) 2026 **DimaJahiz S.A.R.L.** ([dimajahiz.com](https://dimajahiz.com) · [getsecscan.com](https://getsecscan.com)).
+- **Third-Party Notices**: Zero third-party runtime dependencies. Structured audit verification principles incorporate concepts adapted from Cloudflare's `security-audit-skill` (MIT) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
