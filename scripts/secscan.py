@@ -11,7 +11,7 @@ Included in Community (Free):
   * Safe single-line autofixes with automatic backup & syntax verification (`apply`, `undo`, `fix`)
   * Output formats: brief, text, json, md
 
-Need 499 rules, 63 secret signatures, 6-language taint (Go/Java/C#), 2026 KEV/0-day threat packs,
+Need 504 rules, 63 secret signatures, 6-language taint (Go/Java/C#), 2026 KEV/0-day threat packs,
 live HTTP surface probing (`probe`), Executive HTML & GitHub Code Scanning SARIF 2.1.0 reports,
 PR git-diff scanning (`--changed`/`--staged`), SARIF `triage`, 3-gate `patch-check`, 2 AI skills,
 Local Web UI & weekly threat updates?
@@ -42,7 +42,7 @@ import time
 from pathlib import Path
 from typing import Callable, Optional
 
-VERSION = "2.14.0"
+VERSION = "2.15.0"
 EDITION = "Community Free"
 PRO_URL = "https://getsecscan.com"
 SEV_ORDER = {"HIGH": 3, "MED": 2, "LOW": 1}
@@ -1040,7 +1040,8 @@ PY_SAN = _san([
 ])
 
 # ---------------------------------------------------------------------------------- statements
-_STR_RX = re.compile(r"""(["'`])(?:\\.|(?!\1).)*\1""")
+# Linear-time unrolled-loop string regex (immune to catastrophic backtracking / ReDoS on long regex lines)
+_STR_RX = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"|\'[^\'\\]*(?:\\.[^\'\\]*)*\'|`[^`\\]*(?:\\.[^`\\]*)*`')
 
 
 def _depth(t):

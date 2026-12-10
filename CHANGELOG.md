@@ -8,6 +8,32 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.15.0] - 2026-12-10 (Pro + Community MIT)
+
+**504-Rule Milestone: MCP SDK Advisories (Python/TS/PHP), Git-Config Persistence, Essential Widgets ATO & Linear Taint Parser Fix**
+
+Crosses 504 static and taint rules in SecScan Pro with official MITRE-verified Dec 2026 advisories across Python, TypeScript, and PHP MCP SDKs, AI-agent `.git/config` hook persistence, WordPress Essential Widgets account takeover, and SaltStack path traversal — plus a linear-time taint parser fix shipped to both Pro and Community MIT editions.
+
+**Highlights:** `504 Pro Rules` · `63 Secret Signatures` · `MCP Python/TS/PHP CVEs` · `Linear-Time Taint Fix` · `226 Community MIT Rules`
+
+### MCP SDK & AI-Agent Supply-Chain Rules (Pro)
+
+- Added `mcp-python-sdk-vuln` (`CVE-2026-109527`): flags Python `mcp` `< 1.29.1` and `2.0.0a1..<2.1.0` unbounded Streamable HTTP/SSE/OAuth request bodies across `requirements*.txt`, `pyproject.toml`, `poetry.lock`, `uv.lock`, and `Pipfile.lock`.
+- Added `mcp-ts-sdk-vuln` (`CVE-2026-104850` / `CVE-2026-25536` / `CVE-2026-111767`): flags `@modelcontextprotocol/sdk` OAuth credential disclosure, cross-client data leak, and session isolation flaws across `package.json`, `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, and `bun.lock` (fixed `1.32.0` / `2.2.0`).
+- Added `mcp-php-sdk-vuln` (`CVE-2026-53965`): flags Composer `mcp/sdk` `>= 0.5.0, < 0.7.1` unbounded `HttpTransport` SSE in-memory buffer DoS.
+- Added `supply-git-config-exec` (`CVE-2026-26268` class): inspects repository `.git/config` and committed `.gitconfig` for malicious `core.hooksPath`, custom `core.fsmonitor`, shell `core.sshCommand`/`editor`/`pager`, and `!` `credential.helper` persistence.
+
+### WordPress & Infrastructure Advisories (Pro)
+
+- Expanded `wp-plugin-vulnerable` with `CVE-2026-142685` (WordPress `Essential Widgets <= 3.2.1`, fixed `3.2.2`, unauthenticated Administrator account takeover via `topic_count_scale_callback`).
+- Added `py-salt-path-traversal` (`CVE-2026-47799`): flags Salt Project `3006 < 3006.31`, `3007 < 3007.18`, and `3008 < 3008.6` directory traversal across Python manifests, Dockerfiles, and `SECSCAN_NO_HOST`-aware `salt-call --version`.
+
+### Engine Performance Fix (Pro + Community MIT)
+
+- Eliminated catastrophic regex backtracking (ReDoS) in the taint parser string stripper (`_STR_RX` / `_depth`) by switching to an unrolled-loop linear O(N) pattern — cutting scans on complex regex/long-line files from >75s hangs down to milliseconds across both SecScan Pro and SecScan Community (MIT).
+
+---
+
 ## [v2.14.0] - 2026-12-10 (Pro + Community MIT)
 
 **SecScan Pro Founder's Edition, Offline 127.0.0.1 Web Console & Community MIT Launch**
