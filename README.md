@@ -6,9 +6,9 @@
 
 *Ship fast with Cursor, Claude Code, Antigravity, Windsurf, Bolt, Lovable, v0, and Replit without shipping vulnerabilities. Find SQLi, XSS, IDOR, SSRF, RCE, auth flaws, and leaked secrets locally in milliseconds — zero `pip install`, zero Docker, zero cloud uploads.*
 
-[![Version](https://img.shields.io/badge/version-2.15.0-0ea5e9?style=flat-square)](https://getsecscan.com)
+[![Version](https://img.shields.io/badge/version-2.16.0-0ea5e9?style=flat-square)](https://getsecscan.com)
 [![Edition](https://img.shields.io/badge/edition-Community_Free-22c55e?style=flat-square)](#community-free-vs-secscan-pro)
-[![Rules](https://img.shields.io/badge/rules-226_Free_%7C_504_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
+[![Rules](https://img.shields.io/badge/rules-226_Free_%7C_571_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
 [![Python](https://img.shields.io/badge/python-3.8%2B_stdlib_only-3b82f6?style=flat-square)](#quick-start-cli)
 [![License: MIT](https://img.shields.io/badge/license-MIT-slate?style=flat-square)](LICENSE)
 [![SecScan Pro](https://img.shields.io/badge/SecScan_Pro-%2450_One--Time-f59e0b?style=flat-square)](https://getsecscan.com)
@@ -78,7 +78,7 @@ python3 scripts/secscan.py scan . --no-host --format brief --fail-on never
 Running `python3 scripts/secscan.py scan . --no-host --format brief --fail-on never` on a sample web project produces compact, confidence-ranked, secret-redacted output in milliseconds:
 
 ```text
-SCAN SUMMARY  secscan v2.15.0 (Community Free)  |  7 findings: HIGH=6 MED=1 LOW=0
+SCAN SUMMARY  secscan v2.16.0 (Community Free)  |  7 findings: HIGH=6 MED=1 LOW=0
 !! 2 possible exposed credentials -> they must be ROTATED, not just removed (never print their values)
 
 Hot files (HIGH/MED/LOW): .env (3/0/0); api/users.php (2/1/0); server.js (1/0/0)
@@ -194,7 +194,9 @@ For production teams, security engineers, agencies, and serious indie builders, 
 
 | Capability | Community (Free) | [SecScan Pro — $50 One-Time](https://getsecscan.com) |
 |---|:---:|:---:|
-| **Detection Rules** | **226** core rules | **504** full rules (+ weekly drops) |
+| **Detection Rules** | **226** core rules | **571** full rules (+ weekly drops) |
+| **Vibe-Coding BaaS, Weak Crypto & Post-Quantum (`--pqc`)** | — | **Firebase/Supabase/Next.js/Gemini Live** shield + **Weak Crypto** + **NIST IR 8547 / FIPS 203–205 `--pqc` Crypto-BOM** |
+| **Solidity Web3 & Deep IaC/CI Packs** | Basic syntax checks | **Solidity `.sol`** smart contracts, GitLab CI, CloudFormation, Helm, Terraform, K8s, Ruby, Rust, Swift, C/C++ |
 | **Secrets Engine** | **29** essential rules | **63** provider signatures (2026 Cloud/AI/SaaS/Registries) + `--history` git leak scan |
 | **Taint Analysis Engine** | 3 languages (PHP, JS/TS, Python) | **6 languages** (+ Go, Java/Kotlin, C#/.NET) + **Cross-File Route-Graph Auditor** |
 | **Enterprise, Cloud/IaC, Mobile & AI Packs** | Basic syntax checks | Full Rust, Swift/iOS, C/C++, Rails, Flutter/Dart, Kotlin/Android, Terraform, K8s, OWASP LLM Top 10, GraphQL |

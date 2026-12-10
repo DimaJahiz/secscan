@@ -3,7 +3,7 @@ name: scan-audit-fix
 description: Zero-dependency static security scanner and verified fixer (SecScan Community Edition — 226 rules, 29 secret signatures, 3-language taint). Use when asked to scan, audit, review, or fix security issues in a project, folder, or file for SQLi, XSS, LFI/path traversal, command injection, SSRF, auth flaws, or exposed credentials. Fixes apply one at a time after explicit approval.
 ---
 
-# scan-audit-fix — SecScan Community Edition (`secscan v2.15.0`)
+# scan-audit-fix — SecScan Community Edition (`secscan v2.16.0`)
 
 Scan -> verify -> fix, **one approved change at a time**. Reply in the user's language.
 

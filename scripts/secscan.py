@@ -11,10 +11,10 @@ Included in Community (Free):
   * Safe single-line autofixes with automatic backup & syntax verification (`apply`, `undo`, `fix`)
   * Output formats: brief, text, json, md
 
-Need 504 rules, 63 secret signatures, 6-language taint (Go/Java/C#), 2026 KEV/0-day threat packs,
-live HTTP surface probing (`probe`), Executive HTML & GitHub Code Scanning SARIF 2.1.0 reports,
-PR git-diff scanning (`--changed`/`--staged`), SARIF `triage`, 3-gate `patch-check`, 2 AI skills,
-Local Web UI & weekly threat updates?
+Need 571 rules, 63 secret signatures, 6-language taint (Go/Java/C#), Firebase/Supabase/Next.js/Solidity packs,
+Weak Crypto + Post-Quantum (--pqc) Crypto-BOM, 2026 KEV/0-day threat packs, live HTTP surface probing (`probe`),
+Executive HTML & GitHub Code Scanning SARIF 2.1.0 reports, PR git-diff scanning (`--changed`/`--staged`),
+SARIF `triage`, 3-gate `patch-check`, 2 AI skills, Local Web UI & weekly threat updates?
   -> SecScan Pro (Founder's Edition): https://getsecscan.com
 
 Usage:
@@ -42,7 +42,7 @@ import time
 from pathlib import Path
 from typing import Callable, Optional
 
-VERSION = "2.15.0"
+VERSION = "2.16.0"
 EDITION = "Community Free"
 PRO_URL = "https://getsecscan.com"
 SEV_ORDER = {"HIGH": 3, "MED": 2, "LOW": 1}
@@ -276,7 +276,7 @@ for _id, (_pat, _sev, _title, _cwe) in SECRET_PATTERNS.items():
 
 GENERIC_SECRET = re.compile(
     r"""(?ix)
-    (?P<name>[\w.\-]*(?:secret|token|passw(?:or)?d|passwd|pwd|(?<![a-z])pass(?![a-z])|api[_\-]?key|apikey|private[_\-]?key|auth[_\-]?key|access[_\-]?key)[\w.\-]*)
+    (?P<name>\b[\w.\-]{0,40}(?:secret|token|passw(?:or)?d|passwd|pwd|(?<![a-z])pass(?![a-z])|api[_\-]?key|apikey|private[_\-]?key|auth[_\-]?key|access[_\-]?key)[\w.\-]{0,40})
     ['"\]]?\s*(?:=>|[:=,(])\s*['"](?P<val>[^'"\s]{8,})['"]"""
 )
 
@@ -1577,7 +1577,7 @@ sink("php", "taint-php-xss", "HIGH", "Reflected XSS: request data written to out
      db=("MED", "Stored XSS candidate: database data written to output without escaping", "low"))
 sink("php", "taint-php-cmdi", "HIGH", "User input reaches a shell command (command injection)",
      _PHP_NOTM + r"(?:shell_exec|exec|system|passthru|proc_open|popen|pcntl_exec|expect_popen)\s*\(", "cmd", (0,), W_CMD, F_CMD, "CWE-78")
-_QSTR = re.compile(r"""(["'])(?:\\.|(?!\1).)*\1""")
+_QSTR = re.compile(r'"[^"\\]*(?:\\.[^"\\]*)*"|\'[^\'\\]*(?:\\.[^\'\\]*)*\'')
 sink("php", "taint-php-cmdi", "HIGH", "User input reaches a shell command (command injection)",
      r"`", "cmd", "rest", W_CMD, F_CMD, "CWE-78",
      when=lambda stmt, args, rest, ctx, env: stmt.count("`") >= 2 and "`" in _QSTR.sub('""', stmt))
@@ -2714,26 +2714,27 @@ def scan(
             continue
         key = file_key(p)
 
+        lines = text.split("\n")
+        prefilter_text = "\n".join(l for l in lines if len(l) <= MAX_LINE) if any(len(l) > MAX_LINE for l in lines) else text
+
         active_code_rules: list[Rule] = []
         active_comment_rules: list[Rule] = []
         for r, mrx in by_ext.get(key, ()):
-            if (not r.skip_path or not r.skip_path.search(rel)) and mrx.search(text):
+            if (not r.skip_path or not r.skip_path.search(rel)) and mrx.search(prefilter_text):
                 active_code_rules.append(r)
                 if r.comments:
                     active_comment_rules.append(r)
         for r, mrx in all_other:
-            if (not r.skip_path or not r.skip_path.search(rel)) and mrx.search(text):
+            if (not r.skip_path or not r.skip_path.search(rel)) and mrx.search(prefilter_text):
                 active_code_rules.append(r)
                 if r.comments:
                     active_comment_rules.append(r)
-        if all_secret_fixed and (secret_prefilter is None or secret_prefilter.search(text)):
+        if all_secret_fixed and (secret_prefilter is None or secret_prefilter.search(prefilter_text)):
             for r, mrx in all_secret_fixed:
-                if (not r.skip_path or not r.skip_path.search(rel)) and mrx.search(text):
+                if (not r.skip_path or not r.skip_path.search(rel)) and mrx.search(prefilter_text):
                     active_code_rules.append(r)
                     if r.comments:
                         active_comment_rules.append(r)
-
-        lines = text.split("\n")
 
         if active_code_rules:
             for ln, line in enumerate(lines, 1):

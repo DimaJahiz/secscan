@@ -8,6 +8,38 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.16.0] - 2026-12-11 (Pro + Community MIT)
+
+**571-Rule World-Class Expansion: Vibe-Coding BaaS, Weak Crypto & --pqc Post-Quantum Crypto-BOM, Deep Go/Java/C# Taint, IaC & Solidity**
+
+Massive 4-pack release jumping SecScan Pro from 504 to 571 static & taint rules (22 mechanical autofixes, 24 vetted fix recipes): adds Vibe-Coding BaaS auditing (Firebase firestore.rules/storage.rules, Supabase RLS/service_role, Next.js App Router/Middleware, Gemini Live API ephemeral tokens), always-on weak cryptography + opt-in `--pqc` Post-Quantum Cryptography Crypto-BOM (NIST IR 8547 / FIPS 203–205) with live TLS protocol/cipher probing & 1-click Local Web UI toggle, deep Go/Java/C# taint + GitLab CI/CloudFormation/Helm/Terraform IaC rules, Solidity (`.sol`) Web3 + Ruby/Rust/Swift/C++ hardening, and complete ReDoS elimination across both Pro and Community MIT.
+
+**Highlights:** `571 Pro Rules` · `22 Autofixes · 24 Recipes` · `--pqc Crypto-BOM` · `Firebase/Supabase/Gemini` · `Solidity + Deep Go/Java/C#` · `0 ReDoS Backtracking`
+
+### Pack 1 — Vibe-Coding BaaS, Next.js & Gemini Live API (Pro)
+
+- Added 13 Vibe-Coding BaaS rules + 3 fix recipes (`firebase-rules`, `supabase-rls`, `gemini-live-ephemeral`): audits `firestore.rules` & `storage.rules` (`allow read, write: if true`, auth-only without ownership, missing `hasOnly()` mass-assignment, `write:` create/update mismatch, unvalidated Storage upload sizes), Supabase `service_role` exposure & missing RLS, Next.js `NEXT_PUBLIC_` secret leaks / Server Actions auth / middleware bypass, and client-side Gemini Live API key exposure (enforcing server-minted ephemeral tokens).
+- Fixed ES6 shorthand detection (`new GoogleGenAI({ apiKey })`) and scoped JSON checks to deployment config manifests to guarantee zero false positives.
+
+### Pack 2 — Classic Weak Cryptography + Opt-In --pqc Post-Quantum Crypto-BOM (Pro)
+
+- Added 7 always-on weak cryptography rules (RSA `<2048` with context-aware multi-language autofix, RSA PKCS#1 v1.5 decryption/oracle, weak password KDFs `pbkdf2_hmac`/`pbkdf2Sync`/`hash_pbkdf2` <600k iterations, static/zero IVs & AES-GCM nonce reuse, `Math.random()`/`rand()` non-CSPRNG tokens, ECDSA small curves, and `ssl.PROTOCOL_TLSv1`/disabled TLS checks).
+- Added opt-in `--pqc` CLI flag, `.secscan.json` `"pqc": true`, and 1-click **Post-Quantum Crypto-BOM** toggle in the `127.0.0.1` Local Web Console: 4 inventory rules mapping RSA, ECDSA/ECDH/Ed25519, DH/DSA, and OpenSSL TLS configs against NIST IR 8547 / FIPS 203–205 (ML-KEM / ML-DSA / hybrid `X25519MLKEM768`) with the `crypto-pqc` migration recipe.
+- Upgraded `secscan.py probe` with live TLS protocol & cipher-suite auditing (flags deprecated SSLv2/3, TLS 1.0/1.1, and RC4/3DES/DES/NULL/EXPORT/CBC suites while reporting negotiated TLS 1.3 cipher suites).
+
+### Pack 3 & 4 — Deep Go/Java/C# Taint, IaC/CI, Solidity (.sol) & Multi-Lang Hardening (Pro)
+
+- Added 16 deep source-to-sink taint rules across 29 matchers in Go (SQLi, cmdi, SSRF, traversal, Gin/Echo XSS), Java/Kotlin (SQLi, ProcessBuilder, JNDI/deserialization, SSRF, XXE, traversal), and C#/.NET (SqlCommand, Process.Start, BinaryFormatter, SSRF, traversal).
+- Added 7 IaC/CI rules across GitLab CI, CloudFormation, Helm, and Terraform (with 2 mechanical autofixes) plus 8 Solidity (`.sol`) Web3 smart contract rules (reentrancy, `tx.origin`, unchecked `delegatecall`, `selfdestruct`, floating pragma autofix, uninitialized proxy, weak block randomness, unchecked `call` return) and the `solidity` fix recipe.
+- Deepened Ruby (+3: YAML/Marshal/send), Rust (+3: unsafe FFI/Command/unwrap), Swift/iOS (+3 incl. WKWebView/ObjC file access with 2 autofixes), and C/C++ (+3: unsafe `strcpy`/`gets`, `system()`, format strings).
+
+### Complete ReDoS Elimination & SARIF Alignment (Pro + Community MIT)
+
+- Eliminated all remaining catastrophic regex backtracking across BOTH SecScan Pro and SecScan Community (MIT): bounded `GENERIC_SECRET` prefixes, linearized `_QSTR`, and skipped `> MAX_LINE` lines before regex prefiltering — reducing 50 KB single-line minified files from >30s hangs down to `0.018s`.
+- Aligned SARIF 2.1.0 driver `informationUri` to `https://getsecscan.com` and verified `100%` pass across all 12 Pro selftest suites (`selftest_v216.py` + Red-Team QA) and Community MIT `selftest_free.py`.
+
+---
+
 ## [v2.15.0] - 2026-12-10 (Pro + Community MIT)
 
 **504-Rule Milestone: MCP SDK Advisories (Python/TS/PHP), Git-Config Persistence, Essential Widgets ATO & Linear Taint Parser Fix**
