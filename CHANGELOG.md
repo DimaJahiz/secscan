@@ -4,7 +4,7 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 - **Full Web Changelog & SHA-256 Verification:** https://getsecscan.com/changelog.html
 - **Weekly Pro Releases (Customer Portal):** https://getsecscan.com/download.php
-- **Upgrade to SecScan Pro ($50 One-Time):** https://getsecscan.com/#pricing
+- **Upgrade to SecScan Pro (First 100 Only: $50 One-Time + Lifetime Updates; then $100 + $29/yr update fees):** https://getsecscan.com/#pricing
 
 ---
 

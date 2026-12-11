@@ -218,7 +218,7 @@ SecScan Community is open-source (MIT) and free forever for core web SAST (`226`
 
 For production teams, security engineers, agencies, and serious indie builders, **[SecScan Pro `v2.17.0` — Founder's Edition ($50 one-time)](https://getsecscan.com/)** unlocks **two zero-dependency offline engines** (`571`-rule SAST/Taint/Crypto-BOM + **`secscan graph`**), **3 Pro AI agent skills** installed in one command (`python3 install.py --ide all`), the **offline `127.0.0.1` Local Web Console**, CI/CD SARIF integration, and **weekly curated threat intelligence updates**.
 
-> **Limited Founder's Offer (First 100 Licenses Only):** Only the **first 100 buyers** lock in **lifetime weekly rule & CVE updates** for `$50` one-time. After seat `#100`, standard Pro licenses include 12 months of updates (perpetual license to keep downloaded versions forever) with an optional paid annual update renewal (`$29/yr`).
+> **Limited Founder's Offer (First 100 Buyers Only):** Only the **first 100 buyers** get SecScan Pro for **`$50` one-time** with **lifetime weekly rule & CVE updates**. After seat `#100`, the price rises to **`$100`** (includes 12 months of updates + perpetual right to keep downloaded versions) **+ optional `$29/yr` annual update renewal fees**.
 
 <a id="pro-v217"></a>
 ### What's New in SecScan Pro `v2.17.0` — Two Offline Engines + 3 Pro AI Skills
@@ -248,16 +248,16 @@ For production teams, security engineers, agencies, and serious indie builders, 
 | **AI Agent Skills Included** | **1 Skill** (`scan-audit-fix` Free) | **3 Pro Skills** (1-command `python3 install.py --ide all`): `scan-audit-fix` Pro (`+ --pqc` & `secscan graph`) + `surface-pentest-harden` + **NEW `secure-fullstack-architect`** (`14` OWASP Top 10:2025 playbooks + `i18n_audit.py`) |
 | **Local Scanner & Offline Web Console (`127.0.0.1`)** | CLI only | Standalone CLI + **Zero-dependency `127.0.0.1` Local Web Console** with `--pqc` toggle and one-click HTML/SARIF/JSON/MD export |
 | **CI/CD & Pre-Commit Templates** | — | Production-ready GitHub Actions SARIF workflow + Git pre-commit hook + multi-IDE installer |
-| **Weekly Threat Intelligence Updates** | Community releases | **First 100 Founders: Lifetime weekly updates** (paid annual renewal `$29/yr` after seat `#100`) |
-| **License & Pricing** | MIT · Free Forever | Commercial Perpetual · **$50 One-Time (First 100 Founders)** |
+| **Weekly Threat Intelligence Updates** | Community releases | **First 100 Founders: Lifetime weekly updates** (after seat `#100`: `$100` + optional `$29/yr` update fees) |
+| **License & Pricing** | MIT · Free Forever | Commercial Perpetual · **$50 One-Time (First 100 Only)** · `$100 + $29/yr` after seat `#100` |
 
 <div align="center">
 
 ### Ready for the complete security & architecture suite?
 
-**[Claim a Founder's Edition Seat ($50 One-Time · First 100 Get Lifetime Updates) -> https://getsecscan.com/](https://getsecscan.com/)**
+**[Claim a Founder's Edition Seat ($50 One-Time · First 100 Only -> Rises to $100 + Update Fees) -> https://getsecscan.com/](https://getsecscan.com/)**
 
-*One-time payment. Perpetual commercial license. First 100 Founders lock in lifetime weekly rule & CVE packs — paid annual update renewal after seat #100.*<br>
+*First 100 buyers only: `$50` one-time with perpetual commercial license & lifetime weekly rule/CVE packs. After seat `#100`, price rises to `$100` (12 months of updates included) + optional `$29/yr` annual update renewal fees.*<br>
 *Arabic RTL portal: [getsecscan.com/ar/](https://getsecscan.com/ar/) · Creator or security educator? [Join the SecScan Creator Affiliate Program](https://getsecscan.com/affiliate.php).*
 
 </div>
