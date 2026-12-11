@@ -22,10 +22,10 @@
 <br>
 
 <a href="https://getsecscan.com/ar/#benchmarks">
-  <img src="assets/secscan-demo.gif" alt="عرض حي لإصدار SecScan Pro — فحص محلي عبر CLI، واجهة الويب المحلية 127.0.0.1، تقرير HTML تنفيذي ونتائج OWASP" width="900">
+  <img src="assets/secscan-demo-ar.gif" alt="عرض استوديو لإصدار SecScan Pro v2.17.0 بالعربية — فحص 571 قاعدة محلياً، خريطة secscan graph التفاعلية، لوحة 127.0.0.1 ونتائج OWASP" width="900">
 </a>
 
-<p dir="rtl"><em>تشغيل حقيقي غير معدَّل لإصدار <code>v2.16.0</code>: فحص CLI (<code>0.56s</code>، <code>0</code> بايت مرفوع) ← واجهة الويب المحلية <code>127.0.0.1</code> (مع خيار <code>--pqc</code>) ← تقرير HTML تنفيذي ← نتائج OWASP الموثَّقة. ويضيف إصدار <strong><code>v2.17.0</code> Pro</strong> <strong>المحرك الثاني (<code>secscan graph</code>)</strong> ومهارة <strong><code>secure-fullstack-architect</code></strong> الإضافية (3 مهارات Pro إجمالاً). <a href="https://getsecscan.com/ar/#benchmarks">شاهد العرض الكامل بدقة 720p MP4 ←</a></em></p>
+<p dir="rtl"><em>عرض استوديو لإصدار <code>v2.17.0</code>: فحص CLI محلي (<code>571</code> قاعدة في <code>0.56s</code>، <code>0</code> بايت للسحابة) ← المحرك الثاني التفاعلي (<code>secscan graph</code> لتوفير حتى <code>85%</code> من AI Tokens) ← لوحة التحكم المحلية <code>127.0.0.1</code> ← نتائج OWASP الموثّقة (<code>98.7%</code> دقة كشف و <code>0%</code> إنذارات كاذبة). <a href="https://getsecscan.com/ar/#benchmarks">شاهد العروض الكاملة بدقة 1080p بالصوت العربي ←</a></em></p>
 
 </div>
 

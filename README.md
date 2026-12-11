@@ -20,10 +20,10 @@
 <br>
 
 <a href="https://getsecscan.com/#benchmarks">
-  <img src="assets/secscan-demo.gif" alt="SecScan Pro Live Demo — Real Offline CLI Scan, 127.0.0.1 Local Web Console, Executive HTML Report & OWASP Benchmarks" width="900">
+  <img src="assets/secscan-demo.gif" alt="SecScan Pro v2.17.0 Studio Demo — Offline 571-Rule CLI Scan, Interactive secscan graph, 127.0.0.1 Local Web Console & OWASP Benchmarks" width="900">
 </a>
 
-*Real unmodified `v2.16.0` run: CLI scan (`0.56s`, `0` bytes uploaded) -> Offline `127.0.0.1` Web Console (`--pqc` toggle) -> Executive HTML Report -> Verified OWASP Benchmarks. **`v2.17.0` Pro** adds **Engine 2 (`secscan graph`)** and the bonus **`secure-fullstack-architect`** skill (`3` Pro skills total). [Watch full 720p MP4 demo ->](https://getsecscan.com/#benchmarks)*
+*`v2.17.0` Studio Demo: Offline CLI scan (`571` rules, `0.56s`, `0` bytes uploaded) -> Interactive **Engine 2 (`secscan graph`)** Attack-Surface Map (`-85%` AI Tokens) -> Offline `127.0.0.1` Local Web Console -> Verified `98.7%` OWASP Recall (`0%` FP). [Watch full 1080p narrated demos ->](https://getsecscan.com/#benchmarks)*
 
 </div>
 
