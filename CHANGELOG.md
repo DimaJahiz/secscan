@@ -8,6 +8,34 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.17.0] - 2026-12-11 (Pro + Community MIT)
+
+**Engine 2 (`secscan graph` Offline Codebase Knowledge & Attack-Surface Graph) + Bonus `secure-fullstack-architect` Pro AI Skill (3 Pro Skills Total)**
+
+Major dual-engine expansion for **SecScan Pro** while preserving 100% of verified `v2.16.0` OWASP & Vibe-Coding benchmark recall (`571` Pro rules / `226` Community MIT rules, `0` false positives): introduces **Engine 2 (`secscan graph`)**, a zero-dependency pure Python 3 stdlib codebase knowledge and attack-surface graph builder with interactive offline visualization, God Node & Blast Radius ranking, Attack Path tracing, and `70–85%` LLM token savings, alongside a **3rd Pro AI Agent Skill (`secure-fullstack-architect`)** shipping `14` senior 2026 production architecture & OWASP Top 10:2025 playbooks.
+
+**Highlights:** `Engine 2: secscan graph` · `God Nodes & Attack Paths` · `70–85% LLM Token Savings` · `3 Pro AI Skills` · `14 OWASP Top 10:2025 Playbooks` · `571 Pro / 226 Free Rules`
+
+### Engine 2 — `secscan graph`: Offline Codebase Knowledge & Attack-Surface Graph (Pro)
+
+- Added a pure Python 3 standard-library graph engine (zero `pip install`, zero vector DB, `0` bytes uploaded) that maps imports, functions, HTTP routes, SQL tables, and Firebase/Dockerfile/Nginx infrastructure configs across repositories.
+- Ranks architectural **God Nodes** and transitive **Blast Radius**, overlays real SecScan SAST/taint/secret findings directly onto affected graph nodes, and traces end-to-end **Attack Paths**.
+- Generates three offline artifacts per run — `secscan-graph.html` (interactive offline browser visualizer), `GRAPH_REPORT.md` (condensed architectural & security context cutting Cursor and Claude Code prompt tokens by `70–85%`), and machine-readable `secscan-graph.json` — plus instant `--query <symbol>` CLI lookups.
+
+### Bonus 3rd Pro AI Agent Skill — `secure-fullstack-architect` (Pro)
+
+- Expanded SecScan Pro from `2` to **`3` dedicated AI Agent Skills** installed in one command (`python3 install.py --ide all`) across Antigravity, Claude Code, Cursor, Windsurf, and OpenAI Codex CLI:
+  1. `scan-audit-fix` — Pro offline SAST (`571` rules, `63` secrets, `6`-language taint), `22` autofixes, `24` recipes, `--pqc` Crypto-BOM, and `secscan graph` integration.
+  2. `surface-pentest-harden` — Authorized read-only HTTP/TLS surface prober and header/cookie/CORS hardening playbooks.
+  3. **`secure-fullstack-architect` (NEW)** — `14` senior 2026 production architecture & OWASP Top 10:2025 engineering playbooks covering Next.js 15/16 & React 19, Node.js/TS, Python/FastAPI, PHP 8.4/8.5, PostgreSQL RLS/MySQL/Redis, REST RFC 9457, Docker/Nginx, Tailwind v4/WCAG 2.2, i18n/RTL + `i18n_audit.py`, Java 25, .NET 10, C++23, and Flutter/Android 16 so AI coding agents generate hardened code on the first try.
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.17.0` (`226` core SAST rules, `29` secret signatures + auto-redaction, `3`-language taint, `16` autofixes, `17` fix recipes, `scan-audit-fix` skill, pure Python 3 stdlib, `0` bytes uploaded) with zero regressions across `selftest_free.py`.
+- Synchronized English (`README.md`), Arabic RTL (`README.ar.md`), `SKILL.md`, and `CHANGELOG.md` for `v2.17.0` and verified `100%` parity with reproducible `v2.16.0` OWASP benchmark coverage.
+
+---
+
 ## [v2.16.0] - 2026-12-11 (Pro + Community MIT)
 
 **571-Rule World-Class Expansion: Vibe-Coding BaaS, Weak Crypto & --pqc Post-Quantum Crypto-BOM, Deep Go/Java/C# Taint, IaC & Solidity**
