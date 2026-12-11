@@ -11,9 +11,17 @@
 [![Rules](https://img.shields.io/badge/rules-226_Free_%7C_571_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
 [![Python](https://img.shields.io/badge/python-3.8%2B_stdlib_only-3b82f6?style=flat-square)](#quick-start-cli)
 [![License: MIT](https://img.shields.io/badge/license-MIT-slate?style=flat-square)](LICENSE)
-[![SecScan Pro](https://img.shields.io/badge/SecScan_Pro-%2450_One--Time-f59e0b?style=flat-square)](https://getsecscan.com)
+[![SecScan Pro](https://img.shields.io/badge/SecScan_Pro-%2450_First_100_Founders-f59e0b?style=flat-square)](https://getsecscan.com)
 
-[Built for Vibe Coding](#built-for-vibe-coding--ship-fast-with-ai-without-shipping-vulnerabilities) · [Quick Start](#quick-start-cli) · [AI Agent Install](#multi-ide--ai-agent-installation) · [Free vs Pro](#community-free-vs-secscan-pro) · [Changelog](CHANGELOG.md) · **[Upgrade to SecScan Pro ->](https://getsecscan.com)**
+[Built for Vibe Coding](#built-for-vibe-coding--ship-fast-with-ai-without-shipping-vulnerabilities) · [Benchmarks & Proof](#verified-real-world-benchmarks-owasp--vibe-coding) · [Quick Start](#quick-start-cli) · [AI Agent Install](#multi-ide--ai-agent-installation) · [Free vs Pro](#community-free-vs-secscan-pro) · [Changelog](CHANGELOG.md) · **[Claim Founder Seat ($50 · First 100 Lifetime Updates) ->](https://getsecscan.com)**
+
+<br>
+
+<a href="https://getsecscan.com/#benchmarks">
+  <img src="assets/secscan-demo.gif" alt="SecScan Pro v2.16.0 Live Demo — Real Offline CLI Scan, 127.0.0.1 Local Web Console, Executive HTML Report & OWASP Benchmarks" width="900">
+</a>
+
+*Real unmodified `v2.16.0` run: CLI scan (`0.56s`, `0` bytes uploaded) -> Offline `127.0.0.1` Web Console (`--pqc` toggle) -> Executive HTML Report -> Verified OWASP Benchmarks. [Watch full 720p MP4 demo ->](https://getsecscan.com/#benchmarks)*
 
 </div>
 
@@ -109,6 +117,20 @@ Top 7 of 7 HIGH/MED findings (sorted by severity, then confidence):
 
 ---
 
+## Verified Real-World Benchmarks (OWASP & Vibe-Coding)
+
+Don't take marketing slogans on faith — reproduce every detection below locally with zero cloud uploads ([full methodology & commands in `BENCHMARKS.md`](BENCHMARKS.md)):
+
+| Benchmark Target (Exact Commit) | Community MIT (`226` rules) | **SecScan Pro `v2.16.0` (+ `--pqc`)** | Coverage (Pro) | Pro Scan Time |
+|---|---:|---:|---|---:|
+| **OWASP DVWA** (`502ac15` · PHP · `252` files) | `237` (`104H / 126M / 7L`) | **`249`** (`111H / 127M / 11L` · `23` autofixes) | `46` rules · `32` CWEs | **`3.53s`** |
+| **OWASP Juice Shop** (`9fdb1f8` · TS/Node · `1,500` files) | `233` (`177H / 53M / 3L`) | **`298`** w/ `--pqc` (**`+65`** vs Free · `+2` PQC) | `37` rules · `29` CWEs | **`25.2s`** |
+| **OWASP WebGoat** (`6c8aa91` · Java/Spring · `1,473` files) | `453` (`369H / 67M / 17L`) | **`495`** w/ `--pqc` (**`+42`** vs Free · `+9` PQC) | `25` rules · `20` CWEs | **`14.3s`** |
+| **2026 Vibe-Coding + Crypto/Web3 Demo** (Next.js, Firebase, Supabase, Gemini Live, Go, Solidity) | `5` (`4H / 0M / 1L`) | **`23`** w/ `--pqc` (**`4.6×`** more vs Free) | `22` rules · `15` CWEs | **`0.56s`** |
+| **Hardened Production Codebases** (`getsecscan.com` PHP 8.4 Backend & Local Web UI) | `0` false positives | **`0` false positives** (default & `--pqc`) | `0` bytes uploaded | **`0.78s – 1.57s`** |
+
+---
+
 ## Quick Start (CLI)
 
 Requirements: **Python 3.8+** — nothing to install.
@@ -190,9 +212,11 @@ Suppress a verified false positive inline only after review:
 
 SecScan Community is open-source (MIT) and free forever for core web SAST.
 
-For production teams, security engineers, agencies, and serious indie builders, **[SecScan Pro (Founder's Edition — $50 one-time)](https://getsecscan.com)** unlocks the complete engine, **2 dedicated Pro skills**, the **offline Local Web UI scanner**, CI/CD SARIF integration, and **weekly curated threat intelligence updates** — with **no recurring SaaS subscription**.
+For production teams, security engineers, agencies, and serious indie builders, **[SecScan Pro — Founder's Edition ($50 one-time)](https://getsecscan.com)** unlocks the complete `571`-rule engine, **2 dedicated Pro skills**, the **offline Local Web UI scanner**, CI/CD SARIF integration, and **weekly curated threat intelligence updates**.
 
-| Capability | Community (Free) | [SecScan Pro — $50 One-Time](https://getsecscan.com) |
+> **Limited Founder's Offer (First 100 Licenses Only):** Only the **first 100 buyers** lock in **lifetime weekly rule & CVE updates** for `$50` one-time. After seat `#100`, standard Pro licenses include 12 months of updates (perpetual license to keep downloaded versions forever) with an optional paid annual update renewal (`$29/yr`).
+
+| Capability | Community (Free) | [SecScan Pro — $50 Founder's Edition](https://getsecscan.com) |
 |---|:---:|:---:|
 | **Detection Rules** | **226** core rules | **571** full rules (+ weekly drops) |
 | **Vibe-Coding BaaS, Weak Crypto & Post-Quantum (`--pqc`)** | — | **Firebase/Supabase/Next.js/Gemini Live** shield + **Weak Crypto** + **NIST IR 8547 / FIPS 203–205 `--pqc` Crypto-BOM** |
@@ -209,16 +233,16 @@ For production teams, security engineers, agencies, and serious indie builders, 
 | **AI Agent Skills Included** | **1 Skill** (`scan-audit-fix` Free) | **2 Pro Skills**: `scan-audit-fix` Pro + `surface-pentest-harden` (live probing, 5-phase deep audit, Business-Logic Abuse Backlog, server hardening) |
 | **Local Scanner & Offline Web UI (`127.0.0.1`)** | CLI only | Standalone CLI + **Zero-dependency Local Web UI** bound strictly to `127.0.0.1` with one-click HTML/SARIF/JSON/MD export |
 | **CI/CD & Pre-Commit Templates** | — | Production-ready GitHub Actions SARIF workflow + Git pre-commit hook + multi-IDE installer |
-| **Weekly Threat Intelligence Updates** | Community releases | **Weekly curated CVE / KEV / supply-chain releases** via private `getsecscan.com` portal |
-| **License & Pricing** | MIT · Free Forever | Commercial Lifetime · **$50 One-Time Founder's Edition** |
+| **Weekly Threat Intelligence Updates** | Community releases | **First 100 Founders: Lifetime weekly updates** (paid annual renewal after seat #100) |
+| **License & Pricing** | MIT · Free Forever | Commercial Perpetual · **$50 One-Time (First 100 Founders)** |
 
 <div align="center">
 
 ### Ready for the complete security suite?
 
-**[Get SecScan Pro (Founder's Edition — $50 One-Time) -> https://getsecscan.com](https://getsecscan.com)**
+**[Claim a Founder's Edition Seat ($50 One-Time · First 100 Get Lifetime Updates) -> https://getsecscan.com](https://getsecscan.com)**
 
-*One-time payment. No subscriptions. No cloud lock-in. Weekly threat packs delivered via your private download portal.*
+*One-time payment. Perpetual commercial license. First 100 Founders lock in lifetime weekly rule & CVE packs — paid annual update renewal after seat #100.*
 
 </div>
 

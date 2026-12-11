@@ -23,7 +23,7 @@ Massive 4-pack release jumping SecScan Pro from 504 to 571 static & taint rules 
 
 ### Pack 2 — Classic Weak Cryptography + Opt-In --pqc Post-Quantum Crypto-BOM (Pro)
 
-- Added 7 always-on weak cryptography rules (RSA `<2048` with context-aware multi-language autofix, RSA PKCS#1 v1.5 decryption/oracle, weak password KDFs `pbkdf2_hmac`/`pbkdf2Sync`/`hash_pbkdf2` <600k iterations, static/zero IVs & AES-GCM nonce reuse, `Math.random()`/`rand()` non-CSPRNG tokens, ECDSA small curves, and `ssl.PROTOCOL_TLSv1`/disabled TLS checks).
+- Added 7 always-on weak cryptography rules (RSA `<2048` with context-aware multi-language autofix, RSA PKCS#1 v1.5 decryption/oracle, weak password KDFs `pbkdf2_hmac`/`pbkdf2Sync`/`hash_pbkdf2` <600k iterations, static/zero IVs & AES-GCM nonce reuse, non-CSPRNG PRNG token generators across JS/PHP/Python, ECDSA small curves, and `ssl.PROTOCOL_TLSv1`/disabled TLS checks).
 - Added opt-in `--pqc` CLI flag, `.secscan.json` `"pqc": true`, and 1-click **Post-Quantum Crypto-BOM** toggle in the `127.0.0.1` Local Web Console: 4 inventory rules mapping RSA, ECDSA/ECDH/Ed25519, DH/DSA, and OpenSSL TLS configs against NIST IR 8547 / FIPS 203–205 (ML-KEM / ML-DSA / hybrid `X25519MLKEM768`) with the `crypto-pqc` migration recipe.
 - Upgraded `secscan.py probe` with live TLS protocol & cipher-suite auditing (flags deprecated SSLv2/3, TLS 1.0/1.1, and RC4/3DES/DES/NULL/EXPORT/CBC suites while reporting negotiated TLS 1.3 cipher suites).
 
