@@ -1,0 +1,334 @@
+<div align="center">
+
+# SecScan
+
+<p dir="rtl"><strong>ماسح أمني ثابت (SAST) بدون أي اعتماديات خارجية، محرك تتبّع تدفق البيانات (Taint Engine) مراعٍ للمُعقِّمات، ومهارة إصلاح لوكلاء الذكاء الاصطناعي — مصمم خصيصاً لـ Vibe Coding والتطوير المعزَّز بالذكاء الاصطناعي وفرق الهندسة الإنتاجية.</strong></p>
+
+<p dir="rtl"><em>اشحن مشاريعك بسرعة مع Cursor و Claude Code و Antigravity و Windsurf و Bolt و Lovable و v0 و Replit دون شحن ثغرات أمنية. اكتشف ثغرات SQLi و XSS و IDOR و SSRF و RCE وعيوب المصادقة والأسرار المسرَّبة محلياً في أجزاء من الثانية — بدون <code>pip install</code>، بدون Docker، وبدون رفع حرف واحد إلى السحابة.</em></p>
+
+[English](README.md) · **العربية (Arabic)**
+
+[![Version](https://img.shields.io/badge/version-2.16.0-0ea5e9?style=flat-square)](https://getsecscan.com/ar/)
+[![Edition](https://img.shields.io/badge/edition-Community_Free-22c55e?style=flat-square)](#free-vs-pro)
+[![Rules](https://img.shields.io/badge/rules-226_Free_%7C_571_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
+[![Python](https://img.shields.io/badge/python-3.8%2B_stdlib_only-3b82f6?style=flat-square)](#quick-start)
+[![License: MIT](https://img.shields.io/badge/license-MIT-slate?style=flat-square)](LICENSE)
+[![SecScan Pro](https://img.shields.io/badge/SecScan_Pro-%2450_First_100_Founders-f59e0b?style=flat-square)](https://getsecscan.com/ar/)
+
+<p dir="rtl">
+<a href="#vibe-coding">مصمم لـ Vibe Coding</a> · <a href="#benchmarks">الاختبارات والنتائج</a> · <a href="#quick-start">البدء السريع</a> · <a href="#ai-agent-install">التثبيت في أدوات الذكاء الاصطناعي</a> · <a href="#free-vs-pro">المجانية مقابل Pro</a> · <a href="CHANGELOG.md">سجل التغييرات</a> · <strong><a href="https://getsecscan.com/ar/">احجز مقعد المؤسسين ($50 · تحديثات مدى الحياة لأول 100) ←</a></strong>
+</p>
+
+<br>
+
+<a href="https://getsecscan.com/ar/#benchmarks">
+  <img src="assets/secscan-demo.gif" alt="عرض حي لإصدار SecScan Pro v2.16.0 — فحص محلي عبر CLI، واجهة الويب المحلية 127.0.0.1، تقرير HTML تنفيذي ونتائج OWASP" width="900">
+</a>
+
+<p dir="rtl"><em>تشغيل حقيقي غير معدَّل لإصدار <code>v2.16.0</code>: فحص CLI (<code>0.56s</code>، <code>0</code> بايت مرفوع) ← واجهة الويب المحلية <code>127.0.0.1</code> (مع خيار <code>--pqc</code>) ← تقرير HTML تنفيذي ← نتائج OWASP الموثَّقة. <a href="https://getsecscan.com/ar/#benchmarks">شاهد العرض الكامل بدقة 720p MP4 ←</a></em></p>
+
+</div>
+
+---
+
+<a id="why-secscan"></a>
+<div dir="rtl">
+
+## لماذا SecScan؟
+
+تُطوَّر البرمجيات اليوم بسرعة الذكاء الاصطناعي — سواء كنت تبني منتجاً أولياً بأسلوب **Vibe Coding** عبر **Cursor أو Claude Code أو Antigravity أو Windsurf أو Bolt أو Lovable أو v0 أو Replit**، أو تراجع طلبات سحب (PRs) متسارعة ضمن فريق هندسي إنتاجي. أدوات SAST التقليدية تفرض عليك حاويات Docker، وبيئات JVM/Node ثقيلة، وحسابات سحابية، أو اشتراكات شهرية لكل مطور فقط لتخبرك أن نقطة نهاية تحتوي على حقن SQL أو أن مفتاح Stripe تسرّب داخل `.env`.
+
+يعمل **SecScan** كمحرك واحد نقي مكتوب بالمكتبة القياسية لـ **Python 3** فقط (Zero-Dependency)، ليمنحك الأداء نفسه سواء من سطر الأوامر (**CLI**) أو كمهارة أصلية لوكلاء البرمجة بالذكاء الاصطناعي (**AI Agent Skill** عبر `SKILL.md`) داخل **Antigravity و Claude Code و Cursor و Windsurf و OpenAI Codex CLI**.
+
+| المبدأ | ماذا يعني ذلك عملياً؟ |
+|---|---|
+| **محلي 100% ويعمل دون إنترنت (Air-Gapped)** | صفر تتبّع (Telemetry)، صفر واجهات سحابية، صفر ملفات ثنائية خارجية. شيفرتك المصدرية وأسرارك لا تغادر جهازك أبداً. |
+| **محرك تتبّع تدفق البيانات المراعي للمُعقِّمات** | يتجاوز بكثير البحث السطحي بـ grep — يتتبّع المدخلات غير الموثوقة عبر المتغيرات والدمج والحلقات، مع احترام عمليات التحويل (Casts) والقوائم المسموحة (Allow-lists) ودوال الترميز (Escapers). |
+| **إصلاح بإشراف بشري لوكلاء الذكاء الاصطناعي** | مبني خصيصاً لوكلاء البرمجة: يفحص بوضع القراءة فقط، يتحقق من الإنذارات الكاذبة، يقترح فروقات (Diffs) دقيقة مبنية على وصفات معتمدة، ويطلب موافقتك الصريحة قبل كل تعديل. |
+| **بدون اعتماديات وبسرعة أجزاء من الثانية** | Python 3.8+ بالمكتبة القياسية فقط مع تصفية مسبقة سريعة وفهرسة ذكية للتتبّع. يعمل مباشرة أينما تتوفر Python. |
+| **إخفاء صارم للأسرار المسرَّبة** | أي مفاتيح API أو رموز وصول مكتشَفة تُحجب تلقائياً (`sk_l****`) في مخرجات الطرفية و JSON و Markdown — لا تُطبع القيم الحقيقية أبداً. |
+
+</div>
+
+---
+
+<a id="vibe-coding"></a>
+<div dir="rtl">
+
+## مصمم خصيصاً لـ Vibe Coding — اشحن بسرعة الذكاء الاصطناعي دون شحن الثغرات
+
+مساعدات البرمجة بالذكاء الاصطناعي تركز على هدف واحد: *«اجعل الميزة تعمل الآن»*. هذه السرعة ميزة خارقة — إلى أن تنتقل شيفرة مولَّدة بالذكاء الاصطناعي إلى الإنتاج وهي تحمل ثغرات كلاسيكية قابلة للاستغلال رغم نجاح جميع الاختبارات الوظيفية:
+
+- **مفاتيح API المدمجة وتسريبات `.env`** — مفاتيح Stripe أو OpenAI أو Anthropic أو AWS أو بيانات قواعد البيانات متروكة في الشيفرة المصدرية أو حزم الواجهة الأمامية أو ملفات `.env` المتتبَّعة في Git.
+- **حقن SQL (SQL Injection)** — استعلامات مبنية بدمج النصوص (`SELECT ... WHERE id = ${id}`) في نقاط CRUD السريعة بدلاً من الاستعلامات المعاملية (Parameterized Queries).
+- **عيوب المصادقة وثغرات IDOR** — نقاط نهاية تقرأ أو تعدّل السجلات مباشرة من معرّف يرسله العميل دون التحقق من الملكية، أو مقارنات رموز ضعيفة، أو الاعتماد على الكوكيز لتحديد الصلاحيات.
+- **استخدام غير آمن لـ `innerHTML` وثغرات XSS** — حقن قوالب بدون ترميز، أو `innerHTML` / `dangerouslySetInnerHTML`، أو طباعة مدخلات الطلب مباشرة في DOM.
+- **غياب حماية CSRF وحدود المعدل (Rate Limits)** — نماذج تعديل الحالة ومسارات المصادقة ومعالجات Webhooks مولَّدة دون رموز CSRF أو حماية ضد إساءة الاستخدام.
+- **ثغرات SSRF** — معاينات الروابط ومرسلات Webhooks وجالبات الوسائط التي تستدعي `fetch()` أو `requests.get()` أو `curl` على روابط مستخدم غير متحقق منها.
+- **إعدادات CORS المتساهلة وغياب ترويسات الأمان** — السماح بأصول مفتوحة (`Access-Control-Allow-Origin: *`) مع بيانات الاعتماد، أو كوكيز تفتقر إلى `HttpOnly`/`Secure`/`SameSite`، أو مسارات إعدادات مكشوفة.
+
+### أمر محلي واحد: افحص ← تحقّق ← أصلِح (تعديل واحد مُعتمد في كل مرة)
+
+بعد التصدير من **Bolt أو Lovable أو v0 أو Replit** — أو مباشرة داخل **Cursor أو Claude Code أو Antigravity أو Windsurf** — نفّذ هذا الأمر قبل الرفع أو النشر:
+
+</div>
+
+```bash
+python3 scripts/secscan.py scan . --no-host --format brief --fail-on never
+```
+
+<div dir="rtl">
+
+1. **افحص في أجزاء من الثانية (100% دون إنترنت)** — يشغّل تحليل تتبّع التدفق والقواعد الأمنية الحتمية وفحص الأسرار المخفيّة محلياً دون أي اتصال خارجي.
+2. **تحقّق بدون ضوضاء** — يرتّب النتائج حسب الخطورة ومستوى الثقة (`high` / `med` / `low`) ويراجع المعقّمات والقوائم المسموحة المحيطة لتمييز الثغرات الحقيقية فوراً.
+3. **أصلِح فرقاً واحداً مُعتمداً في كل مرة** — سواء عبر مهارة `scan-audit-fix` أو أوامر `explain` و `recipes` و `apply`، كل تعديل هو فرق مصغَّر مفحوص صياغياً مع نسخ احتياطي وتراجع تلقائي (`.secscan/backup/`) ولا يلمس أي سطر إلا بعد موافقتك الصريحة.
+
+</div>
+
+---
+
+<a id="community-included"></a>
+<div dir="rtl">
+
+## ما تتضمنه النسخة المجانية (Community — رخصة MIT)
+
+- **226 قاعدة فحص أمنية حتمية وتتبع تدفق** تغطي PHP و JavaScript/TypeScript و Python و HTML/Templates وأساسيات WordPress و Shell و Docker و Nginx و Apache ([الدليل الكامل للقواعد](references/RULES-FREE.md)).
+- **محرك تتبّع تدفق البيانات (Taint Engine) لـ 3 لغات** (PHP و JavaScript/TypeScript و Python) يراعي المعقّمات ويكشف: SQLi، و Reflected/DOM XSS، و LFI/RFI، و Path Traversal، و Command/Code Injection، و SSRF، و Open Redirect، و Deserialization، و SSTI، و XXE، و NoSQLi.
+- **29 توقيعاً وقاعدة لاكتشاف الأسرار** (20 توقيعاً لأشهر المزودين: Stripe، AWS، Google/GCP، GitHub، GitLab، OpenAI، Anthropic، Slack، Discord، Telegram، SendGrid، Mailgun، مفاتيح PEM، ورموز JWT — بالإضافة إلى تحليل إنتروبيا Shannon وفحص `.env` وروابط قواعد البيانات).
+- **16 إصلاحاً تلقائياً آمناً (Mechanical Autofixes)** عبر `apply` / `undo` / `fix` مع نسخ احتياطية مؤرَّخة في `.secscan/backup/` وفحص صحة الصياغة (`php -l`, `node --check`, `py_compile`) والتراجع التلقائي عند أي خطأ.
+- **17 وصفة إصلاح موثَّقة (Remediation Recipes)** عبر `explain <rule>` و `recipes [topic]` بأنماط آمنة جاهزة للنسخ بـ PHP و JavaScript/Node و Python و HTML ([دليل الوصفات](references/fix-recipes.md)).
+- **4 صيغ إخراج نظيفة**: `brief` (ملخص موجز موفِّر للرموز لوكلاء الذكاء الاصطناعي)، و `text`، و `json`، و `md`.
+- **مهارة وكيل ذكاء اصطناعي واحدة**: `scan-audit-fix` (`SKILL.md`) جاهزة للتثبيت الفوري في أشهر بيئات IDE ووكلاء سطر الأوامر.
+
+</div>
+
+---
+
+<a id="scan-output"></a>
+<div dir="rtl">
+
+## كيف تبدو مخرجات الفحص؟
+
+تشغيل `python3 scripts/secscan.py scan . --no-host --format brief --fail-on never` على مشروع ويب نموذجي يعطيك تقريراً مضغوطاً مرتباً حسب الخطورة والثقة مع حجب تلقائي للأسرار خلال أجزاء من الثانية:
+
+</div>
+
+```text
+SCAN SUMMARY  secscan v2.16.0 (Community Free)  |  7 findings: HIGH=6 MED=1 LOW=0
+!! 2 possible exposed credentials -> they must be ROTATED, not just removed (never print their values)
+
+Hot files (HIGH/MED/LOW): .env (3/0/0); api/users.php (2/1/0); server.js (1/0/0)
+
+Top 7 of 7 HIGH/MED findings (sorted by severity, then confidence):
+  1. [HIGH] conf=high taint-php-xss  api/users.php:4  id=d0baee23
+       Reflected XSS: request data written to output without escaping  (CWE-79)
+       > echo '<h1>User: ' . $_GET['name'] . '</h1>'
+  2. [HIGH] conf=high taint-js-cmdi  server.js:3  id=f275752c
+       User input reaches a shell command (command injection)  (CWE-78)
+       > cp.exec('ping -c 1 ' + req.query.host, (e, out) => res.send(out))
+  3. [HIGH] conf=high cfg-unquoted-secret  .env:1  id=d20c918f
+       Secret/password stored unquoted in a config or .env file  (CWE-798)
+       > STRIPE_SECRET=sk_l****
+  4. [HIGH] conf=med  taint-php-sqli  api/users.php:3  id=b1cb1728
+       User input reaches an SQL query (SQL injection)  (CWE-89)
+       > $rows = $pdo->query("SELECT * FROM users WHERE id = $id")->fetchAll()
+  5. [HIGH] conf=med  file-sensitive  .env  id=5dd14a4e
+       .env credentials file present  (CWE-538)
+       > (file)
+  6. [HIGH] conf=med  sec-stripe-live  .env:1  id=961ca2c3
+       Stripe LIVE secret key in source  (CWE-798)
+       > STRIPE_SECRET=sk_l****
+  7. [MED] conf=low  php-idor-query  api/users.php:3  id=2902f3fd
+       Record fetched/changed by a client-supplied id with no visible ownership condition (possible IDOR)  (CWE-639)
+       > $rows = $pdo->query("SELECT * FROM users WHERE id = $id")->fetchAll();
+```
+
+---
+
+<a id="benchmarks"></a>
+<div dir="rtl">
+
+## نتائج الاختبارات الحقيقية والقابلة لإعادة الإنتاج (OWASP و Vibe-Coding)
+
+لا تعتمد على شعارات تسويقية — يمكنك إعادة إنتاج كل نتيجة أدناه محلياً دون إنترنت ودون رفع أي بيانات ([المنهجية الكاملة وأوامر التحقق في `BENCHMARKS.md`](BENCHMARKS.md)):
+
+| هدف الاختبار (معرّف Commit الدقيق) | النسخة المجانية MIT (`226` قاعدة) | **SecScan Pro `v2.16.0` (مع `--pqc`)** | التغطية (Pro) | زمن فحص Pro |
+|---|---:|---:|---|---:|
+| **OWASP DVWA** (`502ac15` · PHP · `252` ملف) | `237` (`104H / 126M / 7L`) | **`249`** (`111H / 127M / 11L` · `23` إصلاحاً تلقائياً) | `46` قاعدة · `32` CWE | **`3.53s`** |
+| **OWASP Juice Shop** (`9fdb1f8` · TS/Node · `1,500` ملف) | `233` (`177H / 53M / 3L`) | **`298`** مع `--pqc` (**`+65`** عن المجانية · `+2` PQC) | `37` قاعدة · `29` CWE | **`25.2s`** |
+| **OWASP WebGoat** (`6c8aa91` · Java/Spring · `1,473` ملف) | `453` (`369H / 67M / 17L`) | **`495`** مع `--pqc` (**`+42`** عن المجانية · `+9` PQC) | `25` قاعدة · `20` CWE | **`14.3s`** |
+| **تطبيق Vibe-Coding 2026 + Crypto/Web3** (Next.js, Firebase, Supabase, Gemini Live, Go, Solidity) | `5` (`4H / 0M / 1L`) | **`23`** مع `--pqc` (**`4.6×`** أكثر من المجانية) | `22` قاعدة · `15` CWE | **`0.56s`** |
+| **قواعد كود إنتاجية محصَّنة** (`getsecscan.com` PHP 8.4 وواجهة الويب المحلية) | **`0` إنذارات كاذبة** | **`0` إنذارات كاذبة** (الافتراضي ومع `--pqc`) | `0` بايت مرفوع | **`0.78s – 1.57s`** |
+
+راجع التفاصيل الكاملة لأبرز الثغرات المكتشفة وأوامر إعادة التشغيل في [`BENCHMARKS.md`](BENCHMARKS.md).
+
+</div>
+
+---
+
+<a id="quick-start"></a>
+<div dir="rtl">
+
+## البدء السريع (CLI)
+
+المتطلب الوحيد: **Python 3.8+** — لا حاجة لتثبيت أي حزم إضافية.
+
+</div>
+
+```bash
+# 1. استنساخ المستودع
+git clone https://github.com/DimaJahiz/secscan.git
+cd secscan
+
+# 2. فحص سريع وموجز لأي مشروع أو مجلد (100% محلي)
+python3 scripts/secscan.py scan /path/to/your-project --no-host --format brief --fail-on never
+
+# 3. تصدير تقارير مهيكلة بصيغة JSON أو Markdown
+python3 scripts/secscan.py scan /path/to/your-project --format json --fail-on never > secscan.json
+python3 scripts/secscan.py scan /path/to/your-project --format md --fail-on never > SECURITY_REPORT.md
+
+# 4. استعراض القواعد والشروحات التفصيلية ووصفات الإصلاح الآمنة
+python3 scripts/secscan.py rules --cwe
+python3 scripts/secscan.py explain taint-php-sqli
+python3 scripts/secscan.py recipes sqli
+
+# 5. معاينة وتطبيق إصلاح تلقائي واحد (مع نسخ احتياطي وفحص صياغة تلقائي)
+python3 scripts/secscan.py apply <finding-id> /path/to/your-project
+python3 scripts/secscan.py apply <finding-id> /path/to/your-project --yes
+
+# 6. التراجع النظيف عن آخر جلسة إصلاح تلقائي
+python3 scripts/secscan.py undo /path/to/your-project --yes
+
+# 7. تشغيل حزمة الاختبار الذاتي المدمجة
+python3 scripts/selftest_free.py
+```
+
+---
+
+<a id="ai-agent-install"></a>
+<div dir="rtl">
+
+## التثبيت في بيئات التطوير ووكلاء الذكاء الاصطناعي
+
+يأتي SecScan مزوَّداً بملف مهارة خفيف وموفِّر للرموز (`SKILL.md`) في جذر المستودع مباشرة. انسخ المجلد أو استنسخه في مسار المهارات الخاص ببيئة التطوير أو وكيل البرمجة لديك:
+
+| بيئة IDE / وكيل الذكاء الاصطناعي | مسار المهارة على مستوى المشروع | مسار المهارة العام (Global) |
+|---|---|---|
+| **Antigravity** | `<repo>/.agents/skills/scan-audit-fix/` | `~/.gemini/config/skills/scan-audit-fix/` |
+| **Claude Code** | `<repo>/.claude/skills/scan-audit-fix/` | `~/.claude/skills/scan-audit-fix/` |
+| **Cursor** | `<repo>/.cursor/skills/scan-audit-fix/` | `~/.cursor/skills/scan-audit-fix/` |
+| **Windsurf** | `<repo>/.windsurf/skills/scan-audit-fix/` | `~/.codeium/windsurf/skills/scan-audit-fix/` |
+| **OpenAI Codex CLI** | `<repo>/.agents/skills/scan-audit-fix/` | `~/.codex/skills/scan-audit-fix/` |
+| **CLI مستقل** | أي مسار داخل مشروعك | تشغيل `scripts/secscan.py` مباشرة |
+
+بعد التثبيت، وجّه وكيلك بلغة طبيعية:
+- *«شغّل `scan-audit-fix` على هذا المشروع وأعطني ملخصاً أمنياً.»*
+- *«دقّق مجلد `api/` باستخدام `scan-audit-fix` وناقشني في الإصلاحات واحداً تلو الآخر.»*
+- *«اشرح لي القاعدة `taint-php-sqli` وأرِني وصفة الإصلاح الآمنة.»*
+
+</div>
+
+---
+
+<a id="config"></a>
+<div dir="rtl">
+
+## إعداد المشروع (`.secscan.json`)
+
+يمكنك وضع ملف اختياري `.secscan.json` في جذر مشروعك (تبقى خيارات سطر الأوامر ذات أولوية أعلى دائماً):
+
+</div>
+
+```json
+{
+  "exclude": ["legacy/", "generated/"],
+  "disable": ["php-weak-hash"],
+  "severity": {
+    "js-cookie-flags": "MED"
+  },
+  "min_severity": "low",
+  "min_confidence": "med",
+  "pedantic": false
+}
+```
+
+<div dir="rtl">
+
+لتجاهل إنذار كاذب تم التحقق منه يدوياً فقط بعد المراجعة:
+- في السطر نفسه: `// secscan-ignore: validated against strict allow-list`
+- في السطر السابق: `# secscan-ignore-next`
+
+</div>
+
+---
+
+<a id="free-vs-pro"></a>
+<div dir="rtl">
+
+## مقارنة شاملة: النسخة المجانية (MIT) مقابل SecScan Pro — إصدار المؤسسين ($50 دفعة واحدة)
+
+نسخة **SecScan Community** مفتوحة المصدر برخصة MIT ومجانية للأبد لفحص أمن تطبيقات الويب الأساسي.
+
+أما للفرق الإنتاجية ومهندسي الأمن والوكالات والمطورين المستقلين الجادين، فإن **[SecScan Pro — إصدار المؤسسين ($50 دفعة واحدة)](https://getsecscan.com/ar/)** يفتح لك المحرك الكامل بـ **`571` قاعدة**، و**مهارتَي Pro متخصصتَين**، و**واجهة الويب المحلية `127.0.0.1`** دون إنترنت، وتكامل **SARIF** لخطوط CI/CD، و**تحديثات أسبوعية** لقواعد الثغرات و CVEs.
+
+> **عرض المؤسسين المحدود (أول 100 رخصة فقط):** يحصل **أول 100 مشتري فقط** على **تحديثات أسبوعية مدى الحياة** للقواعد وثغرات CVE مقابل **`$50` دفعة واحدة** (رخصة تجارية دائمة). بعد المقعد رقم `#100`، تشمل الرخصة القياسية 12 شهراً من التحديثات (مع الاحتفاظ بالإصدارات المحمَّلة للأبد) وتجديد سنوي اختياري للتحديثات بقيمة **`$29/سنة`**.
+
+| الميزة / القدرة | النسخة المجانية (MIT) | [SecScan Pro — إصدار المؤسسين ($50)](https://getsecscan.com/ar/) |
+|---|:---:|:---:|
+| **قواعد الاكتشاف** | **226** قاعدة أساسية | **571** قاعدة كاملة (+ تحديثات أسبوعية) |
+| **حماية Vibe-Coding و BaaS والتشفير الضعيف وما بعد الكم (`--pqc`)** | — | درع **Firebase / Supabase / Next.js / Gemini Live** + كشف **التشفير الضعيف** + جرد التشفير لما بعد الكم **NIST IR 8547 / FIPS 203–205 (`--pqc` Crypto-BOM)** |
+| **حزم Solidity Web3 و IaC/CI العميقة** | فحوصات أساسية | عقود **Solidity `.sol`** الذكية، GitLab CI، CloudFormation، Helm، Terraform، Kubernetes، Ruby، Rust، Swift، C/C++ |
+| **محرك اكتشاف الأسرار** | **29** توقيعاً وقاعدة أساسية | **63** توقيع مزوِّد (2026 Cloud/AI/SaaS/Registries) + فحص تسريبات تاريخ Git (`--history`) |
+| **محرك تتبّع تدفق البيانات (Taint Engine)** | **3 لغات** (PHP و JS/TS و Python) | **6 لغات** (+ Go و Java/Kotlin و C#/.NET) + **مدقق مسارات التوجيه عبر الملفات (Cross-File Route-Graph)** |
+| **حزم المؤسسات والسحابة والموبايل والذكاء الاصطناعي** | فحوصات أساسية | تغطية كاملة لـ Rust و Swift/iOS و C/C++ و Rails و Flutter/Dart و Kotlin/Android و Terraform و K8s و OWASP LLM Top 10 و GraphQL |
+| **حزم 2026 KEV و 0-Day وسلسلة التوريد** | — | فحوصات CVEs لبيئات التشغيل (PHP2Shell، Linux kernel، glibc، Nginx، Apache، Node، Go، OpenSSH، Java، Postgres، Redis، WordPress/Drupal/Django/Laravel/Next.js) + مؤشرات هجمات سلسلة التوريد لـ npm/PyPI/IDE/MCP/CI |
+| **صيغ التقارير** | `brief`, `text`, `json`, `md` | + **تقرير HTML تنفيذي مستقل** (درجة `0–100` وتقدير `A+–F` ورسوم بيانية جاهزة لـ PDF) و **GitHub Code Scanning SARIF 2.1.0** |
+| **وضع الفروقات السريع لـ PR و Pre-Commit** | — | `--changed` و `--staged` و `--base-ref` (مراعي لـ merge-base ولقطات فهرس Git الدقيقة) + `--write-baseline` |
+| **فرز تقارير SARIF والتحقق من الرقع** | — | `triage` (إزالة التكرار والتحقق من تقارير CodeQL/Semgrep/Trivy/Bandit) + التحقق المعزول ثلاثي البوابات `patch-check` |
+| **الفاحص المباشر لسطح HTTP المصرَّح به (`probe`)** | — | صلاحية TLS، ترويسات HSTS/CSP وكوكيز `__Host-`، انعكاس CORS، طرق `OPTIONS`/`TRACE`، وتدقيق المسارات الحساسة مع كشف soft-404 |
+| **تأكيد محلي غير تخريبي للثغرات (`verify`)** | — | يؤكد نتائج التتبّع مقابل `localhost` أو بيئة Staging مصرَّح بها مع إثبات عملي |
+| **مهارات وكلاء الذكاء الاصطناعي** | **مهارة واحدة** (`scan-audit-fix` المجانية) | **مهارتان Pro**: `scan-audit-fix` Pro + `surface-pentest-harden` (فحص مباشر، تدقيق عميق من 5 مراحل، سجل إساءة منطق الأعمال، وتحصين الخوادم) |
+| **الماسح المحلي وواجهة الويب المحلية (`127.0.0.1`)** | سطر أوامر CLI فقط | سطر أوامر مستقل + **واجهة ويب محلية بدون اعتماديات مرتبطة حصراً بـ `127.0.0.1`** مع تصدير بضغطة زر إلى HTML/SARIF/JSON/MD |
+| **قوالب CI/CD و Pre-Commit** | — | سير عمل GitHub Actions لـ SARIF + Git pre-commit hook + مثبّت متعدد بيئات IDE |
+| **التحديثات الأسبوعية للاستخبارات الأمنية** | إصدارات المجتمع | **أول 100 مؤسس: تحديثات أسبوعية مدى الحياة** (تجديد سنوي اختياري `$29/سنة` بعد المقعد `#100`) |
+| **الترخيص والتسعير** | MIT · مجانية للأبد | رخصة تجارية دائمة · **$50 دفعة واحدة (أول 100 مؤسس)** |
+
+</div>
+
+<div align="center">
+
+<h3 dir="rtl">هل أنت مستعد للحزمة الأمنية الكاملة؟</h3>
+
+<p dir="rtl"><strong><a href="https://getsecscan.com/ar/">احجز مقعدك في إصدار المؤسسين ($50 دفعة واحدة · تحديثات أسبوعية مدى الحياة لأول 100 مشتري) ← https://getsecscan.com/ar/</a></strong></p>
+
+<p dir="rtl"><em>دفعة واحدة. رخصة تجارية دائمة. أول 100 مؤسس يحصلون على تحديثات أسبوعية مدى الحياة للقواعد وثغرات CVE — وبعد المقعد #100 تشمل الرخصة القياسية 12 شهراً من التحديثات مع تجديد سنوي اختياري ($29/سنة).</em><br>
+<a href="https://getsecscan.com/ar/">الموقع بالعربية (getsecscan.com/ar)</a> · <a href="https://getsecscan.com">English Site (getsecscan.com)</a></p>
+
+</div>
+
+---
+
+<a id="verification"></a>
+<div dir="rtl">
+
+## التحقق والاختبار الذاتي
+
+يُختبَر كل تعديل في النسخة المجانية تلقائياً عبر حزمة اختبار شاملة للاستدعاء والدقة وبوابات الميزات والفحص الذاتي:
+
+</div>
+
+```bash
+python3 scripts/selftest_free.py
+```
+
+---
+
+<a id="license"></a>
+<div dir="rtl">
+
+## الترخيص والإسناد
+
+- **الترخيص**: منشور بموجب [رخصة MIT](LICENSE). حقوق النشر © 2026 لشركة **DimaJahiz S.A.R.L.** ([dimajahiz.com](https://dimajahiz.com) · [getsecscan.com/ar](https://getsecscan.com/ar/) · [getsecscan.com](https://getsecscan.com)).
+- **إشعارات الطرف الثالث**: صفر اعتماديات خارجية وقت التشغيل. تستفيد مبادئ التحقق المهيكَل للتدقيق من مفاهيم مكيَّفة من مشروع Cloudflare `security-audit-skill` (برخصة MIT) — راجع [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+</div>

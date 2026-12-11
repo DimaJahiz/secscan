@@ -6,6 +6,8 @@
 
 *Ship fast with Cursor, Claude Code, Antigravity, Windsurf, Bolt, Lovable, v0, and Replit without shipping vulnerabilities. Find SQLi, XSS, IDOR, SSRF, RCE, auth flaws, and leaked secrets locally in milliseconds — zero `pip install`, zero Docker, zero cloud uploads.*
 
+**English** · [العربية (Arabic)](README.ar.md)
+
 [![Version](https://img.shields.io/badge/version-2.16.0-0ea5e9?style=flat-square)](https://getsecscan.com)
 [![Edition](https://img.shields.io/badge/edition-Community_Free-22c55e?style=flat-square)](#community-free-vs-secscan-pro)
 [![Rules](https://img.shields.io/badge/rules-226_Free_%7C_571_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
