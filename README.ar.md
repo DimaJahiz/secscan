@@ -8,24 +8,24 @@
 
 [English](README.md) · **العربية (Arabic)**
 
-[![Version](https://img.shields.io/badge/version-2.17.0-0ea5e9?style=flat-square)](https://getsecscan.com/ar/)
+[![Version](https://img.shields.io/badge/version-2.18.0-0ea5e9?style=flat-square)](https://getsecscan.com/ar/)
 [![Edition](https://img.shields.io/badge/edition-Community_Free-22c55e?style=flat-square)](#free-vs-pro)
-[![Rules](https://img.shields.io/badge/rules-226_Free_%7C_571_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
+[![Rules](https://img.shields.io/badge/rules-226_Free_%7C_582_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
 [![Python](https://img.shields.io/badge/python-3.8%2B_stdlib_only-3b82f6?style=flat-square)](#quick-start)
 [![License: MIT](https://img.shields.io/badge/license-MIT-slate?style=flat-square)](LICENSE)
 [![SecScan Pro](https://img.shields.io/badge/SecScan_Pro-%2450_First_100_Founders-f59e0b?style=flat-square)](https://getsecscan.com/ar/)
 
 <p dir="rtl">
-<a href="#vibe-coding">مصمم لـ Vibe Coding</a> · <a href="#benchmarks">الاختبارات والنتائج</a> · <a href="#quick-start">البدء السريع</a> · <a href="#ai-agent-install">التثبيت في أدوات الذكاء الاصطناعي</a> · <a href="#pro-v217">الجديد في Pro v2.17.0</a> · <a href="#free-vs-pro">المجانية مقابل Pro</a> · <a href="CHANGELOG.md">سجل التغييرات</a> · <strong><a href="https://getsecscan.com/ar/">احجز مقعد المؤسسين ($50 · تحديثات مدى الحياة لأول 100) ←</a></strong>
+<a href="#vibe-coding">مصمم لـ Vibe Coding</a> · <a href="#benchmarks">الاختبارات والنتائج</a> · <a href="#quick-start">البدء السريع</a> · <a href="#ai-agent-install">التثبيت في أدوات الذكاء الاصطناعي</a> · <a href="#pro-v218">الجديد في Pro v2.18.0</a> · <a href="#free-vs-pro">المجانية مقابل Pro</a> · <a href="CHANGELOG.md">سجل التغييرات</a> · <strong><a href="https://getsecscan.com/ar/">احجز مقعد المؤسسين ($50 · تحديثات مدى الحياة لأول 100) ←</a></strong>
 </p>
 
 <br>
 
 <a href="https://getsecscan.com/ar/#benchmarks">
-  <img src="assets/secscan-demo-ar.gif" alt="عرض استوديو لإصدار SecScan Pro v2.17.0 بالعربية — فحص 571 قاعدة محلياً، خريطة secscan graph التفاعلية، لوحة 127.0.0.1 ونتائج OWASP" width="900">
+  <img src="assets/secscan-demo-ar.gif" alt="عرض استوديو لإصدار SecScan Pro v2.18.0 بالعربية — فحص 582 قاعدة محلياً، خريطة secscan graph التفاعلية، لوحة 127.0.0.1 ونتائج OWASP" width="900">
 </a>
 
-<p dir="rtl"><em>عرض استوديو لإصدار <code>v2.17.0</code>: فحص CLI محلي (<code>571</code> قاعدة في <code>0.56s</code>، <code>0</code> بايت للسحابة) ← المحرك الثاني التفاعلي (<code>secscan graph</code> لتوفير حتى <code>85%</code> من AI Tokens) ← لوحة التحكم المحلية <code>127.0.0.1</code> ← نتائج OWASP الموثّقة (<code>98.7%</code> دقة كشف و <code>0%</code> إنذارات كاذبة). <a href="https://getsecscan.com/ar/#benchmarks">شاهد العروض الكاملة بدقة 1080p بالصوت العربي ←</a></em></p>
+<p dir="rtl"><em>عرض استوديو لإصدار <code>v2.18.0</code>: فحص CLI محلي (<code>582</code> قاعدة Pro في <code>0.56s</code>، <code>0</code> بايت للسحابة) ← المحرك الثاني التفاعلي (<code>secscan graph</code> لتوفير حتى <code>85%</code> من AI Tokens) ← لوحة التحكم المحلية <code>127.0.0.1</code> ← نتائج OWASP الموثّقة (<code>98.7%</code> دقة كشف و <code>0%</code> إنذارات كاذبة). <a href="https://getsecscan.com/ar/#benchmarks">شاهد العروض الكاملة بدقة 1080p بالصوت العربي ←</a></em></p>
 
 </div>
 
@@ -114,7 +114,7 @@ python3 scripts/secscan.py scan . --no-host --format brief --fail-on never
 </div>
 
 ```text
-SCAN SUMMARY  secscan v2.17.0 (Community Free)  |  7 findings: HIGH=6 MED=1 LOW=0
+SCAN SUMMARY  secscan v2.18.0 (Community Free)  |  7 findings: HIGH=6 MED=1 LOW=0
 !! 2 possible exposed credentials -> they must be ROTATED, not just removed (never print their values)
 
 Hot files (HIGH/MED/LOW): .env (3/0/0); api/users.php (2/1/0); server.js (1/0/0)
@@ -160,7 +160,7 @@ Top 7 of 7 HIGH/MED findings (sorted by severity, then confidence):
 | **تطبيق Vibe-Coding 2026 + Crypto/Web3** (Next.js, Firebase, Supabase, Gemini Live, Go, Solidity) | `5` (`4H / 0M / 1L`) | **`23`** مع `--pqc` (**`4.6×`** أكثر من المجانية) | `22` قاعدة · `15` CWE | **`0.56s`** |
 | **قواعد كود إنتاجية محصَّنة** (`getsecscan.com` PHP 8.4 وواجهة الويب المحلية) | **`0` إنذارات كاذبة** | **`0` إنذارات كاذبة** (الافتراضي ومع `--pqc`) | `0` بايت مرفوع | **`0.78s – 1.57s`** |
 
-> **تطابق محرك `v2.17.0`:** يحافظ إصدار `v2.17.0` على **100%** من معدلات الاكتشاف الموثَّقة في اختبارات `v2.16.0` أعلاه (مع `0` إنذارات كاذبة)، بينما يضيف في SecScan Pro **المحرك الثاني (`secscan graph`)** ومهارة **`secure-fullstack-architect`** الإضافية.
+> **تطابق محرك `v2.18.0` وتحديث قاعدة الثغرات:** يحافظ إصدار `v2.18.0` على **100%** من معدلات الاكتشاف الموثَّقة أعلاه (مع `0` إنذارات كاذبة)، ويوسّع SecScan Pro إلى **`582` قاعدة** عبر **تحديث قاعدة بيانات الثغرات (9–12 دجنبر 2026)**: Apache `h2oodwink` و NGINX (6 CVEs) و Samba و Kubernetes و OpenSSL و ثغرة IIS Path-Equivalence KEV وحملة PyPI DevGating و Pydantic AI و MetaMCP/Concord-MCP و Laravel Wave 2 و WWBN AVideo و 7 إضافات WordPress بدرجة CVSS 9.8.
 
 راجع التفاصيل الكاملة لأبرز الثغرات المكتشفة وأوامر إعادة التشغيل في [`BENCHMARKS.md`](BENCHMARKS.md).
 
@@ -267,28 +267,29 @@ python3 scripts/selftest_free.py
 <a id="free-vs-pro"></a>
 <div dir="rtl">
 
-## مقارنة شاملة: النسخة المجانية (MIT) مقابل SecScan Pro v2.17.0 — إصدار المؤسسين ($50 دفعة واحدة)
+## مقارنة شاملة: النسخة المجانية (MIT) مقابل SecScan Pro v2.18.0 — إصدار المؤسسين ($50 دفعة واحدة)
 
 نسخة **SecScan Community** مفتوحة المصدر برخصة MIT ومجانية للأبد لفحص أمن تطبيقات الويب الأساسي (`226` قاعدة، `29` توقيع أسرار مع الحجب التلقائي، تتبّع تدفق لـ `3` لغات، `16` إصلاحاً تلقائياً، `17` وصفة إصلاح، مهارة `scan-audit-fix`، مكتبة Python 3 القياسية فقط، `0` بايت مرفوع).
 
-أما للفرق الإنتاجية ومهندسي الأمن والوكالات والمطورين المستقلين الجادين، فإن **[SecScan Pro `v2.17.0` — إصدار المؤسسين ($50 دفعة واحدة)](https://getsecscan.com/ar/)** يفتح لك **محركَين محليَّين بدون اعتماديات** (محرك SAST/Taint/Crypto-BOM بـ `571` قاعدة + **محرك `secscan graph`**)، و**3 مهارات Pro لوكلاء الذكاء الاصطناعي** تُثبَّت بأمر واحد (`python3 install.py --ide all`)، و**واجهة الويب المحلية `127.0.0.1`** دون إنترنت، وتكامل **SARIF** لخطوط CI/CD، و**تحديثات أسبوعية** لقواعد الثغرات و CVEs.
+أما للفرق الإنتاجية ومهندسي الأمن والوكالات والمطورين المستقلين الجادين، فإن **[SecScan Pro `v2.18.0` — إصدار المؤسسين ($50 دفعة واحدة)](https://getsecscan.com/ar/)** يفتح لك **محركَين محليَّين بدون اعتماديات** (محرك SAST/Taint/Crypto-BOM بـ `582` قاعدة + **محرك `secscan graph`**)، و**3 مهارات Pro لوكلاء الذكاء الاصطناعي** تُثبَّت بأمر واحد (`python3 install.py --ide all`)، و**واجهة الويب المحلية `127.0.0.1`** دون إنترنت، وتكامل **SARIF** لخطوط CI/CD، و**تحديثات أسبوعية** لقواعد الثغرات و CVEs.
 
 > **عرض المؤسسين المحدود (أول 100 مشتري فقط):** يحصل **أول 100 مشتري فقط** على SecScan Pro مقابل **`$50` دفعة واحدة** مع **تحديثات أسبوعية مدى الحياة** للقواعد وثغرات CVE (رخصة تجارية دائمة). بعد المقعد رقم `#100`، يرتفع السعر إلى **`$100`** (يشمل 12 شهراً من التحديثات مع الاحتفاظ بالإصدارات المحمَّلة للأبد) **+ رسوم تجديد تحديثات سنوية اختيارية (`$29/سنة`)**.
 
-<a id="pro-v217"></a>
+<a id="pro-v218"></a>
 
-### الجديد في SecScan Pro `v2.17.0` — محركان محليان + 3 مهارات Pro لوكلاء الذكاء الاصطناعي
+### الجديد في SecScan Pro `v2.18.0` — تحديث قاعدة الثغرات (9–12 دجنبر 2026 · `582` قاعدة) + محركان محليان + 3 مهارات Pro
 
-- **المحرك الأول — SAST و Taint و Crypto-BOM دون إنترنت:** `571` قاعدة · `63` توقيع أسرار مع الحجب التلقائي · محرك تتبّع تدفق لـ `6` لغات (Python و JS/TS و PHP و Go و Java و C#) · درع Vibe-Coding BaaS (Firebase `firestore.rules`/`storage.rules` و Supabase RLS/`service_role` و Next.js App Router و Gemini Live) · كشف التشفير الضعيف + `--pqc` الاختياري لجرد التشفير لما بعد الكم (NIST IR 8547 / FIPS 203–205) · عقود Solidity وحزم IaC/CI · `22` إصلاحاً تلقائياً · `24` وصفة إصلاح · `patch-check` ثلاثي البوابات · تقارير HTML التنفيذية و SARIF 2.1.0 · واجهة الويب المحلية `127.0.0.1`.
-- **جديد — المحرك الثاني `secscan graph` (رسم المعرفة وسطح الهجوم دون إنترنت):** محرك رسوم بيانية نقي بالمكتبة القياسية لـ Python 3 بدون أي اعتماديات (بدون `pip install` وبدون قاعدة متجهات Vector DB). يرسم الواردات والدوال ومسارات HTTP وجداول SQL وإعدادات Firebase و Dockerfile و Nginx، ويصنّف **العُقد المحورية (God Nodes)** و**نطاق الانفجار المتعدي (Blast Radius)**، ويُسقط ثغرات SecScan الحقيقية مباشرة على الرسم البياني، ويتتبّع **مسارات الهجوم (Attack Paths)**، ويولّد `secscan-graph.html` (عارض تفاعلي دون إنترنت) و `GRAPH_REPORT.md` (يوفر `70–85%` من رموز LLM لـ Cursor و Claude Code) و `secscan-graph.json`، مع استعلامات فورية عبر `--query <symbol>`.
-- **جديد — 3 مهارات Pro لوكلاء الذكاء الاصطناعي (تُثبَّت بأمر واحد عبر `python3 install.py --ide all`):**
+- **جديد — تحديث قاعدة بيانات الثغرات (9–12 دجنبر 2026 · `+11` قاعدة ← `582` قاعدة Pro + `7` إضافات WordPress بدرجة CVSS 9.8):** ثغرة Apache `mod_http2` **`h2oodwink`** (`CVE-2026-137827`، مصححة في `2.4.72`)، حزمة NGINX (**6 CVEs** منها `CVE-2026-141133..141138`، مصححة في `1.30.9 / 1.31.11`)، تحديث **Samba** (`CVE-2026-120972` CVSS 9.8 / `110538` / `126983`، مصححة في `4.25.3 / 4.24.10 / 4.23.14`)، **Kubernetes و `client-go`** (`CVE-2026-124275` / `126533`، مصححة في `1.37.4 / 1.36.8 / 1.35.12`)، **OpenSSL** (`CVE-2026-120665` / `120666`، مصححة في `4.1.1 / 4.0.4 / 3.5.10`)، ثغرة Microsoft IIS Zero-Day **CISA KEV** (`CVE-2026-105519`)، حملة برمجيات خبيثة **PyPI DevGating** وملف `.pth`، تسريب **Pydantic AI** (`GHSA-h696-j8vf-685g`، `2.80.0`)، **MetaMCP / Concord-MCP** (`CVE-2026-149103 / 150263`)، **Laravel Wave 2** (`13.46.0 / 12.76.0`)، **WWBN AVideo** (`CVE-2026-145051`، `29.9.0`)، و 7 إضافات WordPress حرجة (`CartBounty`، `Icegram Collect`، `JetAppointment`، `GiveWP`، `The Events Calendar`، `Elementor Pro`، `Slider Future`).
+- **المحرك الأول — SAST و Taint و Crypto-BOM دون إنترنت:** `582` قاعدة · `63` توقيع أسرار مع الحجب التلقائي · محرك تتبّع تدفق لـ `6` لغات (Python و JS/TS و PHP و Go و Java و C#) · درع Vibe-Coding BaaS (Firebase `firestore.rules`/`storage.rules` و Supabase RLS/`service_role` و Next.js App Router و Gemini Live) · كشف التشفير الضعيف + `--pqc` الاختياري لجرد التشفير لما بعد الكم (NIST IR 8547 / FIPS 203–205) · عقود Solidity وحزم IaC/CI · `22` إصلاحاً تلقائياً · `24` وصفة إصلاح · `patch-check` ثلاثي البوابات · تقارير HTML التنفيذية و SARIF 2.1.0 · واجهة الويب المحلية `127.0.0.1`.
+- **المحرك الثاني — `secscan graph` (رسم المعرفة وسطح الهجوم دون إنترنت):** محرك رسوم بيانية نقي بالمكتبة القياسية لـ Python 3 بدون أي اعتماديات (بدون `pip install` وبدون قاعدة متجهات Vector DB). يرسم الواردات والدوال ومسارات HTTP وجداول SQL وإعدادات Firebase و Dockerfile و Nginx، ويصنّف **العُقد المحورية (God Nodes)** و**نطاق الانفجار المتعدي (Blast Radius)**، ويُسقط ثغرات SecScan الحقيقية مباشرة على الرسم البياني، ويتتبّع **مسارات الهجوم (Attack Paths)**، ويولّد `secscan-graph.html` (عارض تفاعلي دون إنترنت) و `GRAPH_REPORT.md` (يوفر `70–85%` من رموز LLM لـ Cursor و Claude Code) و `secscan-graph.json`، مع استعلامات فورية عبر `--query <symbol>`.
+- **3 مهارات Pro لوكلاء الذكاء الاصطناعي (تُثبَّت بأمر واحد عبر `python3 install.py --ide all`):**
   1. `scan-audit-fix` — النسخة الاحترافية لفحص SAST المحلي وتتبع التدفق والإصلاح التلقائي وخيار `--pqc` وتكامل `secscan graph`.
   2. `surface-pentest-harden` — مهارة الفحص المباشر المصرَّح به لسطح HTTP/TLS للقراءة فقط وتحصين الترويسات والكوكيز و CORS.
-  3. **`secure-fullstack-architect` (مهارة إضافية جديدة)** — `14` دليل هندسة إنتاجية متقدمة بمعايير 2026 و OWASP Top 10:2025 (Next.js 15/16 و React 19، Node.js/TS، Python/FastAPI، PHP 8.4/8.5، PostgreSQL RLS و MySQL و Redis، واجهات REST RFC 9457، Docker و Nginx، Tailwind v4 و WCAG 2.2، التدويل i18n/RTL مع `i18n_audit.py`، Java 25، .NET 10، C++23، Flutter و Android 16) حتى يكتب Cursor و Claude Code شيفرة محصّنة بمستوى مهندس أول من المحاولة الأولى.
+  3. **`secure-fullstack-architect` (مهارة إضافية)** — `14` دليل هندسة إنتاجية متقدمة بمعايير 2026 و OWASP Top 10:2025 (Next.js 15/16 و React 19، Node.js/TS، Python/FastAPI، PHP 8.4/8.5، PostgreSQL RLS و MySQL و Redis، واجهات REST RFC 9457، Docker و Nginx، Tailwind v4 و WCAG 2.2، التدويل i18n/RTL مع `i18n_audit.py`، Java 25، .NET 10، C++23، Flutter و Android 16) حتى يكتب Cursor و Claude Code شيفرة محصّنة بمستوى مهندس أول من المحاولة الأولى.
 
-| الميزة / القدرة | النسخة المجانية (MIT) | [SecScan Pro v2.17.0 — إصدار المؤسسين ($50)](https://getsecscan.com/ar/) |
+| الميزة / القدرة | النسخة المجانية (MIT) | [SecScan Pro v2.18.0 — إصدار المؤسسين ($50)](https://getsecscan.com/ar/) |
 |---|:---:|:---:|
-| **قواعد الاكتشاف (المحرك الأول)** | **226** قاعدة أساسية | **571** قاعدة كاملة (+ تحديثات أسبوعية) |
+| **قواعد الاكتشاف (المحرك الأول)** | **226** قاعدة أساسية | **582** قاعدة كاملة (+ تحديثات أسبوعية) |
 | **جديد: المحرك الثاني `secscan graph` (رسم المعرفة وسطح الهجوم)** | — | **محرك Python 3 قياسي بدون اعتماديات** (بدون `pip` أو Vector DB): يرسم الواردات والدوال ومسارات HTTP وجداول SQL وإعدادات Firebase/Dockerfile/Nginx، **God Nodes**، **Blast Radius**، **مسارات الهجوم (Attack Paths)**، `secscan-graph.html`، `GRAPH_REPORT.md` (**توفير `70–85%` من رموز LLM**)، `secscan-graph.json` و `--query <symbol>` |
 | **حماية Vibe-Coding و BaaS والتشفير الضعيف وما بعد الكم (`--pqc`)** | — | درع **Firebase `firestore.rules`/`storage.rules` · Supabase RLS/`service_role` · Next.js App Router · Gemini Live** + كشف **التشفير الضعيف** + جرد التشفير لما بعد الكم **NIST IR 8547 / FIPS 203–205 (`--pqc` Crypto-BOM)** |
 | **حزم Solidity Web3 و IaC/CI العميقة** | فحوصات أساسية | عقود **Solidity `.sol`** الذكية، GitLab CI، CloudFormation، Helm، Terraform، Kubernetes، Ruby، Rust، Swift، C/C++ |

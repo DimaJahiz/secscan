@@ -4,7 +4,36 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 - **Full Web Changelog & SHA-256 Verification:** https://getsecscan.com/changelog.html
 - **Weekly Pro Releases (Customer Portal):** https://getsecscan.com/download.php
-- **Upgrade to SecScan Pro (First 100 Only: $50 One-Time + Lifetime Updates; then $100 + $29/yr update fees):** https://getsecscan.com/#pricing
+- **Upgrade to SecScan Pro ($50 One-Time):** https://getsecscan.com/#pricing
+
+---
+
+## [v2.18.0] - 2026-12-12 (Pro + Community MIT)
+
+**Dec 9–12, 2026 Threat Database Update (582 Pro Rules): Apache h2oodwink, NGINX 6-CVE, Samba, Kubernetes, OpenSSL, IIS KEV, PyPI DevGating & 7 CVSS 9.8 WordPress Plugins**
+
+Curated threat-intelligence refresh expanding SecScan Pro from 571 to 582 unique static and taint rules (+11 new verified rules + 7 newly disclosed CVSS 9.8 WordPress plugins + CISA KEV updates) while preserving 100% of verified OWASP & Vibe-Coding benchmark recall and 0 false positives across all 13 Pro test suites and Community MIT (226 rules).
+
+**Highlights:** `582 Pro Rules` · `Apache h2oodwink (CVE-2026-137827)` · `NGINX 6-CVE (1.30.9 / 1.31.11)` · `Samba 10 Dec (CVSS 9.8)` · `K8s & OpenSSL Dec 2026` · `IIS CISA KEV + PyPI DevGating`
+
+### Server, Container, Cloud & Runtime CVEs (Pro)
+
+- Apache HTTP Server `mod_http2` "h2oodwink" (`host-apache-h2oodwink-rce`, `CVE-2026-137827`, CVSS 9.8): flags `2.4.17–2.4.71` when HTTP/2 + reverse-DNS directives (`HostnameLookups`, `Require host`, hostname `Allow from`) are active across Dockerfiles/compose and Linux hosts (fixed `2.4.72`; honors distro changelogs).
+- NGINX 9 Dec 6-CVE Security Update (`host-nginx-dec2026-security`, `CVE-2026-141133`, `137663`, `141128`, `141132`, `141135`, `141138`): flags `$document_root` uninitialized memory disclosure, subrequest/HTTP3 UAF, `underscores_in_headers` overflow, mp4 overflow, and TLS 1.3 keepalive crash below Stable `1.30.9` / Mainline `1.31.11`.
+- Samba 10 Dec Security Release (`host-samba-dec2026-hijack`, `CVE-2026-120972` CVSS 9.8 / `CVE-2026-110538` / `CVE-2026-126983`): SMB session reauthentication hijack, AD LDAP `@MODULES` domain takeover, and AES-128-GMAC nonce reuse (fixed `4.25.3` / `4.24.10` / `4.23.14`).
+- Kubernetes & `client-go` Dec 2026 (`k8s-dec2026-controlplane-rce`, `CVE-2026-124275` / `126533`): `kube-apiserver` / `k8s.io/client-go` CRD `jsonPath` `range` data race RCE & `kube-controller-manager` GC ServiceAccount token disclosure (fixed `1.37.4` / `1.36.8` / `1.35.12`; also flags CRD `additionalPrinterColumns` `range` triggers).
+- OpenSSL Dec 2026 Advisories (`host-openssl-dec2026-ech`, `CVE-2026-120665` ECH verification bypass / `120666` AES-SIV / `123780`): fixed `4.1.1` / `4.0.4` / `3.5.10` / `3.0.24`.
+- Microsoft IIS / ASP.NET Path Equivalence Zero-Day (`dotnet-iis-path-equiv-bypass`, `CVE-2026-105519`, CISA KEV 10 Dec 2026): detects `web.config` combining ASP.NET Forms Auth + `<authorization>` rules with Microsoft 10 Dec OOB KB remediation + mandatory reboot + `<machineKey>` rotation.
+
+### Supply Chain, AI/MCP & Web App Advisories (Pro)
+
+- PyPI "DevGating" Supply-Chain Malware (`pypi-devgating-malware`): detects all 8 paired malicious packages across Python dependency manifests/lockfiles plus orphaned `py_abi2-log.pth` persistence hooks.
+- Pydantic AI & MCP Ecosystem (`ai-pydantic-ai-mcp-leak`, `mcp-ecosystem-dec2026-vuln`): flags `pydantic-ai`/`pydantic-ai-slim` `2.57.0–2.79.0` MCP Apps credential leak (`GHSA-h696-j8vf-685g`, fixed `2.80.0`), MetaMCP `<= 2.4.22` cross-tenant tool IDOR (`CVE-2026-149103`), and `concord-mcp` `0.3.0..<0.7.2` E2EE downgrade (`CVE-2026-150263`, fixed `0.7.2`).
+- Laravel Wave 2, WWBN AVideo & 7 WordPress CVSS 9.8 Plugins: added `php-laravel-dec2026-batch2` (`CVE-2026-142626`, fixed `13.46.0` / `12.76.0`), `php-avideo-auth-bypass` (`CVE-2026-145051`, fixed `29.9.0`), 7 WordPress CVSS 9.8 plugins (`CartBounty < 8.12`, `Icegram Collect < 1.3.23`, `JetAppointment <= 2.5.3`, `GiveWP < 4.20.0`, `The Events Calendar <= 6.17.3`, `Elementor Pro <= 4.2.1`, `Slider Future <= 1.0.5`), and TeamCity `CVE-2026-136858` CISA KEV update.
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.18.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
 
 ---
 
@@ -12,27 +41,23 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 **Engine 2 (`secscan graph` Offline Codebase Knowledge & Attack-Surface Graph) + Bonus `secure-fullstack-architect` Pro AI Skill (3 Pro Skills Total)**
 
-Major dual-engine expansion for **SecScan Pro** while preserving 100% of verified `v2.16.0` OWASP & Vibe-Coding benchmark recall (`571` Pro rules / `226` Community MIT rules, `0` false positives): introduces **Engine 2 (`secscan graph`)**, a zero-dependency pure Python 3 stdlib codebase knowledge and attack-surface graph builder with interactive offline visualization, God Node & Blast Radius ranking, Attack Path tracing, and `70–85%` LLM token savings, alongside a **3rd Pro AI Agent Skill (`secure-fullstack-architect`)** shipping `14` senior 2026 production architecture & OWASP Top 10:2025 playbooks.
+Major dual-engine expansion for SecScan Pro while preserving 100% of verified v2.16.0 OWASP & Vibe-Coding benchmark recall (571 Pro rules / 226 Community MIT rules, 0 false positives): introduces Engine 2 (`secscan graph`), a zero-dependency pure Python 3 stdlib codebase knowledge and attack-surface graph builder with interactive offline visualization, God Node & Blast Radius ranking, Attack Path tracing, and 70–85% LLM token savings, alongside a 3rd Pro AI Agent Skill (`secure-fullstack-architect`) shipping 14 senior 2026 production architecture & OWASP Top 10:2025 playbooks.
 
 **Highlights:** `Engine 2: secscan graph` · `God Nodes & Attack Paths` · `70–85% LLM Token Savings` · `3 Pro AI Skills` · `14 OWASP Top 10:2025 Playbooks` · `571 Pro / 226 Free Rules`
 
-### Engine 2 — `secscan graph`: Offline Codebase Knowledge & Attack-Surface Graph (Pro)
+### Engine 2 — secscan graph: Offline Codebase Knowledge & Attack-Surface Graph (Pro)
 
 - Added a pure Python 3 standard-library graph engine (zero `pip install`, zero vector DB, `0` bytes uploaded) that maps imports, functions, HTTP routes, SQL tables, and Firebase/Dockerfile/Nginx infrastructure configs across repositories.
-- Ranks architectural **God Nodes** and transitive **Blast Radius**, overlays real SecScan SAST/taint/secret findings directly onto affected graph nodes, and traces end-to-end **Attack Paths**.
-- Generates three offline artifacts per run — `secscan-graph.html` (interactive offline browser visualizer), `GRAPH_REPORT.md` (condensed architectural & security context cutting Cursor and Claude Code prompt tokens by `70–85%`), and machine-readable `secscan-graph.json` — plus instant `--query <symbol>` CLI lookups.
+- Ranks architectural God Nodes and transitive Blast Radius, overlays real SecScan SAST/taint/secret findings directly onto affected graph nodes, and traces end-to-end Attack Paths.
+- Generates three offline artifacts per run — `secscan-graph.html` (interactive offline browser visualizer), `GRAPH_REPORT.md` (condensed architectural & security context cutting Cursor and Claude Code prompt tokens by `70–85%`), and machine-readable `secscan-graph.json` — plus instant `--query <symbol>` CLI lookups and a 1-click Codebase Graph tab in the `127.0.0.1` Local Web Console.
 
-### Bonus 3rd Pro AI Agent Skill — `secure-fullstack-architect` (Pro)
+### Bonus 3rd Pro AI Agent Skill — secure-fullstack-architect (Pro)
 
-- Expanded SecScan Pro from `2` to **`3` dedicated AI Agent Skills** installed in one command (`python3 install.py --ide all`) across Antigravity, Claude Code, Cursor, Windsurf, and OpenAI Codex CLI:
-  1. `scan-audit-fix` — Pro offline SAST (`571` rules, `63` secrets, `6`-language taint), `22` autofixes, `24` recipes, `--pqc` Crypto-BOM, and `secscan graph` integration.
-  2. `surface-pentest-harden` — Authorized read-only HTTP/TLS surface prober and header/cookie/CORS hardening playbooks.
-  3. **`secure-fullstack-architect` (NEW)** — `14` senior 2026 production architecture & OWASP Top 10:2025 engineering playbooks covering Next.js 15/16 & React 19, Node.js/TS, Python/FastAPI, PHP 8.4/8.5, PostgreSQL RLS/MySQL/Redis, REST RFC 9457, Docker/Nginx, Tailwind v4/WCAG 2.2, i18n/RTL + `i18n_audit.py`, Java 25, .NET 10, C++23, and Flutter/Android 16 so AI coding agents generate hardened code on the first try.
+- Expanded SecScan Pro from `2` to `3` dedicated AI Agent Skills installed in one command (`python3 install.py --ide all`) across Antigravity, Claude Code, Cursor, Windsurf, and OpenAI Codex CLI: `scan-audit-fix`, `surface-pentest-harden`, and `secure-fullstack-architect` (`14` senior 2026 OWASP Top 10:2025 playbooks + zero-dependency `i18n_audit.py` CI gate).
 
 ### Community Edition (MIT) & Bilingual Docs Sync
 
-- Bumped SecScan Community (MIT) to `v2.17.0` (`226` core SAST rules, `29` secret signatures + auto-redaction, `3`-language taint, `16` autofixes, `17` fix recipes, `scan-audit-fix` skill, pure Python 3 stdlib, `0` bytes uploaded) with zero regressions across `selftest_free.py`.
-- Synchronized English (`README.md`), Arabic RTL (`README.ar.md`), `SKILL.md`, and `CHANGELOG.md` for `v2.17.0` and verified `100%` parity with reproducible `v2.16.0` OWASP benchmark coverage.
+- Bumped SecScan Community (MIT) to `v2.17.0` (`226` core SAST rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` fix recipes) and added 1080p Studio Motion EN/AR demo GIFs.
 
 ---
 

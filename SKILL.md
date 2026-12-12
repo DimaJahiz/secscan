@@ -3,7 +3,7 @@ name: scan-audit-fix
 description: Zero-dependency static security scanner and verified fixer (SecScan Community Edition — 226 rules, 29 secret signatures, 3-language taint). Use when asked to scan, audit, review, or fix security issues in a project, folder, or file for SQLi, XSS, LFI/path traversal, command injection, SSRF, auth flaws, or exposed credentials. Fixes apply one at a time after explicit approval.
 ---
 
-# scan-audit-fix — SecScan Community Edition (`secscan v2.17.0`)
+# scan-audit-fix — SecScan Community Edition (`secscan v2.18.0`)
 
 Scan -> verify -> fix, **one approved change at a time**. Reply in the user's language.
 
@@ -66,7 +66,7 @@ End with a concise summary table (**applied / skipped / pending**) plus required
 
 - **226 static & taint rules**: 3-language sanitizer-aware taint engine (PHP, JavaScript/TypeScript, Python), 29 secret signatures & entropy checks with auto-redaction, classic & modern web flaws (SQLi, XSS, LFI/RFI, command injection, SSRF, open redirect, deserialization, SSTI, XXE, NoSQLi, auth/session/CSRF, WordPress basics, Docker, Nginx/Apache), 16 mechanical autofixes, and 17 vetted fix recipes.
 - References: `references/RULES-FREE.md` · `references/fix-recipes.md`
-- Need **571 rules**, **63 secret signatures**, **6-language taint** (Python, JS/TS, PHP, Go, Java, C#), Vibe-Coding BaaS Shield (Firebase/Supabase/Next.js/Gemini Live), weak crypto + opt-in **`--pqc` Post-Quantum Crypto-BOM** (NIST IR 8547 / FIPS 203–205), Solidity & IaC/CI packs, `22` autofixes & `24` recipes, **Engine 2 (`secscan graph` offline codebase knowledge & attack-surface graph)**, Executive HTML & GitHub SARIF 2.1.0 reports, `--changed`/`--staged`/`--write-baseline`, `triage`, 3-gate `patch-check`, live HTTP/TLS `probe`, local `verify`, **3 Pro AI skills** (`scan-audit-fix` Pro, `surface-pentest-harden`, `secure-fullstack-architect`), offline `127.0.0.1` Local Web Console, and weekly threat updates? See **SecScan Pro** (**First 100 buyers only:** `$50` one-time + lifetime weekly updates; rises to **`$100` + `$29/yr` update fees** after seat `#100`) at `https://getsecscan.com/`.
+- Need **582 rules**, **63 secret signatures**, **6-language taint** (Python, JS/TS, PHP, Go, Java, C#), Vibe-Coding BaaS Shield (Firebase/Supabase/Next.js/Gemini Live), weak crypto + opt-in **`--pqc` Post-Quantum Crypto-BOM** (NIST IR 8547 / FIPS 203–205), Solidity & IaC/CI packs, `22` autofixes & `24` recipes, **Engine 2 (`secscan graph` offline codebase knowledge & attack-surface graph)**, Executive HTML & GitHub SARIF 2.1.0 reports, `--changed`/`--staged`/`--write-baseline`, `triage`, 3-gate `patch-check`, live HTTP/TLS `probe`, local `verify`, **3 Pro AI skills** (`scan-audit-fix` Pro, `surface-pentest-harden`, `secure-fullstack-architect`), offline `127.0.0.1` Local Web Console, and weekly threat updates? See **SecScan Pro** (**First 100 buyers only:** `$50` one-time + lifetime weekly updates; rises to **`$100` + `$29/yr` update fees** after seat `#100`) at `https://getsecscan.com/`.
 
 ## Secrets & Hard Limits
 

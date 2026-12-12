@@ -11,7 +11,7 @@ Included in Community (Free):
   * Safe single-line autofixes with automatic backup & syntax verification (`apply`, `undo`, `fix`)
   * Output formats: brief, text, json, md
 
-Need 571 rules, 63 secret signatures, 6-language taint (Go/Java/C#), Firebase/Supabase/Next.js/Solidity packs,
+Need 582 rules, 63 secret signatures, 6-language taint (Go/Java/C#), Firebase/Supabase/Next.js/Solidity packs,
 Weak Crypto + Post-Quantum (--pqc) Crypto-BOM, 2026 KEV/0-day threat packs, Engine 2 (`secscan graph` offline
 codebase knowledge & attack-surface graph), live HTTP/TLS surface probing (`probe`), Executive HTML & GitHub
 Code Scanning SARIF 2.1.0 reports, PR git-diff scanning (`--changed`/`--staged`), SARIF `triage`, 3-gate
@@ -44,7 +44,7 @@ import time
 from pathlib import Path
 from typing import Callable, Optional
 
-VERSION = "2.17.0"
+VERSION = "2.18.0"
 EDITION = "Community Free"
 PRO_URL = "https://getsecscan.com"
 SEV_ORDER = {"HIGH": 3, "MED": 2, "LOW": 1}
@@ -3201,7 +3201,7 @@ def _pro_required(feature: str, detail: str = "") -> int:
     print(
         f"SecScan Pro feature required: {desc}\n"
         f"Community (Free) includes core static SAST, 3-language taint, core secrets & safe autofixes.\n"
-        f"Upgrade to SecScan Pro (571 rules, 63 secret signatures, secscan graph, --pqc Crypto-BOM, live HTTP probing,\n"
+        f"Upgrade to SecScan Pro (582 rules, 63 secret signatures, secscan graph, --pqc Crypto-BOM, live HTTP probing,\n"
         f"HTML/SARIF reports, Local Web Console, 3 Pro AI skills & weekly threat updates): {PRO_URL}",
         file=sys.stderr,
     )
@@ -3246,7 +3246,7 @@ def cmd_rules(args):
         cwe_str = f" ({r.cwe})" if args.cwe and r.cwe else ""
         tags = ("  [autofix]" if r.autofix else "") + ("  [pedantic]" if r.id in _PEDANTIC_RULES else "")
         print(f"{r.sev:4} {r.id:32} {r.title}{cwe_str}{tags}")
-    print(f"\nTotal rules ({EDITION}): {len(RULES)}  |  Full 571-rule engine + secscan graph: {PRO_URL}")
+    print(f"\nTotal rules ({EDITION}): {len(RULES)}  |  Full 582-rule engine + secscan graph: {PRO_URL}")
     return 0
 
 
