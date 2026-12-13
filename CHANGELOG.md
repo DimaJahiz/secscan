@@ -8,6 +8,31 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.19.0] - 2026-12-13 (Pro + Community MIT)
+
+**Dec 11–13, 2026 Active KEV & Zero-Day Update (586 Pro Rules): Vite CISA KEV RCE, Python orjson Zero-Day, PostgreSQL Anonymizer CVSS 9.9 & CircleCI MCP**
+
+Rapid threat-intelligence update expanding SecScan Pro from 582 to 586 unique static and taint rules (+4 new verified rules + 5 newly disclosed WordPress plugin advisories) covering actively exploited Vite/Vite Plus dev-server RCE (CISA KEV 11 Dec), the unpatched Python orjson zero-day disclosed by Trail of Bits & OpenAI, PostgreSQL Anonymizer CVSS 9.9 superuser RCE, and CircleCI MCP Server command injection while preserving 0 false positives across all 14 Pro suites and Community MIT.
+
+**Highlights:** `586 Pro Rules` · `Vite CISA KEV (CVE-2026-140097)` · `Python orjson Zero-Day` · `PG Anonymizer CVSS 9.9` · `CircleCI MCP CMDi (9.5)` · `5 New WordPress Plugins`
+
+### Active CISA KEV & Critical Zero-Day Pack (Pro)
+
+- Vite / Vite Plus Dev-Server RCE (`vite-devserver-rce-kev`, `CVE-2026-140097`, CVSS 9.1, CISA KEV 11 Dec 2026 — active Havoc Demon exploitation): flags `vite` `4.0.0–6.4.5`, `7.0.0–7.3.7`, `8.0.0–8.1.6`, `8.2.0–8.2.4`, `8.3.0–8.3.6` (fixed `6.4.6` / `7.3.8` / `8.1.7` / `8.2.5` / `8.3.7`) and `vite-plus < 1.5.1` (fixed `1.5.1`) across npm/pnpm/yarn/bun manifests & lockfiles.
+- Python `orjson` Unpatched Zero-Day (`py-orjson-cache-poison-rce`, `CVE-2026-111182`, Trail of Bits & OpenAI): flags `orjson` `2.0.10–3.13.0` weak 64-bit hash deserialization cache poisoning (cross-request JWT/state leaks) & serializer overflow (`no fixed build listed` — recommends migrating to stdlib `json`).
+- PostgreSQL Anonymizer Superuser RCE (`pg-anonymizer-privesc-rce`, `CVE-2026-136494`, CVSS 9.9): flags `postgresql_anonymizer` `0.10.0..<3.4.0` (`SECURITY DEFINER` superuser RCE; fixed `3.4.0`) across Dockerfiles/compose and SQL `CREATE EXTENSION anon VERSION`.
+- CircleCI MCP Server Command Injection (`mcp-circleci-server-cmdi`, `CVE-2026-95856`, CVSS 9.5): flags `@circleci/mcp-server-circleci < 0.16.1` (fixed `0.16.1`) across npm manifests/lockfiles & MCP configs.
+
+### WordPress Dec 11–13 Plugin Advisories (Pro)
+
+- Expanded `wp-plugin-vulnerable` with 5 newly disclosed advisories: `Events Manager <= 7.4.3` (`CVE-2026-92614`, OAuth2 Admin ATO, fixed `7.4.4`), `Sucuri Security <= 2.8.1` (`CVE-2026-93837` / `116510`, SiteCheck Stored XSS, fixed `2.8.2`), `My Calendar` (`CVE-2026-104798`, multi-branch Priv Esc, fixed `3.4.25` / `3.5.22` / `3.6.18` / `3.7.18` / `3.8.8`), `Simple User Registration <= 6.9` (`CVE-2026-9020`, Unauth Priv Esc), and `wpDataTables <= 6.6.1.2` (`CVE-2026-132253`, Subscriber+ Arbitrary File Upload).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.19.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.18.0] - 2026-12-12 (Pro + Community MIT)
 
 **Dec 9–12, 2026 Threat Database Update (582 Pro Rules): Apache h2oodwink, NGINX 6-CVE, Samba, Kubernetes, OpenSSL, IIS KEV, PyPI DevGating & 7 CVSS 9.8 WordPress Plugins**
