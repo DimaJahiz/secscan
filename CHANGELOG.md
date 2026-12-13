@@ -8,6 +8,29 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.20.0] - 2026-12-13 (Pro + Community MIT)
+
+**Dec 13, 2026 AI/MCP & WordPress Threat Update (588 Pro Rules): Docker MCP Gateway Auth Bypass & Host Escape (CVE-2026-76092/76099), Anthropic mcp-server-git RCE & 2 WordPress Plugins**
+
+Rapid threat-intelligence update expanding SecScan Pro from 586 to 588 unique static and taint rules (+2 new verified AI/MCP rules + 2 newly disclosed WordPress plugin advisories) covering Docker MCP Gateway container-mode auth bypass & Docker socket host root escape (CVSS 9.2 / 9.0), Anthropic official mcp-server-git repo-controlled RCE (< 2026.12.5 + unscoped --repository check), and WordPress GamiPress & miniOrange Secure MCP Server advisories while preserving 0 false positives across all 15 Pro suites and Community MIT.
+
+**Highlights:** `588 Pro Rules` · `Docker MCP Gateway (CVSS 9.2)` · `Host Root Escape (CVE-2026-76099)` · `mcp-server-git RCE (GHSA-3r4g)` · `GamiPress & miniOrange MCP` · `15/15 Suites · 0 FP`
+
+### AI Agent & Model Context Protocol (MCP) Critical Pack (Pro)
+
+- Docker MCP Gateway Auth Bypass & Host Root Escape (`docker-mcp-gateway-auth-bypass`, `CVE-2026-76092` CVSS 9.2 / `CVE-2026-76099` CVSS 9.0): flags `docker/mcp-gateway` `0.25.0..<0.43.1` (fixed `0.43.1`) across Dockerfiles, Compose, K8s YAML, `go.mod`, and MCP configs where container mode omits Bearer-token auth middleware (`/sse`, `/mcp`) and `mcp-add`/`mcp-config-set` allow Docker socket bind-mount host escape.
+- Official MCP `mcp-server-git` Repo-Controlled RCE (`mcp-server-git-rce`, `GHSA-3r4g-w7c3-fqrx`, MCP Reference Servers `< v2.7.0`): flags `mcp-server-git < 2026.12.5` (fixed `2026.12.5`) across `requirements*.txt`, `pyproject.toml`, `uv.lock`, `poetry.lock`, Dockerfiles, and MCP configs (covering repo-local `gpg.program` command injection, filter drivers, malicious submodules, `core.worktree` escapes, plus unscoped MCP launches omitting `--repository`).
+
+### WordPress Dec 13 Plugin Advisories (Pro)
+
+- Expanded `wp-plugin-vulnerable` with 2 newly disclosed advisories: `GamiPress <= 8.2.4` (`CVE-2026-135624` / `CVE-2026-135623` unauthenticated user earnings & private/password-protected post exposure `<= 8.1.8`, `CVE-2026-149596` Author+ SQL injection via `query_args[parent_post_type][]` `<= 8.2.4`, `CVE-2026-149128` Stored XSS `<= 8.2.3`, fixed `8.2.5`) and `miniOrange Secure MCP Server <= 1.5.12` (`CVE-2026-148796` CSRF enabling unauthorized MCP command processing, fixed `1.5.13`).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.20.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.19.0] - 2026-12-13 (Pro + Community MIT)
 
 **Dec 11–13, 2026 Active KEV & Zero-Day Update (586 Pro Rules): Vite CISA KEV RCE, Python orjson Zero-Day, PostgreSQL Anonymizer CVSS 9.9 & CircleCI MCP**
