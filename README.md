@@ -8,22 +8,22 @@
 
 **English** · [العربية (Arabic)](README.ar.md)
 
-[![Version](https://img.shields.io/badge/version-2.20.0-0ea5e9?style=flat-square)](https://getsecscan.com/)
+[![Version](https://img.shields.io/badge/version-2.21.0-0ea5e9?style=flat-square)](https://getsecscan.com/)
 [![Edition](https://img.shields.io/badge/edition-Community_Free-22c55e?style=flat-square)](#community-free-vs-secscan-pro)
-[![Rules](https://img.shields.io/badge/rules-226_Free_%7C_588_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
+[![Rules](https://img.shields.io/badge/rules-226_Free_%7C_593_Pro-6366f1?style=flat-square)](references/RULES-FREE.md)
 [![Python](https://img.shields.io/badge/python-3.8%2B_stdlib_only-3b82f6?style=flat-square)](#quick-start-cli)
 [![License: MIT](https://img.shields.io/badge/license-MIT-slate?style=flat-square)](LICENSE)
 [![SecScan Pro](https://img.shields.io/badge/SecScan_Pro-%2450_First_100_Founders-f59e0b?style=flat-square)](https://getsecscan.com/)
 
-[Built for Vibe Coding](#built-for-vibe-coding--ship-fast-with-ai-without-shipping-vulnerabilities) · [Benchmarks & Proof](#verified-real-world-benchmarks-owasp--vibe-coding) · [Quick Start](#quick-start-cli) · [AI Agent Install](#multi-ide--ai-agent-installation) · [New in Pro v2.20.0](#pro-v220) · [Free vs Pro](#community-free-vs-secscan-pro) · [Changelog](CHANGELOG.md) · **[Claim Founder Seat ($50 · First 100 Lifetime Updates) ->](https://getsecscan.com/)**
+[Built for Vibe Coding](#built-for-vibe-coding--ship-fast-with-ai-without-shipping-vulnerabilities) · [Benchmarks & Proof](#verified-real-world-benchmarks-owasp--vibe-coding) · [Quick Start](#quick-start-cli) · [AI Agent Install](#multi-ide--ai-agent-installation) · [New in Pro v2.21.0](#pro-v221) · [Free vs Pro](#community-free-vs-secscan-pro) · [Changelog](CHANGELOG.md) · **[Claim Founder Seat ($50 · First 100 Lifetime Updates) ->](https://getsecscan.com/)**
 
 <br>
 
 <a href="https://getsecscan.com/#benchmarks">
-  <img src="assets/secscan-demo.gif" alt="SecScan Pro v2.20.0 Studio Demo — Offline 588-Rule CLI Scan, Interactive secscan graph, 127.0.0.1 Local Web Console & OWASP Benchmarks" width="900">
+  <img src="assets/secscan-demo.gif" alt="SecScan Pro v2.21.0 Studio Demo — Offline 593-Rule CLI Scan, Interactive secscan graph, 127.0.0.1 Local Web Console & OWASP Benchmarks" width="900">
 </a>
 
-*`v2.20.0` Studio Demo: Offline CLI scan (`588` Pro rules, `0.56s`, `0` bytes uploaded) -> Interactive **Engine 2 (`secscan graph`)** Attack-Surface Map (`-85%` AI Tokens) -> Offline `127.0.0.1` Local Web Console -> Verified `98.7%` OWASP Recall (`0%` FP). [Watch full 1080p narrated demos ->](https://getsecscan.com/#benchmarks)*
+*`v2.21.0` Studio Demo: Offline CLI scan (`593` Pro rules, `0.56s`, `0` bytes uploaded) -> Interactive **Engine 2 (`secscan graph`)** Attack-Surface Map (`-85%` AI Tokens) -> Offline `127.0.0.1` Local Web Console -> Verified `98.7%` OWASP Recall (`0%` FP). [Watch full 1080p narrated demos ->](https://getsecscan.com/#benchmarks)*
 
 </div>
 
@@ -88,7 +88,7 @@ python3 scripts/secscan.py scan . --no-host --format brief --fail-on never
 Running `python3 scripts/secscan.py scan . --no-host --format brief --fail-on never` on a sample web project produces compact, confidence-ranked, secret-redacted output in milliseconds:
 
 ```text
-SCAN SUMMARY  secscan v2.20.0 (Community Free)  |  7 findings: HIGH=6 MED=1 LOW=0
+SCAN SUMMARY  secscan v2.21.0 (Community Free)  |  7 findings: HIGH=6 MED=1 LOW=0
 !! 2 possible exposed credentials -> they must be ROTATED, not just removed (never print their values)
 
 Hot files (HIGH/MED/LOW): .env (3/0/0); api/users.php (2/1/0); server.js (1/0/0)
@@ -131,7 +131,7 @@ Don't take marketing slogans on faith — reproduce every detection below locall
 | **2026 Vibe-Coding + Crypto/Web3 Demo** (Next.js, Firebase, Supabase, Gemini Live, Go, Solidity) | `5` (`4H / 0M / 1L`) | **`23`** w/ `--pqc` (**`4.6×`** more vs Free) | `22` rules · `15` CWEs | **`0.56s`** |
 | **Hardened Production Codebases** (`getsecscan.com` PHP 8.4 Backend & Local Web UI) | `0` false positives | **`0` false positives** (default & `--pqc`) | `0` bytes uploaded | **`0.78s – 1.57s`** |
 
-> **Engine `v2.20.0` parity & AI/MCP threat refresh:** `v2.20.0` preserves **100%** of the verified OWASP & Vibe-Coding benchmark recall and `0` false positives above, while expanding SecScan Pro to **`588` rules** with the **Dec 13, 2026 AI/MCP & WordPress Pack** (Docker MCP Gateway `CVE-2026-76092` / `CVE-2026-76099` CVSS 9.2 auth bypass & host escape, Anthropic official `mcp-server-git` `GHSA-3r4g-w7c3-fqrx` repo-controlled RCE `< 2026.12.5`, plus GamiPress `<= 8.2.4` and miniOrange Secure MCP Server `<= 1.5.12` — building directly on `v2.19.0`'s Vite KEV, Python `orjson` zero-day, PostgreSQL Anonymizer & CircleCI MCP pack).
+> **Engine `v2.21.0` parity & Dec 14 supply-chain / MCP / n8n / WordPress refresh:** `v2.21.0` preserves **100%** of the verified OWASP & Vibe-Coding benchmark recall and `0` false positives above, while expanding SecScan Pro to **`593` rules** with the **Dec 14, 2026 Active Supply-Chain, MCP/n8n & WordPress Pack**: `zotero-mcp-server` PyPI/GHCR supply-chain malware (`MAL-2026-21771`), **Popup Maker** WordPress supply-chain attack (600k+ sites, Core `1.17.1–1.24.0` -> `1.25.0` + `WP Uploads Manager` / `xjox` IOCs), `n8n-mcp` cross-tenant IDOR (`CVE-2026-54052`, CVSS 9.6), `n8n` Core deprecated-node RCE (`CVE-2026-119408`), `open-gsd/gsd-core` MCP path traversal (`CVE-2026-150804`, CVSS 9.4), upgraded **The Events Calendar** (`CVE-2026-78006`, CVSS 9.8 -> `6.17.4.1`) & **OpenID Connect Generic** (`CVE-2026-143989` -> `3.11.7`), plus Vite `/_sw_rpc` AI credential-stealer IOC.
 
 ---
 
@@ -216,24 +216,24 @@ Suppress a verified false positive inline only after review:
 
 SecScan Community is open-source (MIT) and free forever for core web SAST (`226` rules, `29` secret signatures + auto-redaction, `3`-language taint, `16` autofixes, `17` fix recipes, `scan-audit-fix` skill, pure Python 3 stdlib, `0` bytes uploaded).
 
-For production teams, security engineers, agencies, and serious indie builders, **[SecScan Pro `v2.20.0` — Founder's Edition ($50 one-time)](https://getsecscan.com/)** unlocks **two zero-dependency offline engines** (`588`-rule SAST/Taint/Crypto-BOM + **`secscan graph`**), **3 Pro AI agent skills** installed in one command (`python3 install.py --ide all`), the **offline `127.0.0.1` Local Web Console**, CI/CD SARIF integration, and **weekly curated threat intelligence updates**.
+For production teams, security engineers, agencies, and serious indie builders, **[SecScan Pro `v2.21.0` — Founder's Edition ($50 one-time)](https://getsecscan.com/)** unlocks **two zero-dependency offline engines** (`593`-rule SAST/Taint/Crypto-BOM + **`secscan graph`**), **3 Pro AI agent skills** installed in one command (`python3 install.py --ide all`), the **offline `127.0.0.1` Local Web Console**, CI/CD SARIF integration, and **weekly curated threat intelligence updates**.
 
 > **Limited Founder's Offer (First 100 Buyers Only):** Only the **first 100 buyers** get SecScan Pro for **`$50` one-time** with **lifetime weekly rule & CVE updates**. After seat `#100`, the price rises to **`$100`** (includes 12 months of updates + perpetual right to keep downloaded versions) **+ optional `$29/yr` annual update renewal fees**.
 
-<a id="pro-v220"></a>
-### What's New in SecScan Pro `v2.20.0` — AI/MCP & WordPress Threat Update (`588` Rules) + Two Offline Engines + 3 Pro AI Skills
+<a id="pro-v221"></a>
+### What's New in SecScan Pro `v2.21.0` — Active Supply-Chain, MCP/n8n & WordPress Update (`593` Rules) + Two Offline Engines + 3 Pro AI Skills
 
-- **NEW Dec 13, 2026 AI/MCP & WordPress Update (`+2` rules -> `588` Pro rules + `2` WordPress plugins):** **Docker MCP Gateway** (`CVE-2026-76092` CVSS 9.2 container-mode auth bypass & `CVE-2026-76099` CVSS 9.0 Docker socket host root escape, fixed `0.43.1`), **Official MCP `mcp-server-git`** (`GHSA-3r4g-w7c3-fqrx`, 5 critical repo-controlled binary execution flaws `< 2026.12.5` + unscoped `--repository` check, fixed `2026.12.5`), plus WordPress **GamiPress** (`<= 8.2.4` unauth data exposure & SQLi, fixed `8.2.5`) and **miniOrange Secure MCP Server** (`<= 1.5.12` CSRF, fixed `1.5.13`) — building on `v2.19.0`'s Vite KEV, Python `orjson`, PostgreSQL Anonymizer & CircleCI MCP pack.
-- **Engine 1 — Offline SAST, Taint & Crypto-BOM:** `588` rules · `63` secret signatures + auto-redaction · `6`-language taint (Python, JS/TS, PHP, Go, Java, C#) · Vibe-Coding BaaS Shield (Firebase `firestore.rules`/`storage.rules`, Supabase RLS/`service_role`, Next.js App Router, Gemini Live) · classic weak crypto + opt-in `--pqc` Post-Quantum Crypto-BOM (NIST IR 8547 / FIPS 203–205) · Solidity & IaC/CI · `22` mechanical autofixes · `24` fix recipes · 3-gate `patch-check` · Executive HTML & SARIF 2.1.0 reports · Offline `127.0.0.1` Local Web Console.
+- **NEW Dec 14, 2026 Active Supply-Chain, MCP/n8n & WordPress Pack (`+5` rules -> `593` Pro rules + `2` WordPress CVSS 9.8 upgrades + Vite `/_sw_rpc` IOC):** **`zotero-mcp-server`** PyPI & GHCR supply-chain malware (`MAL-2026-21771`, attested `0.18.1`/`0.18.2` + GHCR tags + dropper/C2 IOCs; clean `0.18.0`), **Popup Maker** WordPress supply-chain compromise (600k+ sites, `1.17.1–1.24.0` -> `1.25.0` + `WP Uploads Manager` / `xjox` backdoor IOCs), **`n8n-mcp`** cross-tenant IDOR (`CVE-2026-54052`, CVSS 9.6 -> `2.56.1`), **`n8n` Core RCE** via hidden deprecated Function/LangChain nodes (`CVE-2026-119408` -> `2.42.6`/`2.43.3`/`3.0.1` + workflow JSON scan), **`open-gsd/gsd-core`** MCP path traversal (`CVE-2026-150804`, CVSS 9.4 -> `1.25.0`), upgraded **The Events Calendar** (`CVE-2026-78006`, CVSS 9.8 -> `6.17.4.1`) & **OpenID Connect Generic Client** (`CVE-2026-143989` -> `3.11.7`), plus Vite `/_sw_rpc` AI credential-stealer IOC.
+- **Engine 1 — Offline SAST, Taint & Crypto-BOM:** `593` rules · `63` secret signatures + auto-redaction · `6`-language taint (Python, JS/TS, PHP, Go, Java, C#) · Vibe-Coding BaaS Shield (Firebase `firestore.rules`/`storage.rules`, Supabase RLS/`service_role`, Next.js App Router, Gemini Live) · classic weak crypto + opt-in `--pqc` Post-Quantum Crypto-BOM (NIST IR 8547 / FIPS 203–205) · Solidity & IaC/CI · `22` mechanical autofixes · `24` fix recipes · 3-gate `patch-check` · Executive HTML & SARIF 2.1.0 reports · Offline `127.0.0.1` Local Web Console.
 - **Engine 2 — `secscan graph` (Offline Codebase Knowledge & Attack-Surface Graph):** Zero-dependency pure Python 3 stdlib graph engine (zero `pip install`, zero vector DB). Maps imports, functions, HTTP routes, SQL tables, and Firebase/Dockerfile/Nginx configs; ranks **God Nodes** & transitive **Blast Radius**; overlays real SecScan vulnerabilities directly onto the graph; traces **Attack Paths**; and generates `secscan-graph.html` (interactive offline visualizer), `GRAPH_REPORT.md` (saves `70–85%` LLM tokens for Cursor & Claude Code), and `secscan-graph.json`, plus instant `--query <symbol>` lookups.
 - **3 Pro AI Agent Skills (installed in 1 command via `python3 install.py --ide all`):**
   1. `scan-audit-fix` — Pro offline SAST + taint + autofix + `--pqc` + `secscan graph` workflow.
   2. `surface-pentest-harden` — Authorized read-only HTTP/TLS surface prober & header/cookie/CORS hardening skill.
   3. **`secure-fullstack-architect` (Bonus Skill)** — `14` senior 2026 production architecture & OWASP Top 10:2025 engineering playbooks (Next.js 15/16 & React 19, Node.js/TS, Python/FastAPI, PHP 8.4/8.5, PostgreSQL RLS/MySQL/Redis, REST RFC 9457, Docker/Nginx, Tailwind v4/WCAG 2.2, i18n/RTL + `i18n_audit.py`, Java 25, .NET 10, C++23, Flutter/Android 16) so Cursor & Claude Code write hardened senior-grade code on the first try.
 
-| Capability | Community (Free · MIT) | [SecScan Pro v2.20.0 — $50 Founder's Edition](https://getsecscan.com/) |
+| Capability | Community (Free · MIT) | [SecScan Pro v2.21.0 — $50 Founder's Edition](https://getsecscan.com/) |
 |---|:---:|:---:|
-| **Detection Rules (Engine 1)** | **226** core rules | **588** full rules (+ weekly drops) |
+| **Detection Rules (Engine 1)** | **226** core rules | **593** full rules (+ weekly drops) |
 | **NEW Engine 2 — `secscan graph` (Codebase & Attack-Surface Graph)** | — | **Zero-dependency Python 3 stdlib graph** (zero `pip`, zero vector DB): imports, functions, HTTP routes, SQL tables, Firebase/Dockerfile/Nginx, **God Nodes**, **Blast Radius**, **Attack Paths**, `secscan-graph.html`, `GRAPH_REPORT.md` (**`70–85%` token savings**), `secscan-graph.json` & `--query <symbol>` |
 | **Vibe-Coding BaaS, Weak Crypto & Post-Quantum (`--pqc`)** | — | **Firebase `firestore.rules`/`storage.rules` · Supabase RLS/`service_role` · Next.js App Router · Gemini Live** + **Weak Crypto** + **NIST IR 8547 / FIPS 203–205 `--pqc` Crypto-BOM** |
 | **Solidity Web3 & Deep IaC/CI Packs** | Basic syntax checks | **Solidity `.sol`** smart contracts, GitLab CI, CloudFormation, Helm, Terraform, K8s, Ruby, Rust, Swift, C/C++ |

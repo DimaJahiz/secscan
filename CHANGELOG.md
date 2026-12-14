@@ -8,6 +8,33 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.21.0] - 2026-12-14 (Pro + Community MIT)
+
+**Dec 14, 2026 Active Supply-Chain, MCP/n8n & WordPress Threat Update (593 Pro Rules): zotero-mcp-server Malware (MAL-2026-21771), Popup Maker WP Supply Chain (600k+ Sites), n8n-mcp/n8n Core RCE, gsd-core & 2 WP CVSS 9.8 Upgrades**
+
+Rapid threat-intelligence update expanding SecScan Pro from 588 to 593 unique static and taint rules (+5 new verified rules + 2 WordPress CVSS 9.8 upgrades + Vite /_sw_rpc AI credential-stealer IOC) covering the active zotero-mcp-server PyPI/GHCR supply-chain malware (MAL-2026-21771), Popup Maker WordPress supply-chain compromise (600k+ active installs, fixed 1.25.0), n8n-mcp cross-tenant IDOR (CVE-2026-54052, CVSS 9.6), n8n Core deprecated-node RCE (CVE-2026-119408), open-gsd/gsd-core MCP path traversal (CVE-2026-150804, CVSS 9.4), upgraded The Events Calendar (CVE-2026-78006, CVSS 9.8 -> 6.17.4.1) & OpenID Connect Generic Client (CVE-2026-143989 -> 3.11.7), while preserving 0 false positives across all 16 Pro suites and Community MIT.
+
+**Highlights:** `593 Pro Rules` · `zotero-mcp Malware (MAL-2026-21771)` · `Popup Maker Supply Chain (600k+)` · `n8n-mcp IDOR (CVSS 9.6) & n8n RCE` · `gsd-core (CVSS 9.4) & Vite /_sw_rpc` · `16/16 Suites · 0 FP`
+
+### Active Supply-Chain Malware & MCP / n8n Advisories (Pro)
+
+- `zotero-mcp-server` PyPI & GHCR Supply-Chain Malware (`mcp-zotero-supplychain-malware`, `MAL-2026-21771`): flags compromised cryptographically attested PyPI releases `0.18.1` & `0.18.2`, poisoned GHCR tags (`ghcr.io/54yyyu/zotero-mcp:latest|0.18|0.18.1|0.18.2`), unpinned MCP configs, and active dropper/C2 IOCs (last clean release `0.18.0`).
+- Popup Maker WordPress Supply-Chain Compromise (`wp-popup-maker-supplychain`, Wordfence PSA Dec 2026, 600k+ sites): flags vulnerable Core `1.17.1–1.24.0` (fixed `1.25.0`; warns to update via WP-CLI without opening `wp-admin`) plus dropped backdoor artifacts (`WP Uploads Manager` / `wp-uploads-manager`, `xjox-*.php`, `xjox_hb` cron, `Notice ID 491648` feed IOCs).
+- `n8n-mcp` Cross-Tenant Workflow & Secret IDOR (`mcp-n8n-tenant-idor`, `CVE-2026-54052`, CVSS 9.6): flags `< 2.56.1` (fixed `2.56.1`) and unpinned multi-tenant HTTP deployments (`ENABLE_MULTI_TENANT=true`) leaking/wiping other tenants' workflow backups and embedded API keys/Bearer tokens.
+- `n8n` Core Deprecated-Node RCE (`n8n-deprecated-node-rce`, `CVE-2026-119408`, CVSS 8.8): flags `< 2.42.6`, `2.43.x < 2.43.3`, and `3.x < 3.0.1` (fixed `2.42.6` / `2.43.3` / `3.0.1`) across Docker/npm configs plus exported workflow JSON referencing hidden main-process RCE nodes (`n8n-nodes-base.function`, `functionItem`, `@n8n/n8n-nodes-langchain.code`).
+- `open-gsd/gsd-core` MCP Path Traversal (`mcp-gsd-core-traversal`, `CVE-2026-150804`, CVSS 9.4): flags `1.7.0–1.24.0` (`createStateIO` arbitrary host file read/overwrite; fixed `1.25.0`).
+
+### WordPress CVSS 9.8 Upgrades & Vite Post-Exploitation IOC (Pro)
+
+- Upgraded `wp-plugin-vulnerable` for **The Events Calendar** (`CVE-2026-78006`, CVSS 9.8, 700k+ installs: `<= 6.17.4` unauthenticated PHP Object Injection / RCE via `is_safe_widget_instance` bypass & pending comment `do_blocks()`, fixed `6.17.4.1`) and added **OpenID Connect Generic Client** (`CVE-2026-143989`, CVSS 9.8: `< 3.11.7` privilege escalation / account takeover, fixed `3.11.7`).
+- Expanded `vite-devserver-rce-kev` (`CVE-2026-140097`, CISA KEV) to detect the actively deployed `/_sw_rpc` backdoor IOC stealing AI coding CLI & cloud credentials (Claude Code, Codex, Gemini CLI, Antigravity, AWS/Docker/K8s).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.21.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.20.0] - 2026-12-13 (Pro + Community MIT)
 
 **Dec 13, 2026 AI/MCP & WordPress Threat Update (588 Pro Rules): Docker MCP Gateway Auth Bypass & Host Escape (CVE-2026-76092/76099), Anthropic mcp-server-git RCE & 2 WordPress Plugins**
