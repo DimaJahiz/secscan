@@ -8,6 +8,32 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.22.0] - 2026-12-16 (Pro + Community MIT)
+
+**Dec 15–16, 2026 Threat Database Update (597 Pro Rules): Next.js Dec 15 10-CVE Release, ONLYOFFICE CISA KEV RCE (CVSS 9.8), Tomcat h2c DoS, PyPI Malware, CircleCI MCP & 3 WP Plugins**
+
+Rapid threat-intelligence update expanding SecScan Pro from 593 to 597 unique static and taint rules (+4 new verified rules + CircleCI MCP 0.19.2 upgrade + 3 WordPress CVSS 9.8 plugins) covering the Next.js Dec 15 scheduled security release (10 CVEs, fixed 16.5.2 / 15.5.31), ONLYOFFICE Workspace ViewState RCE (CVE-2026-142119, CVSS 9.8, CISA KEV, fixed 12.9.0), Apache Tomcat h2c DoS (CVE-2026-135103, fixed 11.0.30 / 10.1.63 / 9.0.125), mid-Dec PyPI supply-chain malware (pyxcp 0.31.1/0.31.2 + anthropic-utils MAL-2026-21797), CircleCI MCP Server (CVE-2026-95856/95857/95858, fixed 0.19.2), and 3 CVSS 9.8 WordPress plugins (Front End Users, VikAppointments, WP User Frontend) while preserving 0 false positives across all 17 Pro suites and Community MIT.
+
+**Highlights:** `597 Pro Rules` · `Next.js 10-CVE (16.5.2 / 15.5.31)` · `ONLYOFFICE KEV (CVSS 9.8)` · `Tomcat h2c DoS & PyPI Malware` · `CircleCI MCP 0.19.2 & 3 WP 9.8` · `17/17 Suites · 0 FP`
+
+### Next.js 10-CVE, CISA KEV RCE, Tomcat h2c & PyPI Supply-Chain Malware (Pro)
+
+- Next.js Dec 15, 2026 Security Release (`nextjs-dec2026-security`, 10 CVEs: 8 High, 1 Med, 1 Low): flags vulnerable `16.x < 16.5.2` (fixed `16.5.2`) and `15.x < 15.5.31` (fixed `15.5.31`) across `package.json` and npm/pnpm/yarn/bun lockfiles covering App Router cross-origin `<Link>` prefetch XSS, Image Optimization TIFF/PNG DoS, streaming Route Handler `HEAD` memory DoS, and unsafe `distDir` Server Action encryption-key exposure.
+- ONLYOFFICE Workspace ViewState RCE (`onlyoffice-viewstate-rce-kev`, `CVE-2026-142119`, CVSS 9.8, CISA KEV Dec 15, 2026): flags `onlyoffice/communityserver` and `onlyoffice/workspace` container tags `<= 12.8.x` (fixed `12.9.0`) vulnerable to unauthenticated ASP.NET ViewState deserialization RCE on Linux/Mono.
+- Apache Tomcat Cleartext HTTP/2 `h2c` DoS (`tomcat-h2c-dos-dec2026`, `CVE-2026-135103`): flags `11.0.0–11.0.29` (fixed `11.0.30`), `10.1.0–10.1.62` (fixed `10.1.63`), and `9.0.20–9.0.124` (fixed `9.0.125`) across Dockerfiles, Compose/K8s YAML, `pom.xml`, `build.gradle*` (`tomcat-embed-core`/`tomcat-coyote`), and optional read-only Linux host checks.
+- Mid-Dec 2026 PyPI Supply-Chain Malware (`pypi-dec2026-supplychain-malware`): flags compromised `pyxcp` `0.31.1` & `0.31.2` (Endor Labs hijacked Trusted Publishing import-time dropper stealing SSH/env/cloud credentials; last clean `0.31.0`) and `anthropic-utils` (`MAL-2026-21797` credential stealer) across Python manifests, lockfiles, and Dockerfiles.
+
+### CircleCI MCP Server 0.19.2 Upgrade & 3 WordPress CVSS 9.8 Plugins (Pro)
+
+- Upgraded `mcp-circleci-server-cmdi` threshold to `< 0.19.2` covering `CVE-2026-95856` (CMDi `< 0.16.1`), `CVE-2026-95857` (CVSS 8.8 path traversal `< 0.19.1`), and `CVE-2026-95858` (CVSS 9.0 Host/Origin auth bypass `< 0.19.2` with `REQUIRE_REQUEST_TOKEN=false` on non-loopback), plus package deprecation guidance (`https://mcp.circleci.com/v1/mcp`).
+- Expanded `wp-plugin-vulnerable` with 3 Dec 14–15, 2026 CVSS 9.8 WordPress plugins: **Front End Users** (`<= 3.2.35`, `CVE-2026-83529` unauthenticated ATO / privilege escalation, fixed `3.2.36`), **VikAppointments** (`<= 1.2.24`, `CVE-2026-145201` unauthenticated arbitrary file upload / RCE, fixed `1.2.25`), and **WP User Frontend** (`<= 4.3.15`, `CVE-2026-135648` unauthenticated privilege escalation / ATO, fixed `4.3.16`).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.22.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.21.0] - 2026-12-14 (Pro + Community MIT)
 
 **Dec 14, 2026 Active Supply-Chain, MCP/n8n & WordPress Threat Update (593 Pro Rules): zotero-mcp-server Malware (MAL-2026-21771), Popup Maker WP Supply Chain (600k+ Sites), n8n-mcp/n8n Core RCE, gsd-core & 2 WP CVSS 9.8 Upgrades**
