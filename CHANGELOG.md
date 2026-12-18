@@ -8,6 +8,37 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.28.0] - 2026-12-18 (Pro + Community MIT)
+
+**Python High-Traffic/ML, OAuth2/OIDC/SAML/Passkeys, OpenAPI Offline Auditor & Java/C# Pack (754 Pro Rules, 41 Autofixes, 30 Recipes)**
+
+Deep multi-language application & API security expansion bringing SecScan Pro from 719 to 754 unique rules (+35 rules), 41 mechanical autofixes (+5), and 30 vetted fix recipes (+2): adds 9 Python async/ML/Django/FastAPI/SQLAlchemy/Celery rules, 8 OAuth 2.0/OIDC/SAML/Passkeys/Multi-Tenant PostgreSQL RLS rules, a 6-rule pure-stdlib JSON+YAML OpenAPI/Swagger offline auditor, 10 Java/Spring & C#/.NET rules including verified Spring Cloud Config Monitor CVE-2026-59447, taint-java-jndi & taint-cs-ldap, 7-language Cross-File Route Auth Graph + BFLA (adding Python Flask/DRF/FastAPI, Java Spring, C# ASP.NET & Minimal APIs), and 6-language N+1 query detection (42/42 recall, 0 FPs across all 23 Pro suites, Community MIT, and live PHP 8.4 production backend; website-backend/public full graph + scan in 2.82s).
+
+**Highlights:** `754 Pro Rules (+35)` · `41 Autofixes (+5)` · `30 Fix Recipes (+2)` · `OAuth2/OIDC/SAML/RLS` · `OpenAPI + 7-Lang Graph` · `23/23 Suites · 0 FP`
+
+### Python Backend, Async, ML & High-Traffic Mastery (+9 Rules, Pro)
+
+- Added `py-async-blocking-io` (indent-tracked `async def` calling `time.sleep`/`requests.*`/`urlopen`/`subprocess`), `py-http-no-timeout` (`requests`/`urlopen`/`httpx timeout=None`), `py-ml-unsafe-model-load` (`torch.load` lacking `weights_only=True`, `np.load(allow_pickle=True)`, `from_pretrained(trust_remote_code=True)`, `joblib`/`dill`/`cloudpickle`/`jsonpickle`/`read_pickle`/`shelve`, +autofix), `py-celery-pickle-rce` (+autofix), `py-sqlalchemy-pool-misconfig`, `py-django-drf-misconfig`, `py-fastapi-cors-credentials-wildcard`, `py-timing-unsafe-secret-compare`, and `py-zip-slip`.
+
+### OAuth 2.0 / OIDC / SAML / Passkeys / Multi-Tenant RLS (+8 Rules, Pro)
+
+- Added `auth-oauth-missing-state-pkce`, `auth-oauth-redirect-uri-bypass` (prefix/substring & wildcard `redirect_uri`), `auth-oidc-unverified-email-linking`, `auth-jwt-untrusted-header-key-injection` (`jku`/`x5u`/`jwk`/`kid`), `auth-saml-signature-bypass` (+autofix), `auth-webauthn-passkey-weak-verify`, `auth-tenant-id-from-untrusted-header`, and `db-pg-rls-session-tenant-leak` (`SET` without `LOCAL` / `set_config(..., false)`).
+
+### OpenAPI / Swagger Offline Auditor (+6 Rules, Pure-Stdlib JSON + YAML, Pro)
+
+- Added `openapi-unauth-mutating-operation`, `openapi-cleartext-http-server` (+autofix), `openapi-secret-in-query-param`, `openapi-oauth2-implicit-or-basic-http`, `openapi-schema-mass-assignment-unbounded`, and `openapi-unbounded-collection-or-string` powered by a zero-dependency stdlib OpenAPI 3.x / Swagger 2.0 parser.
+
+### Java/Spring (CVE-2026-59447), C#/.NET, Taint & 7-Language Route Auth Graph (+12 Rules + 2 Recipes, Pro)
+
+- Added `java-spring-security-misconfig`, `java-spring-prod-exposure` (+autofix), `java-spring-cloud-config-monitor-bypass` (**CVE-2026-59447** `< 5.1.1` / `< 5.0.8` / `< 4.3.7`), `java-http-client-no-timeout`, `java-zip-slip`, `csharp-httpclient-socket-exhaustion`, `csharp-sync-over-async-deadlock`, `csharp-tls-cert-bypass`, `csharp-dev-exception-or-insecure-cookie`, `csharp-zip-slip`, plus **`taint-java-jndi`** and **`taint-cs-ldap`**.
+- Upgraded Cross-File Route Auth Graph + Admin BFLA to **7 languages** (adding Python Flask/DRF/FastAPI router `Depends`, Java Spring `@RestController` + `SecurityFilterChain`, C# ASP.NET `[ApiController]` + Minimal APIs), upgraded `db-n-plus-one-query-loop` to **6 languages** (`PY`/`JAVA`/`CSHARP`), and added 2 vetted recipes (`python-high-traffic`, `oauth-oidc-hardening`).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.28.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.27.0] - 2026-12-18 (Pro + Community MIT)
 
 **Full Linux Production Server, Reverse Proxies, Docker/K8s & Redis/Mongo/PG Pack (719 Pro Rules, 36 Autofixes, 28 Recipes)**
