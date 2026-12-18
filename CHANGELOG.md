@@ -8,6 +8,35 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.26.0] - 2026-12-18 (Pro + Community MIT)
+
+**MySQL/MariaDB + PHP/PHP-FPM Production Mastery Pack (686 Pro Rules, 27 Autofixes, 26 Recipes): EOL Engine Checks, PDO Defaults, PHP-FPM Pool Hardening & Load Killers**
+
+Deep production-readiness upgrade expanding SecScan Pro from 664 to 686 unique rules (+22 MySQL/MariaDB and PHP/PHP-FPM/Laravel rules), 27 safe mechanical autofixes (+5), and 26 vetted fix recipes (+2): adds MySQL/MariaDB EOL container & host checks (MySQL <=8.0, MariaDB <=10.6 / expired rolling), PHP PDO insecure defaults (omitted ATTR_EMULATE_PREPARES=>false & utf8mb4), ATTR_PERSISTENT under FPM, PHP TX rollback, mysqli_multi_query, INTO OUTFILE/DEFINER='root'@'%', InnoDB PK / money FLOAT / ORDER BY RAND() / deep OFFSET, legacy SHA-1 auth, deep my.cnf; PHP-FPM www.conf pool hardening, php.ini security, cURL redirect SSRF, unauthenticated AES-CBC, phar:// deser, loose switch, FILTER_VALIDATE_URL, Laravel APP_DEBUG/TrustProxies/CSRF, CSV formula injection, file_get_contents('http://') timeout, and PHP-FPM RAM/connection storms (26/26 recall, 0 FPs across all 21 Pro suites, Community MIT, and live PHP 8.4 production backend).
+
+**Highlights:** `686 Pro Rules (+22)` · `27 Autofixes (+5)` · `26 Fix Recipes (+2)` · `MySQL/MariaDB EOL & PDO` · `PHP-FPM & Laravel Mastery` · `21/21 Suites · 0 FP`
+
+### MySQL / MariaDB Host EOL, PDO Bridge & Schema Mastery (+10 Rules + 2 Upgrades, Pro)
+
+- Added `host-mysql-mariadb-eol` (flags EOL MySQL `<= 8.0` and MariaDB `<= 10.6` / expired rolling branches across Docker/Compose & `--no-host`-aware host binaries), `mysql-pdo-defaults-unhardened` (catches omitted `PDO::ATTR_EMULATE_PREPARES => false` & missing `utf8mb4` / 3-byte `utf8`), `mysql-pdo-persistent-fpm`, `mysql-php-tx-no-rollback`, `mysql-mysqli-multi-query`, `mysql-sql-file-io-or-definer` (`INTO OUTFILE`/`LOAD DATA`/`DEFINER='root'@'%'`), `mysql-schema-no-primary-key`, `mysql-money-float-column`, `mysql-order-by-rand-or-deep-offset`, and `mysql-legacy-auth-plugin` (`mysql_native_password`/`old_passwords`).
+- Upgraded `mysql-cnf-hardening` to also flag cleared `sql_mode = ""`, `symbolic-links = 1`, `require_secure_transport = OFF` on remote hosts, and `slow_query_log = 0`.
+
+### PHP-FPM Pool Config, Deep PHP/Laravel Security & Load Killers (+12 Rules + 1 Upgrade, Pro)
+
+- Added `php-fpm-pool-misconfig` (`www.conf` TCP wildcard `listen`, world-writable `listen.mode=0666`, empty `security.limit_extensions`, `pm.max_requests=0`, `request_terminate_timeout=0`), `php-ini-security-hardening` (`cgi.fix_pathinfo=1`, `session.use_strict_mode=0`, `use_only_cookies=0`, `display_startup_errors=On`), `php-curl-ssrf-redirect`, `php-openssl-unauthenticated-cbc`, `php-phar-stream-deser`, `php-switch-loose-auth`, `php-filter-validate-url-bypass`, `php-laravel-app-debug-prod`, `php-laravel-trust-proxies-wildcard`, `php-laravel-csrf-wildcard-except`, `php-csv-formula-injection`, and `php-unbounded-db-or-file-ram` (`new PDO()` in loop, unbounded `SELECT ... fetchAll()`, `echo file_get_contents()`).
+- Upgraded `php-http-no-timeout` to catch `file_get_contents('http(s)://...')` without `stream_context_create` timeout (60s PHP-FPM worker stall).
+
+### 5 New Mechanical Autofixes, 2 Vetted Recipes & Engine Speedup (Pro)
+
+- Added safe mechanical autofixes (`22 -> 27`) on `mysql-multi-statements`, `mysql-local-infile`, `mysql-pdo-emulate-prepares`, `mysql-engine-myisam` (`-> InnoDB`), and `php-ini-high-traffic-misconfig` (`opcache.enable = 1`).
+- Added vetted fix recipes `mysql-hardening` and `php-high-traffic` (`24 -> 26`) and statement-level taint candidate pre-filtering (`website-backend/public` full graph + scan completes in `2.86s`).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.26.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.25.0] - 2026-12-18 (Pro + Community MIT)
 
 **Deep Go + MySQL/MariaDB + High-Traffic & Concurrency Resilience Pack (664 Pro Rules): Modern Go Taint & Route-Graph, DB Pooling & Load-Killer Hardening**
