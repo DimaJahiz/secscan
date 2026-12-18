@@ -8,6 +8,32 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.23.0] - 2026-12-18 (Pro + Community MIT)
+
+**Dec 16–18, 2026 Milestone Threat Pack (602 Pro Rules): PHP Dec 17 15-CVE Release, Drupal JSON:API CISA KEV, Linux Dirty Wrap kTLS LPE, Node.js 26 JSON.parse UAF & Meta Box Active Exploit**
+
+Milestone threat-intelligence update pushing SecScan Pro past 600 rules from 597 to 602 unique static and taint rules (+5 new verified rules + actively exploited WordPress Meta Box pack & WP Rocket upgrade) covering the PHP Dec 17 15-CVE security releases (8.6.1 / 8.5.14 / 8.4.29 / 8.3.38 / 8.2.37; CVE-2026-151070 SQLi & mod_php RCE), Drupal Core JSON:API Auth Bypass CISA KEV (CVE-2026-154269 / SA-CORE-2026-020; fixed 12.0.1 / 11.5.1 / 11.4.15 / 10.6.24), Linux Kernel 'Dirty Wrap' kTLS local root exploit (CVE-2026-145930; fixed 6.1.195 / 6.6.165 / 6.12.122 / 6.18.68 / 7.3.9), Node.js 26 JSON.parse() V8 UAF RCE (CVE-2026-143945; fixed 26.15.1), ByteDance @agent-infra/mcp-server-filesystem unpatched path traversal (CVE-2026-150238), and actively exploited WordPress Meta Box (CVE-2026-13355, CVSS 9.8) + WP Rocket (CVE-2026-147313) while preserving 0 false positives across all 18 Pro suites and Community MIT.
+
+**Highlights:** `602 Pro Rules (600+ Milestone)` · `PHP Dec 17 15-CVE (CVSS 9.3)` · `Drupal JSON:API KEV (CVE-2026-154269)` · `Linux Dirty Wrap kTLS LPE` · `Node 26 UAF & Meta Box 9.8 Active` · `18/18 Suites · 0 FP`
+
+### PHP 15-CVE, Drupal CISA KEV, Linux Dirty Wrap, Node 26 & MCP Pack (Pro)
+
+- PHP Dec 17 15-CVE Security Releases (`host-php-dec2026-security`, `CVE-2026-151070` CVSS 9.3 `mysqlnd`/`gb18030` SQLi, `CVE-2026-151113`/`150630` `mod_php` memory corruption RCE, `CVE-2026-150691` OPcache JIT, `CVE-2026-128988` CMDi): flags Docker/Compose images, exact `composer.json` pins, and `--no-host`-aware host PHP binaries below `8.6.1` / `8.5.14` / `8.4.29` / `8.3.38` / `8.2.37` (honoring distro changelogs).
+- Drupal Core JSON:API Auth Bypass (`drupal-jsonapi-auth-kev`, `CVE-2026-154269` / `SA-CORE-2026-020`, CISA KEV Dec 17, 2026): flags actively exploited Drupal Core versions below `12.0.1` / `11.5.1` / `11.4.15` / `10.6.24` across `core/lib/Drupal.php`, `composer.lock`/`composer.json`, and Dockerfiles (reporting `core.extension.yml` `jsonapi` state).
+- Linux Kernel 'Dirty Wrap' kTLS LPE (`linux-kernel-dirtywrap-lpe`, `CVE-2026-145930`, public root exploit Dec 17, 2026): flags vulnerable `net/tls` kernels (`4.20..<7.4-rc6`) below `6.1.195` / `6.6.165` / `6.12.122` / `6.18.68` / `7.3.9` while honoring `--no-host`, distro changelogs, and `/etc/modprobe.d` `install tls /bin/false` mitigation.
+- Node.js 26 `JSON.parse()` V8 UAF RCE (`node26-jsonparse-uaf-rce`, `CVE-2026-143945`, Dec 17, 2026): flags `Node.js 26.x < 26.15.1` (Node 22 & 24 unaffected) across Docker/Compose, `.nvmrc`/`.node-version`, `package.json`, and `--no-host`-aware host `node -v`.
+- ByteDance `@agent-infra/mcp-server-filesystem` Path Traversal (`mcp-agent-infra-fs-traversal`, `CVE-2026-150238`): flags unpatched `<= 1.2.29` (archived parent repository, no fixed build listed — advises migrating to `@modelcontextprotocol/server-filesystem`).
+
+### WordPress Dec 17 Active Exploit Upgrades (Pro)
+
+- Expanded `wp-plugin-vulnerable` with actively exploited `CVE-2026-13355` (CVSS 9.8 Unauthenticated Privilege Escalation / Admin Creation, Dec 17, 2026): **Meta Box AIO** (`<= 3.11.0` -> `3.12.0`), **MB Frontend Submission** (`<= 4.6.0` -> `4.6.1`), and **MB User Profile** (`<= 2.6.0` -> `2.7.0`), plus **WP Rocket** `CVE-2026-147313` (`3.24.2–3.24.3` -> `3.24.4`).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.23.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.22.0] - 2026-12-16 (Pro + Community MIT)
 
 **Dec 15–16, 2026 Threat Database Update (597 Pro Rules): Next.js Dec 15 10-CVE Release, ONLYOFFICE CISA KEV RCE (CVSS 9.8), Tomcat h2c DoS, PyPI Malware, CircleCI MCP & 3 WP Plugins**
