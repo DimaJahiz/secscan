@@ -8,6 +8,35 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.29.0] - 2026-12-18 (Pro + Community MIT)
+
+**Enterprise DevSecOps Platform (755 Pro Rules): Offline SBOM (CycloneDX 1.6 / SPDX 2.3 across 10 Lockfiles), GitHub PR Annotations, Live Watch & Cross-File Taint Level-2**
+
+Flagship DevSecOps platform upgrade expanding SecScan Pro to 755 unique rules, 41 mechanical autofixes, and 30 vetted fix recipes: adds a zero-dependency Offline SBOM Generator (`secscan sbom` CycloneDX 1.6 / SPDX 2.3 / JSON across 10 lockfile formats + Local Web Console 5th Tab `/api/sbom` & `/api/sbom/export`), Unified 10-Lockfile SCA + 2025/2026 CVE refresh (npm, PyPI, Composer & NEW Go advisories), GitHub Actions Native PR Annotations (`--format github`), Live Vibe-Coding Watcher (`secscan watch` incremental `+NEW`/`-FIXED` diff mode), and Cross-File Interprocedural Taint Level-2 (`taint-crossfile-flow` across PHP, JS/TS, Python & Go) — 12/12 v2.29.0 checks, 24/24 Pro selftest suites, 0 FPs, and full website-backend/public graph + scan in 2.97s.
+
+**Highlights:** `755 Pro Rules · 41 Autofixes` · `Offline SBOM (CDX 1.6 / SPDX)` · `10-Lockfile Unified SCA` · `GitHub PR `--format github`` · `Live `watch` & Cross-File Taint` · `24/24 Suites · 0 FP`
+
+### Offline SBOM Generator (`secscan sbom`) & Local Web UI 5th Tab (Pro)
+
+- Added pure-stdlib parsers for **10 lockfile & manifest formats**: `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock` (Classic + Berry), `composer.lock`, `requirements*.txt`, `uv.lock`, `poetry.lock`, `go.mod`, `Cargo.lock`, and `pom.xml` (with `${prop}` resolution), emitting **CycloneDX 1.6 JSON**, **SPDX 2.3 JSON**, or compact JSON with RFC PURL encoding, SRI-to-hex hashes, `--prod-only`, and symlink-refusing atomic `--out`.
+- Added the **5th Tab (`SBOM (CycloneDX 1.6)`)** to the `127.0.0.1` Local Web Console (`POST /api/sbom` & `POST /api/sbom/export`) with 1-click CycloneDX 1.6 / SPDX 2.3 / JSON export, pure DOM builder (zero `innerHTML`, zero inline `style=`), and strict CSRF/Origin/Host protection.
+
+### Cross-File Interprocedural Taint Level-2 & Unified 10-Lockfile SCA (Pro)
+
+- Added **`taint-crossfile-flow`** (`754 -> 755` rules): 2-pass cross-file SourceSummary & SinkSummary interprocedural taint tracking with import affinity, generic-name stopset, and strict file/time budgets across PHP, JS/TS, Python, and Go.
+- Unified `dep-known-vulnerable` lockfile SCA across all 10 lockfile formats and refreshed 2025/2026 offline CVE advisories across npm (`axios`, `handlebars`, `ejs`, `serialize-javascript`, `form-data`, `dompurify`, `undici`, `multer`, `nodemailer`, `qs`, `path-to-regexp`, `hbs`), PyPI (`pillow`, `requests`, `pyjwt`, `cryptography`, `aiohttp`, `urllib3`, `jinja2`, `starlette`, `werkzeug`), Composer (`symfony/http-foundation`, `twig/twig`, `dompdf/dompdf`, `firebase/php-jwt`), and NEW Go advisories (`golang.org/x/crypto`, `golang.org/x/net`, `github.com/golang-jwt/jwt`).
+
+### GitHub Actions PR Annotations (`--format github`) & Live Vibe-Coding Watcher (`secscan watch`) (Pro)
+
+- Added **`--format github`** outputting properly escaped `::error`, `::warning`, and `::notice` GitHub Actions workflow commands for inline PR diff annotations without requiring GitHub Advanced Security.
+- Added **`secscan watch [path]`** pure-stdlib `os.scandir()` incremental file watcher reporting diff-only `+NEW` / `-FIXED` findings in text or NDJSON (`--interval`, `--debounce`, `--once`, `--cycles`).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.29.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.28.0] - 2026-12-18 (Pro + Community MIT)
 
 **Python High-Traffic/ML, OAuth2/OIDC/SAML/Passkeys, OpenAPI Offline Auditor & Java/C# Pack (754 Pro Rules, 41 Autofixes, 30 Recipes)**
