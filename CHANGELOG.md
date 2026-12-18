@@ -8,6 +8,35 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.25.0] - 2026-12-18 (Pro + Community MIT)
+
+**Deep Go + MySQL/MariaDB + High-Traffic & Concurrency Resilience Pack (664 Pro Rules): Modern Go Taint & Route-Graph, DB Pooling & Load-Killer Hardening**
+
+Major production-scale expansion bringing SecScan Pro from 628 to 664 unique rules (+36 rules across Go, MySQL/MariaDB, PHP, and JS/TS high-traffic resilience): upgraded Go 1.22+/Gin/Echo/Fiber/Chi/GORM/sqlx taint engine with Go string-masked _occ() and Cross-File Route Auth Graph + Admin BFLA, 13 dedicated MySQL/MariaDB security & pooling rules (my.cnf, PDO, mysql2, Go sql.DB, SQL grants/MyISAM/unsafe mutations, cross-lang N+1 loops), 10 Go concurrency & API rules, 6 PHP high-traffic rules, and 7 Node.js/TS high-traffic rules (49/49 recall, 0 FPs across all 20 Pro suites, Community MIT, and live PHP 8.4 production backend).
+
+**Highlights:** `664 Pro Rules (+36)` · `Go 1.22+ Taint & Route-Graph` · `13 MySQL/MariaDB Rules` · `Go/PHP/Node Load Resilience` · `Cross-Lang N+1 & Pool Checks` · `20/20 Suites · 0 FP`
+
+### Go Taint Engine & Cross-File Route-Graph Overhaul (Pro)
+
+- Upgraded `TSPEC["go"]` with Go 1.22+ `r.PathValue()`, Chi `chi.URLParam()`, Fiber `c.Params`/`BodyParser`/`QueryParser`, Echo `c.Request().Header.Get`, `ShouldBindQuery`, and `filepath.IsLocal`; added Go string-literal masking in `_occ()` (0 FPs on parameterized Go SQL) and expanded `TAINT_SINKS["go"]` for GORM (`.Raw`/`.Where`/`.Order`/`.Having`/`.Joins`/`.Group`/`.NamedExec`), sqlx (`.Get`/`.Select`/`.GetContext`/`.SelectContext`), `exec.CommandContext`, and `http.NewRequest`/`NewRequestWithContext`.
+- Added full `.go` cross-file Gin/Echo/Fiber/Chi/`http.HandleFunc` route parsing to `smart-crossfile-unauth-mutation` and `api-admin-bfla-no-role`.
+
+### Dedicated MySQL & MariaDB Security & High-Traffic Suite (+13 Rules, Pro)
+
+- Added `mysql-multi-statements`, `mysql-local-infile`, `mysql-pdo-emulate-prepares`, `mysql-tls-disabled`, `mysql-cnf-hardening` (`.cnf`), `mysql-grant-wildcard-or-literal`, `mysql-engine-myisam`, `mysql-sql-unsafe-mutation-or-scan`, `mysql-node-conn-in-route`, `mysql-node-pool-misconfig`, `mysql-go-pool-unbounded`, `mysql-go-tx-no-rollback`, and cross-language `db-n-plus-one-query-loop`.
+
+### Go, PHP & Node.js/TS High-Traffic & Concurrency Resilience (+23 Rules, Pro)
+
+- Go (`+10`): `go-http-body-not-closed`, `go-unbounded-goroutine-handler`, `go-concurrent-map-race`, `go-defer-in-loop`, `go-handler-context-background`, `go-hmac-timing-compare`, `go-api-bola-idor`, `go-error-detail-leak`, `go-unsafe-pointer`, and `go-auth-no-ratelimit`.
+- PHP (`+6`): `php-session-lock-contention`, `php-http-no-timeout`, `php-unbounded-memory-exec`, `php-webhook-no-idempotency`, `php-xsendfile-traversal`, and `php-ini-high-traffic-misconfig`.
+- JS/TS/Node.js (`+7`): `js-event-loop-blocking-sync`, `js-prisma-client-per-request`, `js-unbounded-promise-all`, `js-outbound-fetch-no-timeout`, `js-http-server-no-timeout`, `js-unbounded-memory-cache`, and `js-ws-no-maxpayload-or-auth`.
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.25.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.24.0] - 2026-12-18 (Pro + Community MIT)
 
 **PHP 8 + JS/TS + OWASP API Top 10 Top-Level Engine Overhaul (628 Pro Rules): Deep Taint Fixes, Full Laravel/Next.js/Fastify/Hono Route Graph, Admin BFLA & Zero-FP Hardening**
