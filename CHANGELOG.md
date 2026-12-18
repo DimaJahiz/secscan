@@ -8,6 +8,34 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.24.0] - 2026-12-18 (Pro + Community MIT)
+
+**PHP 8 + JS/TS + OWASP API Top 10 Top-Level Engine Overhaul (628 Pro Rules): Deep Taint Fixes, Full Laravel/Next.js/Fastify/Hono Route Graph, Admin BFLA & Zero-FP Hardening**
+
+Major static & taint engine overhaul expanding SecScan Pro from 602 to 628 unique rules (+26 new PHP 8, TypeScript/Node.js, and OWASP API Top 10 rules), fixing silent PHP/TS taint-engine bypasses, implementing full PHP/Laravel/Slim + Next.js App Router + Fastify/Hono route-graph coverage with dedicated Admin BFLA detection (api-admin-bfla-no-role), and eliminating 7 severe production false positives across parameterized SQL, DOMPurify React, Node path guards, JSON contact APIs, OOP finfo, and allowlist ORDER BY (60/60 recall, 0 FPs across all 19 Pro suites and Community MIT).
+
+**Highlights:** `628 Pro Rules (+26)` · `PHP 8 & TS Taint Overhaul` · `Laravel/Next/Fastify/Hono Graph` · `OWASP API Top 10 (BOLA/BOPLA/BFLA)` · `7 Severe FPs Eliminated` · `19/19 Suites · 0 FP`
+
+### PHP 8 & PHP-API Engine Upgrade (Pro)
+
+- Fixed `_php_validated()` silent taint wipes (`array_key_exists` 2nd-arg wipe, flag-blind `filter_var(FILTER_VALIDATE_URL)` SSRF wipe, blanket `$col === 'csrf_token'` literal wipe, and `match($raw) { default => $raw }` multi-line joining); added nullsafe `?->` sources, PHP 8 reordered named-argument sink resolution, chained Laravel `Http::timeout()->get($u)` / inline Guzzle SSRF, allowlist `preg_replace`/`str_replace` CRLF sanitizers, PHP SSTI (`taint-php-ssti` for Twig `createTemplate` / `Blade::render`), and CRLF header injection (`taint-php-header-injection`).
+- Added 13 PHP & PHP-API rules: `php-blade-unescaped-xss`, `php-json-encode-in-script-xss`, `php-laravel-mass-assignment`, `php-zip-slip`, `php-jwt-manual-unverified`, `php-jwt-secret-literal`, `php-http-tls-disabled`, `php-cors-wildcard-or-var`, `php-in-array-loose`, `php-upload-svg-or-weak-ext`, `php-exception-trace-leak`, `php-api-bola-authed` (authenticated PDO & Laravel route-param BOLA), and `php-api-unbounded-limit`; upgraded `php-xxe` (`$dom->loadXML` + `LIBXML_NOENT|LIBXML_NONET`), `php-curl-noverify` (`=>`), `php-token-compare` (`re.I` PSR-12 camelCase), JSON `php-price-from-client`, OTP `php-login-no-bruteforce`, and comment-stripped `php-webhook-unsigned`.
+
+### TypeScript, Node.js & OWASP API Top 10 Upgrade (Pro)
+
+- Added TypeScript type-annotation & typed-destructuring taint tracking, Fetch/Next.js `req.json()`/`req.text()`/`req.formData()` + Hono `c.req.*` sources, ESM named `import { readFile } from 'node:fs/promises'` path tracking, `spawn('sh', ['-c', cmd])` & `{ shell: true }` CMDi, custom `merge()` & nested `store[ns][k]` prototype pollution, and severity-preserving taint dedup (MongoDB `$where` remains `HIGH`).
+- Upgraded Cross-File Route-Graph (`smart-crossfile-unauth-mutation`) with full PHP/Laravel/Slim (`Route::delete` + `Route::middleware()->group()`), Next.js App Router `route.ts`, Fastify/Hono routes, Prisma `.delete/.update/.create/.upsert` sinks, and dedicated Admin BFLA detection (`api-admin-bfla-no-role`); fixed Next.js `'use server'` `_SA_AUTH` bypass; added `js-zip-slip`, `js-webhook-unsigned`, `js-hmac-timing-compare`, `js-api-idor-multiline`, `js-price-from-client`, `js-api-bopla-sensitive-leak`, `js-express-huge-body-limit`, `js-stack-trace-leak`, `js-auth-no-ratelimit`, multiline `gql-no-depth-limit`, `gql-playground-enabled`, and async ORM `logic-toctou-state-check`.
+
+### 7 Severe Production False Positives Eliminated (Pro)
+
+- String-masked `_occ()` (eliminates `taint-js-sqli` FP on parameterized `pool.query('SELECT id ... $1', [id])`), arrow-function `setTimeout` exemption, `path.resolve` + `startsWith` containment guard, `DOMPurify.sanitize` + `innerHTML = ''`, narrowed `php-telegram-webhook-unsigned` (0 FPs on normal JSON APIs with `message`), OOP `new finfo(FILEINFO_MIME_TYPE)`, allowlist-aware `php-sqli-interp`, and top-level `glob` import fix in host kernel checks.
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.24.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.23.0] - 2026-12-18 (Pro + Community MIT)
 
 **Dec 16–18, 2026 Milestone Threat Pack (602 Pro Rules): PHP Dec 17 15-CVE Release, Drupal JSON:API CISA KEV, Linux Dirty Wrap kTLS LPE, Node.js 26 JSON.parse UAF & Meta Box Active Exploit**
