@@ -8,6 +8,34 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.27.0] - 2026-12-18 (Pro + Community MIT)
+
+**Full Linux Production Server, Reverse Proxies, Docker/K8s & Redis/Mongo/PG Pack (719 Pro Rules, 36 Autofixes, 28 Recipes)**
+
+Full-spectrum Linux server and infrastructure hardening release expanding SecScan Pro from 686 to 719 unique rules (+33 rules), 36 safe mechanical autofixes (+9), and 28 vetted fix recipes (+2): adds OpenSSH sshd_config, kernel sysctl, systemd units, sudoers, cron, UFW/iptables/nftables/Fail2ban/Postfix, live Linux host posture (--no-host aware), and private-key/world-writable file permissions; Nginx proxy_pass SSRF, add_header inheritance traps, $uri CRLF splitting, multi-line off-by-slash alias traversal, rate limits & upload .php blocks, Apache/HAProxy/Traefik/Caddy TLS & admin exposure, and 0.0.0.0/0 XFF spoofing; Docker CopyEscape CVE-2026-17106 (go-archive < 0.3.0 / Docker < 29.7.0), Compose/K8s security & OOM limits, and Redis/Valkey/MongoDB/PostgreSQL high-traffic hardening (52/52 recall, 0 FPs across all 22 Pro suites, Community MIT, and live PHP 8.4 production backend; website-backend/public full graph + scan in 2.72s).
+
+**Highlights:** `719 Pro Rules (+33)` · `36 Autofixes (+9)` · `28 Fix Recipes (+2)` · `Linux Host/SSH/sysctl/FW` · `Nginx/Docker CopyEscape/K8s` · `22/22 Suites · 0 FP`
+
+### Full Linux Host & Server Config Hardening (+8 Rules + Extensionless Routing, Pro)
+
+- Added `linux-sshd-config-insecure` (+autofix), `linux-sysctl-insecure` (+autofix), `linux-systemd-unit-hardening`, `linux-sudoers-danger`, `linux-cron-injection-or-hijack`, `linux-firewall-and-mail-misconfig` (UFW, iptables `rules.v4`/`v6`, nftables, Fail2ban `jail.local`, Postfix `main.cf`), `host-linux-live-security-posture` (`--no-host`-aware `/proc/sys`, `/proc/net/tcp*`, live `sshd_config`, unattended upgrades), and `linux-world-writable-or-secret-perms` (`os.lstat` with WSL/FAT bypass).
+- Upgraded `file_key()` to route extensionless Linux & proxy configs (`sshd_config`, `sysctl.conf`, `Caddyfile`, `sudoers`, `sudoers.d/*`, `crontab`, `cron.d/*`, `rules.v4`/`v6`, `jail.local`, `sites-enabled/*`).
+
+### Reverse Proxies, Docker/Compose/K8s & CopyEscape CVE-2026-17106 (+19 Rules + 5 Upgrades, Pro)
+
+- Added 9 reverse proxy rules: `nginx-proxy-pass-ssrf`, `nginx-add-header-inheritance-trap`, `nginx-crlf-uri-injection`, `nginx-security-directives-weak` (+autofix), `nginx-high-traffic-ratelimit-or-uploads`, `proxy-tls-deprecated-protocol-or-cipher` (Nginx/Apache/HAProxy/Traefik/Caddy + autofix), `apache-httpd-hardening` (+autofix), `proxy-traefik-haproxy-caddy-exposure`, and `proxy-untrusted-forwarded-headers`, plus upgraded multi-line `srv-nginx-alias-traversal`, per-location `srv-nginx-php-no-tryfiles`, `cfg-dir-listing` (+autofix), `cfg-debug-on` (+autofix, `.example` safe), and `nginx-fastcgi-keep-conn` (+autofix).
+- Added 10 container/K8s rules including **Docker/Moby CopyEscape (`CVE-2026-17106`)** (`docker-copyescape-cve2026`: `github.com/moby/go-archive < 0.3.0` + host Docker `< 29.7.0`), `docker-unpinned-latest-image`, `docker-secret-in-env-or-arg`, `docker-chmod-777-or-suid`, `docker-copy-missing-dockerignore`, `compose-privileged-or-host-ns`, `compose-missing-resource-limits`, `k8s-container-security-context-weak`, `k8s-rbac-wildcard-or-ingress-snippet`, and `k8s-missing-resource-limits`, plus multi-stage-aware `docker-root-user` and `:nonroot`-aware `docker-no-user`.
+
+### Redis/Valkey, MongoDB & PostgreSQL High-Traffic Mastery (+6 Rules + 2 Recipes, Pro)
+
+- Added `redis-conf-hardening`, `redis-no-ttl-or-lock-race`, `mongo-conf-hardening`, `mongo-redos-or-unbounded-query`, `pg-conf-high-traffic-hardening` (+autofix), `pg-pool-misconfig-or-per-request` (Node/Go/Python), Valkey support in `db-conf-exposure`, plus vetted recipes `linux-server-hardening` and `nginx-docker-hardening` (`26 -> 28`) and lazy `_ml_rx` + sound literal prefiltering (`website-backend/public` graph + scan improved to `2.72s`).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.27.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, `BENCHMARKS.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.26.0] - 2026-12-18 (Pro + Community MIT)
 
 **MySQL/MariaDB + PHP/PHP-FPM Production Mastery Pack (686 Pro Rules, 27 Autofixes, 26 Recipes): EOL Engine Checks, PDO Defaults, PHP-FPM Pool Hardening & Load Killers**
