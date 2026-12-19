@@ -8,6 +8,38 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.30.0] - 2026-12-19 (Pro + Community MIT)
+
+**Data-Tier Fortress Pack & Dec 2026 Threat DB (785 Pro Rules, 46 Autofixes, 31 Recipes): Deep SQL, Redis/Valkey, Search, OLAP & Queues**
+
+Major data-tier & threat-intelligence release expanding SecScan Pro from 755 to 785 unique rules (+30 rules), 46 mechanical autofixes (+5), and 31 vetted fix recipes (+1): adds 7 verified 2026 data-tier CVE waves across Host & Docker/Compose/K8s (Valkey Dec 2026 3-CVE Sentinel RCE, Redis 2026 3-CVE RCE, Acronis cPanel/WHM CISA KEV Dec 18, ClickHouse CVE-2026-116366, RabbitMQ CVE-2026-144233, Elasticsearch/OpenSearch 2026 CVEs, Memcached 2026 CVEs), 10 Deep SQL security rules (6-lang ORDER BY/GROUP BY identifier injection, .sql dynamic EXEC/PREPARE, Laravel/Django/SQLAlchemy/TypeORM/Sequelize raw SQL, PostgreSQL FORCE ROW LEVEL SECURITY, MSSQL xp_cmdshell/TLS, SQLite extensions/ATTACH/webroot, LIKE DoS), 5 deep Redis/Valkey rules (Sentinel, ACL, client TLS, unbounded SMEMBERS/HGETALL/LRANGE 0 -1, PHP/Java/C# Lua & RESP), and 8 Elasticsearch/OpenSearch, ClickHouse, Memcached, RabbitMQ & Apache Kafka rules plus hot-path scanner optimization (44/44 v2.30.0 checks, 25/25 Pro suites, 0 FP, website-backend/public full graph + scan < 2.9s).
+
+**Highlights:** `785 Pro Rules (+30)` · `46 Autofixes (+5)` · `31 Fix Recipes (+1)` · `7 Data-Tier 2026 CVE Waves` · `Deep SQL + Redis/Valkey + Brokers` · `25/25 Suites · 0 FP`
+
+### Verified 2026 Data-Tier & Infrastructure CVEs — Host + Docker/Compose/K8s (+7 Rules, Pro)
+
+- **Valkey Dec 2026 3-CVE Wave (`host-valkey-dec2026-sentinel-rce`)**: Detects `CVE-2026-125944` (Sentinel hello credential disclosure & primary redirect), `CVE-2026-125945` (`client-reconfig-script` RCE via unquoted hostname), and `CVE-2026-125947` (Lua cluster replica UAF) across host binaries and container images (`9.2.2 / 9.1.5 / 9.0.9 / 8.1.13 / 8.0.14 / 7.2.17`).
+- **Redis 2026 3-CVE RCE Wave (`host-redis-2026-rce`)**: Detects `CVE-2026-23479` (unblock-client UAF RCE), `CVE-2026-25243` (`RESTORE` heap overflow RCE), and `CVE-2026-23631` (Lua master-replica UAF) across host binaries and Docker/Compose/K8s (`8.6.3 / 8.4.3 / 8.2.6 / 7.4.9 / 7.2.14 / 6.2.22`).
+- **Acronis Backup for cPanel/WHM CISA KEV Dec 18 (`host-acronis-cpanel-cmdi-kev`)**: Detects `CVE-2026-152070` (improper authorization) and `CVE-2026-152079` (OS command injection) below `1.9.3.1039` (Hotfix 5) and across unpatched `1.9.4.x` builds.
+- **ClickHouse, RabbitMQ, Elasticsearch/OpenSearch & Memcached 2026 CVEs**: Added `clickhouse-rce-cve2026` (`CVE-2026-116366`), `rabbitmq-oauth2-bypass-cve2026` (`CVE-2026-144233`), `elasticsearch-opensearch-cve2026` (`CVE-2026-114938/72649/83497`), and `memcached-cve2026` (`CVE-2026-151645/47784`) across both live hosts (honoring distro backport changelogs) and container manifests.
+
+### Deep SQL Security Across 6 Languages, ORMs, PG, MSSQL & SQLite (+10 Rules, Pro)
+
+- Added `sql-dynamic-identifier-injection` (`ORDER BY`/`GROUP BY` interpolation across PHP, JS/TS, Python, Go, Java, C# with allowlist awareness), `sql-proc-dynamic-exec-injection` (`.sql` `EXECUTE IMMEDIATE`/`PREPARE ... CONCAT`/`EXEC(@sql+...)`), and `sql-like-wildcard-dos` (unescaped leading-wildcard `LIKE '%...%'`).
+- Expanded ORM raw SQL escape-hatch detection with `php-orm-raw-sql-injection` (Laravel `DB::raw`/`whereRaw`/`orderByRaw`/`selectRaw`), `py-orm-raw-sql-injection` (Django `RawSQL`/`.extra()`, SQLAlchemy `text()`), and `js-orm-sequelize-typeorm-raw` (`sequelize.literal`, TypeORM `QueryBuilder`/`dataSource.query`).
+- Added `pg-rls-missing-force` (PostgreSQL `ENABLE` without `FORCE ROW LEVEL SECURITY`), `mssql-dangerous-proc-or-config` (`xp_cmdshell`/`OPENROWSET`/`sp_configure`), `mssql-tls-disabled` (`Encrypt=False`/`TrustServerCertificate=True` + mechanical autofix), `sqlite-unsafe-extension-or-attach` (`enable_load_extension`/`ATTACH DATABASE`), and `sqlite-concurrency-or-webroot` (`PRAGMA foreign_keys/synchronous=OFF` + webroot `.sqlite`/`.db` exposure).
+
+### Redis/Valkey, Elasticsearch/OpenSearch, ClickHouse, Memcached, RabbitMQ & Kafka (+13 Rules, Pro)
+
+- Added deep Redis/Valkey hardening: `redis-sentinel-hardening` (`deny-scripts-reconfig no` + autofix, `0.0.0.0`, missing auth), `redis-acl-overprivileged` (`default on nopass +@all`, app `+@dangerous`/`+eval`/`+restore`), `redis-client-tls-or-cleartext`, `redis-unbounded-collection-or-no-timeout` (`SMEMBERS`/`HGETALL`/`LRANGE 0 -1`), and `redis-resp-crlf-or-lua-polyglot` (PHP/Java/C# Lua & RESP).
+- Added Search/OLAP/Broker hardening: `es-opensearch-conf-hardening` (+autofix), `es-opensearch-script-or-tls` (Painless script injection & TLS bypass), `clickhouse-conf-hardening` (`users.xml`/`config.xml`), `clickhouse-table-func-ssrf` (`url()`/`file()`/`s3()`), `memcached-unsafe-exposure` (UDP `-U` autofix, `0.0.0.0`, `:11211`), `rabbitmq-insecure-conf-or-amqp`, and `kafka-plaintext-or-open-acl` (`PLAINTEXT://0.0.0.0`, `allow.everyone.if.no.acl.found=true` + autofix), plus the new `db-cache-queue-hardening` fix recipe (`31` total) and hot-path scan speedup.
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.30.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.29.0] - 2026-12-18 (Pro + Community MIT)
 
 **Enterprise DevSecOps Platform (755 Pro Rules): Offline SBOM (CycloneDX 1.6 / SPDX 2.3 across 10 Lockfiles), GitHub PR Annotations, Live Watch & Cross-File Taint Level-2**
