@@ -8,6 +8,35 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.31.0] - 2026-12-20 (Pro + Community MIT)
+
+**Enterprise Server Guardian (805 Pro Rules, 51 Autofixes, 32 Recipes): 1-Command `secscan server-audit`, CIS/ISO/SOC2/PCI-DSS 4.0 & Drift Monitoring**
+
+Milestone 800+ rules release expanding SecScan Pro from 785 to 805 unique rules (+20 Enterprise Server rules), 51 mechanical autofixes (+5), and 32 vetted fix recipes (+1): launches the flagship 1-command read-only `secscan server-audit` engine across 7 Linux server domains with CIS Readiness scoring (0-100, Grade A+-F), built-in CIS Linux / ISO 27001 / SOC 2 / PCI-DSS 4.0 compliance mapping, offline executive HTML/MD/JSON reports, Drift Detection (--save-baseline / --diff), smart daemon host-key FP suppression, and Local Web UI POST /api/server-audit, plus 20 new server rules spanning PAM/UID0, AppArmor/SELinux/auditd, /tmp mounts, /etc/ld.so.preload rootkits, SSH crypto/forwarding, TLS cert expiry & key hygiene, Open-Port vs UFW cross-audit, BIND9 DNS, Dovecot/Postfix mail, ProFTPD/vsftpd, ImageMagick policy.xml, Docker daemon.json, Cloud AWS IMDSv1, WireGuard/Cloud cred perms, kernel ptrace/coredump, cron perms, systemd network exposure, and forensic log retention (30/30 v2.31.0 checks, 26/26 Pro suites, 0 FP).
+
+**Highlights:** `805 Pro Rules (+20)` · `51 Autofixes (+5)` · `32 Fix Recipes (+1)` · ``secscan server-audit` + Drift` · `CIS · ISO 27001 · SOC 2 · PCI 4.0` · `26/26 Suites · 0 FP`
+
+### Flagship `secscan server-audit`, Compliance Mapping & Drift Monitoring (Pro)
+
+- Launched **`secscan server-audit [--root /] [--format text|json|md|html] [--out FILE] [--save-baseline FILE] [--diff BASELINE] [--compliance all|cis|iso27001|soc2|pci-dss]`**: 1-command read-only Enterprise Linux audit across 7 infrastructure domains with CIS 0–100 posture scoring, symlink-refusing atomic exports, smart daemon host-key FP filtering (`ssh_host_*_key`, `postfix.pem`, `rndc.key`), `+NEW`/`-FIXED` drift detection, and Local Web UI `POST /api/server-audit`.
+- Added structured **Compliance Framework Tagging** mapping findings to **CIS Linux Benchmark**, **ISO 27001:2022**, **SOC 2**, and **PCI-DSS 4.0** controls.
+
+### Deep Linux OS, PAM, MAC, Rootkit/Persistence, SSH, TLS & Firewall (+7 Rules, Pro)
+
+- Added `linux-accounts-pam-hardening` (non-root UID 0 backdoors, service-account interactive shells, PAM `nullok`, weak `UMASK`/password hash), `linux-mac-auditd-logging` (AppArmor/SELinux enforcing & `auditd` active check), `linux-mount-hardening` (`/tmp`, `/var/tmp`, `/dev/shm` missing `noexec,nosuid,nodev`), and `linux-persistence-rootkit-hunt` (`/etc/ld.so.preload`, binaries running from `/tmp`/`/dev/shm`, dangerous `setcap`).
+- Added `linux-sshd-crypto-and-forwarding` (weak SSH KEX/Ciphers/MACs, `X11Forwarding`/`PermitTunnel` + autofix, `GatewayPorts`, `MaxAuthTries > 4`), `linux-tls-cert-or-key-hygiene` (expired/expiring `<14d` certs & loose private keys `>0600`), and `linux-open-port-vs-firewall` (live `ss` listeners cross-audited against active UFW firewall posture).
+
+### DNS, Mail, FTP, ImageMagick, Docker Daemon, Cloud IMDSv1 & Logs (+13 Rules, Pro)
+
+- Added `dns-bind-hardening` (BIND9 open recursion & `allow-transfer { any; }` + autofix), `mail-dovecot-hardening` (plaintext auth / legacy TLS + autofix), `mail-postfix-relay-tls` (open `0.0.0.0/0` relay & disabled STARTTLS), `ftp-daemon-hardening` (`vsftpd`/`ProFTPD` anonymous/cleartext/chroot + autofix), `server-imagemagick-policy` (`policy.xml` Ghostscript coders & delegates), and `server-panel-http-or-backup-exposure` (webroot backup dumps & `/var/run/reboot-required`).
+- Added `docker-daemon-hardening` (unauthenticated TCP `:2375`, `icc: true`, `no-new-privileges: false`, `userns-remap`), `cloud-imds-v1-exposure` (AWS IMDSv1 `http_tokens=optional` + autofix), `cloud-creds-and-wireguard-perms`, `linux-kernel-ptrace-and-coredump`, `linux-swap-unencrypted-or-cron-perms`, `linux-systemd-network-exposure`, `server-log-audit-tampering-or-retention`, the `enterprise-server-cis` vetted fix recipe (`32` total), plus real-world server FP fixes (`php-auto-prepend` empty values, Plesk `auth_basic` `autoindex on;`, ImageMagick `policy.xml` Ghostscript mitigation awareness).
+
+### Community Edition (MIT) & Bilingual Docs Sync
+
+- Bumped SecScan Community (MIT) to `v2.31.0` (`226` core rules, `29` secret signatures, `3`-language taint, `16` autofixes, `17` recipes, `0` regressions in `selftest_free.py`) and synchronized bilingual `README.md`, `README.ar.md`, `SKILL.md`, and `CHANGELOG.md`.
+
+---
+
 ## [v2.30.0] - 2026-12-19 (Pro + Community MIT)
 
 **Data-Tier Fortress Pack & Dec 2026 Threat DB (785 Pro Rules, 46 Autofixes, 31 Recipes): Deep SQL, Redis/Valkey, Search, OLAP & Queues**
