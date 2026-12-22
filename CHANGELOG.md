@@ -8,6 +8,37 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.32.0] - 2026-12-22 (Pro + Community MIT)
+
+**SQL/MySQL Mastery, Deep PHP Vanilla & JS Vanilla Protection + Late Dec 2026 Threat DB (837 Pro Rules, 57 Autofixes, 34 Recipes)**
+
+Expands SecScan Pro from 805 to 837 unique rules (+32), 57 mechanical autofixes (+6), and 34 vetted fix recipes (+2): adds late-December 2026 CVEs (MariaDB CVE-2026-107818/107822, Keycloak CVE-2026-127227 CVSS 9.6, WordPress Sonaar CVE-2026-147781), 9 deep MySQL/MariaDB/SQL rules (gb18030 SQLi, client TLS bypass, IN(implode), Second-Order SQLi, STRICT_TRANS_TABLES, FOR UPDATE locks, webroot SQL dumps), 10 deep PHP Vanilla rules (polyglot uploads, dynamic callbacks, negative qty/JSON loose auth, OpenSSL GCM tag truncation, argument injection, header CRLF, incomplete logout), and 10 deep JS Vanilla/WebView rules (hidden DOM XSS sinks, DOM Clobbering, template literals, bypassable redirects/postMessage, manual merge Prototype Pollution, Service Worker cache poisoning, WebCrypto static IV, tabnabbing/DOMPurify).
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Late Dec 2026 Threat DB (3 Verified CVEs)
+
+- MariaDB Server multi-CVE wave (`CVE-2026-107818` CVSS 8.4 `wsrep-new-cluster` Host LPE & `CVE-2026-107822` ACL cache PrivEsc) across Docker/Compose/K8s and live hosts (`< 10.6.28 / 10.11.19 / 11.4.13 / 11.8.9 / 12.3.3 / 13.0.2`).
+- Keycloak `CVE-2026-127227` (CVSS 9.6, active exploitation Dec 2026): external identity broker auth & MFA bypass in Keycloak `< 26.8.3`.
+- WordPress Sonaar MP3 Audio Player `CVE-2026-147781` (CVSS 7.5): unauthenticated arbitrary file read in `<= 5.17.3` (fixed in `5.18`).
+
+### Deep MySQL / MariaDB / SQL Mastery (+9 Rules, +2 Autofixes)
+
+- Multibyte charset SQLi bypass (`gb18030`/`gbk`/`big5`/`sjis`/`latin1`/`utf8mb3` -> `CVE-2026-151070`, with `utf8mb4` autofix) and MySQL client TLS verification bypass (`CVE-2026-114952`, with autofix).
+- Dynamic `IN (implode(...))` & `$pdo->quote()` SQLi, Second-Order SQLi from DB-fetched rows, missing `STRICT_TRANS_TABLES` truncation mode, `SQL SECURITY DEFINER` privilege escalation, missing `SELECT ... FOR UPDATE` locks in financial transactions, Vanilla `mysqli` hardening, and `mysqldump -p<pass>` / webroot `.sql(.gz)` exposure.
+
+### Deep PHP Vanilla Protection (+10 Rules, +2 Autofixes, +1 Recipe)
+
+- Weak `session_set_cookie_params()` flags (+autofix), `getimagesize()`-only GIF89a polyglot uploads, dynamic callback/`$$var` RCE, negative quantity casts & loose `json_decode()` auth equality, weak `password_hash` cost / legacy `crypt()` (+autofix).
+- Tainted `header()` CRLF/filename injection, incomplete `session_destroy()` logout, `FILTER_VALIDATE_URL`-only `curl` SSRF, OpenSSL static IV & AES-GCM missing 16-byte tag check, and `escapeshellarg` argument injection / multibyte bypass (`CVE-2026-128988`), plus `php-vanilla-fortress` vetted recipe.
+
+### Deep JS Vanilla & WebView Protection (+10 Rules, +2 Autofixes, +1 Recipe)
+
+- Hidden DOM XSS sinks (`createContextualFragment`, `DOMParser` HTML/SVG, `iframe.srcdoc`, `setAttribute`), DOM Clobbering, unescaped HTML template literals, bypassable `startsWith('/')` Open Redirects, and weak `postMessage` `.includes()`/`.startsWith()` origin checks.
+- Manual `deepMerge`/`setByPath` Prototype Pollution, dynamic `fetch()` credential leaks, Service Worker `/api/` cache poisoning & dynamic `importScripts`, WebCrypto static AES-GCM IV / insecure `document.cookie` (+autofix), and `window.open(..., '_blank')` tabnabbing (+autofix) / unsafe `DOMPurify` / WebView bridge checks, plus `js-vanilla-dom-fortress` vetted recipe.
+
+---
+
 ## [v2.31.0] - 2026-12-20 (Pro + Community MIT)
 
 **Enterprise Server Guardian (805 Pro Rules, 51 Autofixes, 32 Recipes): 1-Command `secscan server-audit`, CIS/ISO/SOC2/PCI-DSS 4.0 & Drift Monitoring**
