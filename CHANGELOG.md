@@ -8,6 +8,27 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.34.0] - 2026-12-22 (Pro + Community MIT)
+
+**PHP Vanilla Enterprise Mastery & Precision Pack (865 Pro Rules, 61 Autofixes, 37 Recipes, -98% PHP 8.5 Noise)**
+
+Expands SecScan Pro from 859 to 865 unique rules (+6) and 37 vetted fix recipes (+1) while delivering a deep real-world PHP 8.5 & payment-helper precision overhaul (-98.1% false-positive noise on audited modular PHP 8.5 apps): detects unscoped key-value site_settings BFLA, CSP-nonce auto-stamping on stored HTML, sub-admin writable custom_head_html/tracking snippets, unscoped B2C Idempotency-Key token/PII replay, unbounded commission/discount bps math, and weak strip_tags()/regex HTML sanitizers.
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### PHP Vanilla RBAC, CSP-Nonce, Idempotency & Business Logic (+6 Rules, +1 Recipe)
+
+- Detects unscoped key-value settings endpoints (`php-settings-kv-no-allowlist` CWE-863) reading `getAllSettings()` or writing dynamic `site_settings`/`options` keys without an explicit `ALLOWLIST` (sub-admin secret hijack).
+- Catches CSP-bypassing Stored XSS chains (`php-csp-nonce-auto-stamp` CWE-79 & `php-custom-html-subadmin-writable` CWE-269) where stored `<script>` tags get page CSP `nonce` auto-injected or `custom_head_html`/`tracking_html` is writable by CMS/SEO roles without a `superadmin` lock.
+- Flags public/B2C `Idempotency-Key` lookups missing caller identity/fingerprint scoping (`php-idempotency-key-unscoped` CWE-639 cross-client replay & `public_token`/PII disclosure), uncapped commission/discount bps math (`php-unbounded-financial-rate` CWE-840), and bypassable 2-arg `strip_tags()` / `<script>` regex HTML sanitizers (`php-rich-html-weak-sanitizer` CWE-79), plus vetted recipe `php-vanilla-rbac-idempotency`.
+
+### Modular PHP 8.5, MySQL & Payment Verifier Precision Overhaul (-98.1% FP Noise)
+
+- Refined `php-idor-pdo-no-owner` (CLI/migrations/Admin/Auth/catalog/internal OOP service scoping + `agency_id`), `php-hardcoded-key` (word-bounded `iv`, cache/lookup/path exclusions), `sec-hardcoded-secret` & `cfg-default-creds` (`locales/*.json` skip + AEAD AAD context labels + `replace_with_` placeholders), `php-shell` (SQL backticks & `<script>` JS template literals), and `php-eval` (`$redis->eval()`).
+- Added support for regex-validated SQL identifier allowlists + `?` placeholder builders (`php-sqli-interp`), view `$e()` closures & `sanitizeRichHtml()` (`taint-php-xss`/`php-echo-row`), multi-line `setcookie()`, balanced-paren `CREATE TABLE` composite `PRIMARY KEY`s, non-webroot `migrations/*.sql`, and delegated Redsys/CMI verifiers & dual-mode `PROD`/`TEST` endpoints.
+
+---
+
 ## [v2.33.0] - 2026-12-22 (Pro + Community MIT)
 
 **Payment Gateways Fortress Pack: Redsys, Bizum, CMI Morocco, Stripe & PCI-DSS 4.0 (859 Pro Rules, 61 Autofixes, 36 Recipes)**
