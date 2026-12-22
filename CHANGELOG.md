@@ -8,6 +8,36 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.33.0] - 2026-12-22 (Pro + Community MIT)
+
+**Payment Gateways Fortress Pack: Redsys, Bizum, CMI Morocco, Stripe & PCI-DSS 4.0 (859 Pro Rules, 61 Autofixes, 36 Recipes)**
+
+Expands SecScan Pro from 837 to 859 unique rules (+22), 61 mechanical autofixes (+4), and 36 vetted fix recipes (+2): delivers dedicated cryptographic, business-logic, and compliance auditing for Redsys & Bizum (HMAC-SHA256/512, Ds_Response bypass, test keys, UrlOK vs MerchantURL, CVE-2026-5050), CMI Morocco (ver3 SHA-512 & pipe-escaping Hash Smuggling, okUrl bypass, 3DS mdStatus, ACTION=POSTAUTH idempotency), Stripe (empty whsec_ fail-open CVE-2026-41432/21894, raw-body verification, async unpaid sessions, refund/dispute clawback, Idempotency-Key, Customer spam), and PCI-DSS 4.0 Req 6.4.3/11.6.1/3.3 (zero CVV/PAN logging, checkout SRI/CSP, float-cents precision, coupon replay races).
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Redsys & Bizum Security Pack (+6 Rules, +1 Autofix)
+
+- Detects missing or non-constant-time `Ds_Signature` HMAC verification (`CVE-2026-5050` class), deprecated SHA-1/mcrypt signing, and bypassable `Ds_Response` loose `== 0` / `(int)<100` approval checks.
+- Flags Redsys public test key (`sq7HjrUOBfKmC576ILgskD5srU870gJ7`), test merchant `999008881`, and sandbox `sis-t.redsys.es` (+autofix), missing `Ds_Amount`/`Ds_Currency` reconciliation, browser `UrlOK` fulfillment & Bizum missing `Ds_Merchant_MerchantURL`, plus WordPress `woo-redsys-gateway-light <= 7.0` (`CVE-2026-5050`).
+
+### CMI Morocco Security Pack (+5 Rules, +1 Autofix)
+
+- Detects missing CMI `ver3` SHA-512 `HASH` verification, legacy `ver1`/`sha1`/`md5`, non-constant-time comparisons, and missing `\`/`|` escaping (Hash Parameter Smuggling).
+- Flags browser `okUrl` order fulfillment bypasses, loose `ProcReturnCode == '00'` & missing 3-D Secure `mdStatus` (`1..4`) checks, missing `amount` reconciliation or `ACTION=POSTAUTH` idempotency, and `testpayment.cmi.co.ma` / exposed `storeKey` (+autofix).
+
+### Stripe Deep Security Pack (+6 Rules)
+
+- Catches empty/optional `STRIPE_WEBHOOK_SECRET` fail-open bypasses (`CVE-2026-41432` & `CVE-2026-21894` class) and parsed/re-serialized JSON passed to `constructEvent()` instead of raw HTTP bytes.
+- Detects `checkout.session.completed` fulfilling without `payment_status === 'paid'` (async SEPA/OXXO `unpaid` bypass), missing `amount_total`/`currency` or `charge.refunded`/`charge.dispute.created` clawbacks, missing `Idempotency-Key` on financial creates, and `success_url` fulfillment / pre-payment Customer creation spam.
+
+### PCI-DSS 4.0 (Req 6.4.3 / 11.6.1 / 3.3) & Payment Integrity (+5 Rules, +2 Autofixes, +2 Recipes)
+
+- Detects prohibited CVV/CVC/PAN logging or DB/storage persistence, third-party `<script>` tags on checkout pages missing SRI `integrity=` or allowing `'unsafe-inline'`/`'unsafe-eval'` CSP, IEEE-754 `(int)($price * 100)` / `Math.floor` off-by-1-cent bugs (+autofix), non-atomic coupon replay races, and cleartext `http://` payment webhook URLs (+autofix).
+- Ships 2 vetted payment architecture recipes (`payment-redsys-bizum-cmi` and `payment-stripe-pci4`), bringing total recipes to 36.
+
+---
+
 ## [v2.32.0] - 2026-12-22 (Pro + Community MIT)
 
 **SQL/MySQL Mastery, Deep PHP Vanilla & JS Vanilla Protection + Late Dec 2026 Threat DB (837 Pro Rules, 57 Autofixes, 34 Recipes)**

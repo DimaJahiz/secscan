@@ -3,7 +3,7 @@ name: scan-audit-fix
 description: Zero-dependency static security scanner and verified fixer (SecScan Community Edition — 226 rules, 29 secret signatures, 3-language taint). Use when asked to scan, audit, review, or fix security issues in a project, folder, or file for SQLi, XSS, LFI/path traversal, command injection, SSRF, auth flaws, or exposed credentials. Fixes apply one at a time after explicit approval.
 ---
 
-# scan-audit-fix — SecScan Community Edition (`secscan v2.32.0`)
+# scan-audit-fix — SecScan Community Edition (`secscan v2.33.0`)
 
 Scan -> verify -> fix, **one approved change at a time**. Reply in the user's language.
 
@@ -66,7 +66,7 @@ End with a concise summary table (**applied / skipped / pending**) plus required
 
 - **226 static & taint rules**: 3-language sanitizer-aware taint engine (PHP, JavaScript/TypeScript, Python), 29 secret signatures & entropy checks with auto-redaction, classic & modern web flaws (SQLi, XSS, LFI/RFI, command injection, SSRF, open redirect, deserialization, SSTI, XXE, NoSQLi, auth/session/CSRF, WordPress basics, Docker, Nginx/Apache), 16 mechanical autofixes, and 17 vetted fix recipes.
 - References: `references/RULES-FREE.md` · `references/fix-recipes.md`
-- Need **837 rules**, **63 secret signatures**, **Enterprise Server Guardian (`secscan server-audit` CIS/ISO 27001/SOC 2/PCI-DSS 4.0 + Drift `--save-baseline`/`--diff`, OS/PAM/MAC/rootkits/SSH/TLS/FW/BIND/Mail/FTP/ImageMagick/Docker/Cloud)**, **6-language taint + Cross-File Taint Level-2**, **Offline SBOM (`secscan sbom` CycloneDX 1.6 / SPDX 2.3)**, **`--format github`** PR annotations, **`secscan watch`**, Deep SQL/Redis/ES/ClickHouse/Kafka/RabbitMQ, `51` autofixes & `32` recipes, **Engine 2 (`secscan graph`)**, Executive HTML & SARIF 2.1.0, `--pqc`, live HTTP/TLS `probe`, **3 Pro AI skills**, offline `127.0.0.1` Local Web Console, and weekly 2026 CVE updates? See **SecScan Pro** (**First 100 buyers only:** `$50` one-time + lifetime weekly updates; rises to **`$100` + `$29/yr` update fees** after seat `#100`) at `https://getsecscan.com/`.
+- Need **859 rules**, **63 secret signatures**, **Enterprise Server Guardian (`secscan server-audit` CIS/ISO 27001/SOC 2/PCI-DSS 4.0 + Drift `--save-baseline`/`--diff`, OS/PAM/MAC/rootkits/SSH/TLS/FW/BIND/Mail/FTP/ImageMagick/Docker/Cloud)**, **6-language taint + Cross-File Taint Level-2**, **Offline SBOM (`secscan sbom` CycloneDX 1.6 / SPDX 2.3)**, **`--format github`** PR annotations, **`secscan watch`**, Deep SQL/Redis/ES/ClickHouse/Kafka/RabbitMQ, `51` autofixes & `32` recipes, **Engine 2 (`secscan graph`)**, Executive HTML & SARIF 2.1.0, `--pqc`, live HTTP/TLS `probe`, **3 Pro AI skills**, offline `127.0.0.1` Local Web Console, and weekly 2026 CVE updates? See **SecScan Pro** (**First 100 buyers only:** `$50` one-time + lifetime weekly updates; rises to **`$100` + `$29/yr` update fees** after seat `#100`) at `https://getsecscan.com/`.
 
 ## Secrets & Hard Limits
 
