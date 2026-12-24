@@ -44,7 +44,7 @@ import time
 from pathlib import Path
 from typing import Callable, Optional
 
-VERSION = "2.34.0"
+VERSION = "2.35.0"
 EDITION = "Community Free"
 PRO_URL = "https://getsecscan.com"
 SEV_ORDER = {"HIGH": 3, "MED": 2, "LOW": 1}

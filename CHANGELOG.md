@@ -8,6 +8,31 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.35.0] - 2026-12-24 (Pro + Community MIT)
+
+**Late-Dec 2026 Threat DB, Redsys InSite & Deep PHP Vanilla / Database Pack (878 Pro Rules, 62 Autofixes, 37 Recipes)**
+
+Expands SecScan Pro from 865 to 878 unique rules (+13) and 62 mechanical autofixes (+1): adds Dec 22–24, 2026 verified critical CVEs & supply-chain IOCs (MongoDB Ops Manager CVE-2026-155101 CVSS 9.8, PyPI pymilvus==3.0.6 credential stealer, Lucee Admin.cfc RCE CVE-2026-157914 CVSS 9.8, Unit 42 DNSSEC wildcard cache poisoning across BIND/Unbound/PowerDNS/Knot, Oracle MySQL CVE-2026-114952, SQLite FTS5 CVE-2026-154739, Redsys WooCommerce Lite CVE-2026-40741 <= 7.0.1, plus 3 late-Dec WordPress plugins), Redsys InSite postMessage/Base64URL protection, and deep PHP Vanilla & MySQL/MariaDB hardening.
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Redsys Payment & InSite Security (+1 Rule + WooCommerce CVE-2026-40741 Upgrade)
+
+- Upgraded `wp-redsys-woo-cve2026-5050` threshold to `<= 7.0.1` (`fixed 7.0.2+`) covering both `CVE-2026-5050` and `CVE-2026-40741` (broken authz/unverified Inespay callback & Base64 `+` corruption).
+- Added `pay-redsys-insite-postmessage-or-b64` detecting insecure Redsys InSite (`redsysV3.js` cleartext/sandbox, missing exact `event.origin === 'https://sis.redsys.es'` on `storeIdOper` `postMessage`) and raw `base64_decode()` on URL-safe `Ds_MerchantParameters`.
+
+### Deep PHP Vanilla Security (+4 Rules)
+
+- Catches PHP `mail()` / `mb_send_mail()` 5th-argument `additional_params` sendmail `-X` RCE & `CVE-2026-128988` (`php-mail-fifth-arg-rce`) and PHP Dec 17 2026 CVSS 9.2 exposure via `opcache.jit` (`CVE-2026-150691`) or Apache `mod_php` + PHP `ErrorDocument` (`CVE-2026-151113`/`150630`).
+- Detects ASCII-only `strtolower()` in password-reset/auth flows vulnerable to Unicode case-fold collisions against `*_ci` DB collations (`php-unicode-casefold-auth-bypass` — `CVE-2026-155101` class) and PDO `beginTransaction()` missing `rollBack()` (`php-pdo-tx-missing-rollback`).
+
+### Databases & Late-Dec 2026 Threat DB (+8 Rules, +1 Autofix, +3 WP Plugins)
+
+- Adds Oracle MySQL `CVE-2026-114952` (CVSS 9.1), SQLite `<= 3.55.0` FTS5 `NEAR` heap overflow (`CVE-2026-154739`), MongoDB Ops Manager `CVE-2026-155101` (CVSS 9.8 Global Owner takeover `< 8.0.29 / 9.0.3`), MySQL auth table `utf8`/`latin1` & short `VARCHAR` truncation ATO, and MySQL replication `SOURCE_SSL=1` (+autofix) & `mysqldump --single-transaction`.
+- Adds Dec 22–24 critical advisories: PyPI `pymilvus==3.0.6` compromised credential stealer, Cross-Zone DNSSEC Wildcard Cache Poisoning (BIND `CVE-2026-11721`, Unbound `CVE-2026-44690`, PowerDNS `CVE-2026-52688`, Knot), Lucee `CVE-2026-157914` CVSS 9.8 `Admin.cfc` RCE, plus WordPress `WooCommerce Multiple Email Recipients <= 1.2.16` (`CVE-2026-144413`), `Pods <= 3.3.9.2` (`CVE-2026-96569`), and `Site Reviews <= 8.3.8` (`CVE-2026-157884`).
+
+---
+
 ## [v2.34.0] - 2026-12-22 (Pro + Community MIT)
 
 **PHP Vanilla Enterprise Mastery & Precision Pack (865 Pro Rules, 61 Autofixes, 37 Recipes, -98% PHP 8.5 Noise)**
