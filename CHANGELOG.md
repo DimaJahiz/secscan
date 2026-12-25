@@ -8,6 +8,30 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.36.0] - 2026-12-25 (Pro + Community MIT)
+
+**Dec 25, 2026 Threat DB & PHP Session Security Pack (885 Pro Rules, 63 Autofixes, 37 Recipes)**
+
+Expands SecScan Pro from 878 to 885 unique rules (+7) and 63 mechanical autofixes (+1): adds Dec 25, 2026 verified supply-chain IOCs & critical advisories (PyPI adalflow 1.1.5–1.1.13 credential stealer, skills.sh LeaderboardCoup AI coding agent malware IOCs, n8n Dec 23 Host RCE & MySQL SQLi < 1.123.112 / 2.50.19 / 3.7.5 / 3.8.1, facileManager < 6.0.11 CVE-2026-159443 / 159152 CVSS 10.0, LiteLLM Proxy GHSA-6g5v-v6mm-qqfv CVSS 9.9, Nu HTML Checker vnu < 26.12.22 GHSA-h42g-x9f9-rgvr CVSS 9.8, WordPress Contact Form 7 CVE-2026-114432 CVSS 9.8 & Accept Stripe Payments CVE-2026-147713), plus PHP session_regenerate_id(true) hardening & autofix.
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Supply-Chain & AI Agent Malware IOCs (+2 Rules)
+
+- Detects compromised PyPI `adalflow` 1.1.5–1.1.13 credential stealer (`pypi-adalflow-supplychain-dec2026`, Dec 24–25, 2026 — revert to `1.1.4`).
+- Detects `skills.sh` LeaderboardCoup AI coding agent supply-chain malware IOCs across `surge.sh` `.well-known/skills/index.json` manifests, disposable `-kit` skill repos, and `dxgibudget.exe`/`icmhost.exe` droppers (`supply-agent-skills-leaderboardcoup`).
+
+### Critical Late-Dec 2026 CVEs & Advisories (+4 Rules + 2 WP Plugins)
+
+- Adds `n8n` Dec 23 security batch (`n8n-dec2026-rce-sqli`: `GHSA-grmv-q83v-hvpr`, `GHSA-2mww-g3mx-q2gq`, `GHSA-w8hp-vwfm-fppx` -> `< 1.123.112 / 2.50.19 / 3.7.5 / 3.8.1`) and `facileManager < 6.0.11` CVSS 10.0 unauth SQLi & `ssh=key_priv` SSH private key leak (`php-facilemanager-cve2026-rce-sqli`, `CVE-2026-159443` / `CVE-2026-159152`).
+- Adds `LiteLLM Proxy` `GHSA-6g5v-v6mm-qqfv` CVSS 9.9 mixed-case `Content-Type` master-key takeover (`litellm-proxy-header-takeover`), `Nu HTML Checker` `vnu`/`vnu-jar < 26.12.22` (`vnu-checker-rce-cve2026`, `GHSA-h42g-x9f9-rgvr` CVSS 9.8 W3C breach RCE), plus WordPress `Contact Form 7` `6.2.0–6.2.3` (`CVE-2026-114432` -> `6.2.4`) and `Accept Stripe Payments <= 2.1.8` (`CVE-2026-147713` -> `2.1.9`).
+
+### PHP Session Fixation Hardening (+1 Rule, +1 Autofix)
+
+- Flags `session_regenerate_id()` / `session_regenerate_id(false)` omitting `true` (`$delete_old_session = true`) with safe mechanical autofix to `session_regenerate_id(true)` (`php-session-regenerate-no-delete`).
+
+---
+
 ## [v2.35.0] - 2026-12-24 (Pro + Community MIT)
 
 **Late-Dec 2026 Threat DB, Redsys InSite & Deep PHP Vanilla / Database Pack (878 Pro Rules, 62 Autofixes, 37 Recipes)**
