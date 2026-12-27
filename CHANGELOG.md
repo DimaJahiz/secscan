@@ -8,6 +8,39 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.38.0] - 2026-12-27 (Pro + Community MIT)
+
+**2026 Full-Year Threat DB Completion & Linux Anacron Backdoor Pack (914 Pro Rules, 63 Autofixes, 37 Recipes)**
+
+Crosses the 900+ Pro rules milestone (894 -> 914 unique rules, +20) with 63 secrets, 63 autofixes, and 37 recipes: closes full-year Jan-Dec 2026 threat gaps across Linux OS supply-chain backdoors, kernel & containers (Debian/Ubuntu/Kali anacron CVE-2026-159651 root LPE backdoor, systemd-homed CVE-2026-16742, Linux Kernel Januscape KVM escape CVE-2026-53359, containerd CVE-2026-5348 CVSS 9.4, runc CVE-2026-41579/119101/119614, Podman CVE-2026-94603), the March & June 2026 mega supply-chain waves (axios@1.14.1/plain-crypto-js RAT, litellm 1.82.7/8, telnyx 4.87.1/2, Trivy/Checkmarx GHA tag hijack, CanisterSprawl pgserve & @redhat-cloud-services/* RHSB-2026-006), DevOps/CI-CD (GitLab CE/EE CISA KEV CVSS 10.0 CVE-2026-97229/85706, Argo CD CVE-2026-159562, Gitea CVE-2026-60004 CVSS 9.8, Coolify CVE-2026-59737 CVSS 9.9, Jenkins plugins), proxies/Java/DBs (Caddy, Traefik CVSS 9.1, Envoy, Jetty, Tomcat, MongoDB Time-Series CVE-2026-8053, CloudNativePG CVSS 9.4), and self-hosted AI/Python (Ollama, vLLM, ComfyUI, Open WebUI, GitPython).
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Linux OS Backdoors, Kernel & Container Runtimes (+5 Rules)
+
+- Detects the Linux `anacron` supply-chain root LPE backdoor (`host-anacron-backdoor-cve2026-159651`, `CVE-2026-159651` in Debian/Ubuntu/Kali `2.3-46..2.3-53` & `2.3-50ubuntu1`, fixed `2.3-53.1` / `2.3-50ubuntu1.1`) across source `readtab.c`/symbols, Dockerfiles, live `dpkg`, `/usr/sbin/anacron` binary bytes, and `/tmp/anacron-XXXXXXX` 4096-byte / SHA-256 trigger files.
+- Adds `systemd-homed` unsigned home-record root LPE (`host-systemd-homed-lpe-cve2026`, `CVE-2026-16742` `< 261`), Linux Kernel 'Januscape' nested KVM shadow-paging UAF VM escape (`linux-kernel-januscape-kvm`, `CVE-2026-53359` honoring Ubuntu `linux-modules-*` changelogs), `containerd` (`CVE-2026-5348/53488` CVSS 9.4) & `runc` (`CVE-2026-41579/119101/119614`) escapes (`host-containerd-runc-escape-2026`), and `Podman` checkpoint annotation `--cap-drop` bypass (`host-podman-checkpoint-bypass-2026`, `CVE-2026-94603`).
+
+### 2026 Mega Supply-Chain Waves (+2 Rules)
+
+- Covers the March 2026 12-Day Supply-Chain Wave (`supply-march2026-axios-teampcp`): UNC1069 `axios@1.14.1`/`0.30.4` + `plain-crypto-js` RAT, TeamPCP `litellm==1.82.7`/`1.82.8` + `litellm_init.pth`, `telnyx==4.87.1`/`4.87.2`, `tpcp.tar.gz`, unpinned `aquasecurity/trivy-action`, `setup-trivy`, `checkmarx/kics-github-action`, and Trivy `v0.69.4`.
+- Detects CanisterSprawl npm worm (`pgserve`) and floating version ranges on `@redhat-cloud-services/*` (`RHSB-2026-006`, June 2026) via `supply-2026-redhat-canistersprawl`.
+
+### DevOps, CI/CD & Self-Hosted Platforms (+5 Rules)
+
+- Adds GitLab CE/EE CISA KEV CVSS 10.0 Onigmo RCE & path traversal (`gitlab-ce-ee-kev-2026`, `CVE-2026-97229` & `CVE-2026-85706`), Argo CD `argocd-repo-server` RCE (`argocd-repo-rce-cve2026`, `CVE-2026-159562`), actively exploited Gitea `diffpatch` git-hook RCE (`gitea-diffpatch-rce-cve2026`, `CVE-2026-60004` CVSS 9.8 & `CVE-2026-59774`), Coolify `< 4.2.0` cross-tenant container escape (`coolify-escape-cve2026`, `CVE-2026-59737`/`48739` CVSS 9.9), and Jenkins `script-security < 1422` (`CVE-2026-92125`) & `active-directory < 2.41.1` (`CVE-2026-48918`) RCE (`jenkins-plugins-rce-cve2026`).
+
+### Web Servers, Proxies & Databases (+5 Rules)
+
+- Adds Caddy `< v2.11.5` Upgrade/CONNECT hop-by-hop header leakage (`caddy-proxy-header-leak-cve2026`, `CVE-2026-55458`), Traefik HTTP/3 auth cross-contamination (`CVE-2026-88007` CVSS 9.1) & Envoy path/RBAC bypass (`CVE-2026-73553`/`26308`) (`traefik-envoy-auth-bypass-cve2026`), and Eclipse Jetty (`CVE-2026-2332`) & Apache Tomcat (`CVE-2026-29146`/`24880`/`34486`) smuggling/padding-oracle RCE (`jetty-tomcat-smuggling-oracle-2026`).
+- Adds MongoDB Server Time-Series FlatBSON OOB write RCE (`mongodb-timeseries-rce-cve2026`, `CVE-2026-8053` / `SERVER-126021` CVSS 8.8) and CloudNativePG `< 1.28.3 / 1.29.1` `COPY TO PROGRAM` pod RCE (`cloudnativepg-privesc-cve2026`, `CVE-2026-44477` CVSS 9.4).
+
+### Self-Hosted AI / LLM Stacks & Python Libraries (+3 Rules)
+
+- Detects Ollama `< 0.35.0` `/api/pull` root RCE (`CVE-2026-103663`) & vLLM `0.8.3..< 0.14.1` multimodal RCE (`CVE-2026-22778`) (`ai-ollama-vllm-rce-cve2026`), ComfyUI `<= 0.23.0` pickle RCE (`CVE-2026-68771`) & Open WebUI `< 0.13.0` tool code injection (`CVE-2026-0766`) (`ai-comfyui-openwebui-rce-cve2026`), and Python `GitPython < 3.1.60` argument-injection RCE (`py-gitpython-rce-cve2026`, `CVE-2026-87817`/`87818`/`67324`).
+
+---
+
 ## [v2.37.0] - 2026-12-27 (Pro + Community MIT)
 
 **Dec 27, 2026 Threat DB & PHP / Supply-Chain / Infra Pack (894 Pro Rules, 63 Autofixes, 37 Recipes)**
