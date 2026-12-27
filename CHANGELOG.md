@@ -8,6 +8,30 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.37.0] - 2026-12-27 (Pro + Community MIT)
+
+**Dec 27, 2026 Threat DB & PHP / Supply-Chain / Infra Pack (894 Pro Rules, 63 Autofixes, 37 Recipes)**
+
+Expands SecScan Pro from 885 to 894 unique rules (+9) with 63 mechanical autofixes and 37 recipes: adds Dec 25–27, 2026 verified PHP Composer advisories (robrichards/xmlseclibs CVE-2026-160417 CVSS 9.1 empty-HMAC SAML forgery, openspout/openspout CVE-2026-160405 XLSX OOM DoS, getgrav/grav-plugin-api CVE-2026-160448), Dec 25–27 GitHub Critical Malware Advisories (bitget-wallet-mcp/-skill/-cli, httpfetch, swiftfetch, centaur-sdk, pkgdiagpygl6ybc, fanza-baileys, supunfernando-bail, ati-scrolls-popups, relax.7, awan-baileys, @zervonexdev/baileys), authentik CVE-2026-160086/160087 CVSS 9.4 auth bypass, Proxmox VE spiceterm CVE-2026-157312 CVSS 9.9, CISA KEV Movable Type CVE-2026-125615/144980, Portabase CVE-2026-160449, Headplane CVE-2026-160454, plus 4 WordPress plugins (Simple Payment, DirectoryPress, WP Directory Kit, RapidChat).
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### PHP Composer & Web Advisories (+3 Rules)
+
+- Detects `robrichards/xmlseclibs < 3.2.1` / `4.0.0..< 5.0.3` vulnerable to `CVE-2026-160417` / `GHSA-mwcm-wf7h-hmgq` (CVSS 4.0 `9.1` Critical empty-HMAC SAML/XML signature forgery).
+- Detects `openspout/openspout` `3.4.0..< 4.33.1` / `5.0.0..< 5.16.1` (`php-openspout-xlsx-oom`, `CVE-2026-160405` XLSX `spans` memory exhaustion DoS) and `getgrav/grav-plugin-api` `1.0.0..< 1.1.41` (`php-grav-api-authz-cve2026`, `CVE-2026-160448` blueprint-upload authorization bypass).
+
+### Dec 25–27 GitHub Critical Malware Advisories (+1 Rule)
+
+- Detects malicious PyPI AI/MCP crypto-wallet packages (`bitget-wallet-mcp` `GHSA-q5mp-qqvh-6877`, `bitget-wallet-skill-cli`, `bitget-wallet-skill`, `bitget-wallet-cli`), PyPI droppers (`httpfetch`, `swiftfetch`, `centaur-sdk`, `pkgdiagpygl6ybc`), and npm Baileys/UI malware (`fanza-baileys`, `supunfernando-bail`, `ati-scrolls-popups`, `relax.7`, `awan-baileys`, `@zervonexdev/baileys`) across manifests, lockfiles, and MCP configs (`supply-dec2026-wallet-baileys-malware`).
+
+### Critical Infrastructure, CISA KEV & Self-Hosted CVEs (+5 Rules + 4 WP Plugins)
+
+- Adds `authentik < 2026.5.9 / 2026.8.0..< 2026.8.7` (`authentik-auth-bypass-cve2026`, `CVE-2026-160086` / `CVE-2026-160087` CVSS 9.4 Nginx forward-auth & OAuth2 JWT bypass), Proxmox VE `spiceterm < 3.4.3` (`host-proxmox-spiceterm-cve2026`, `CVE-2026-157312` CVSS 9.9 heap-overflow host escape), and CISA KEV Six Apart Movable Type `< 8.8.9 / 9.0.13 / 9.3.3` (`movable-type-cmdi-kev`, `CVE-2026-125615` CVSS 9.8 `mt-wizard.cgi` OS command injection & `CVE-2026-144980`).
+- Adds `Portabase` `1.38.0..< 1.39.3` (`portabase-masterkey-cve2026`, `CVE-2026-160449` CVSS 8.3 master key disclosure), `Headplane < 0.8.4` (`headplane-privesc-cve2026`, `CVE-2026-160454` `new_role=owner` privilege escalation), plus WordPress `Simple Payment < 2.5.25` (`CVE-2026-158522`), `DirectoryPress < 3.7.2` (`CVE-2026-159737`), `WP Directory Kit < 1.6.12` (`CVE-2026-159404`), and `RapidChat 1.0.0` (`CVE-2026-138229`, `conf="low"`).
+
+---
+
 ## [v2.36.0] - 2026-12-25 (Pro + Community MIT)
 
 **Dec 25, 2026 Threat DB & PHP Session Security Pack (885 Pro Rules, 63 Autofixes, 37 Recipes)**
