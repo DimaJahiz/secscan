@@ -8,6 +8,27 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.39.0] - 2026-12-28 (Pro + Community MIT)
+
+**Dec 28, 2026 Threat DB Update (922 Pro Rules, 63 Autofixes, 37 Recipes, +4 WP Plugins)**
+
+Expands SecScan Pro from 914 to 922 unique rules (+8) with 63 secrets, 63 autofixes, 37 recipes, and +4 WordPress plugins: adds Adminer <= 6.3.3 pre-auth pdo_pgsql NUL-byte RCE & MySQL dump SQLi (GHSA-ppcf-545x-q33p CVSS 9.8 / GHSA-g58q-jvwr-x3pg -> 6.3.4+), Apache ActiveMQ Classic 5.14.0..5.19.12 / 6.0.0..6.4.0 pre-auth WebSocket RCE (CVE-2026-149118 -> 5.19.13 / 6.4.1), Nodemailer < 11.4.1 STARTTLS stripping & attachDataUrls disclosure (CVE-2026-160626 CVSS 8.3 / CVE-2026-156110), m3u-editor < 0.14.13 SSRF/WebDAV/IDOR/XSS (CVE-2026-160400..160403), .NET MySqlConnector 2.4.0..< 3.1.0 deferred-TLS auth relay (CVE-2026-160212 CVSS 9.1), Dozzle < 11.6.0 CSRF log exfiltration (CVE-2026-160333), Python notte-core/notte-browser < 1.10.43 path traversal (CVE-2026-160119), Terminal Vim < 9.2.1608 modeline keycode CMDi (CVE-2026-160591 CVSS 8.5), plus WordPress Essential Addons for Elementor <= 6.8.12 (CVE-2026-151988), Masteriyo LMS < 3.5.3 (CVE-2026-152341), WP Fusion Lite < 3.48.4 (CVE-2026-159767), Wikiloops Track Player <= 1.0.1 (CVE-2026-1611), and Movable Type CVE-2026-139968 enrichment.
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Web, PHP, Email & Messaging CVEs (+4 Rules)
+
+- Detects Adminer `<= 6.3.3` across Composer (`vrana/adminer`), Docker/Compose (`adminer:<tag>`), and standalone `adminer*.php` files vulnerable to `GHSA-ppcf-545x-q33p` (CVSS 9.8 Critical pre-auth `pdo_pgsql` NUL-byte OpenSSL-engine RCE) and `GHSA-g58q-jvwr-x3pg` (CVSS 8.0 MySQL dump SQLi) — fixed in `6.3.4` (`php-adminer-pgsql-rce-cve2026`).
+- Detects Apache ActiveMQ Classic `5.14.0..5.19.12` / `6.0.0..6.4.0` across Maven/Gradle, Dockerfiles/Compose, `activemq.xml` (`ws://`/`wss://` connectors), and live `/opt`/`/usr/local` hosts vulnerable to `CVE-2026-149118` pre-auth WebSocket RCE — fixed in `5.19.13` / `6.4.1` (`activemq-websocket-rce-cve2026`).
+- Detects `nodemailer < 11.4.1` across `package.json`, `package-lock.json`, `pnpm-lock.yaml`, and `yarn.lock` (`npm-nodemailer-starttls-cve2026`, `CVE-2026-160626` / `GHSA-66j7-cqp9-q65m` CVSS 4.0 `8.3` STARTTLS stripping & `CVE-2026-156110`) and `m3u-editor < 0.14.13` (`m3u-editor-authz-ssrf-cve2026`, `CVE-2026-160400..160403` SSRF, WebDAV auth bypass, SVG XSS & playlist IDOR).
+
+### Database Client, Infra, AI Agents, Editor & WordPress (+4 Rules + 4 WP Plugins)
+
+- Adds .NET `MySqlConnector 2.4.0..< 3.1.0` deferred-TLS authentication relay (`dotnet-mysqlconnector-tls-relay-cve2026`, `CVE-2026-160212` / `GHSA-7mx5-fvfm-f6jj` CVSS 4.0 `9.1`), Dozzle `< 11.6.0` CSRF webhook log exfiltration (`dozzle-csrf-exfil-cve2026`, `CVE-2026-160333`), Python `notte-core` / `notte-browser < 1.10.43` `Content-Disposition` path traversal (`py-notte-traversal-cve2026`, `CVE-2026-160119`), and Terminal Vim `< 9.2.1608` modeline `t_*=` terminal keycode OS command injection (`vim-modeline-cmdi-cve2026`, `CVE-2026-160591` / `GHSA-f7c2-f595-5frh` CVSS 8.5).
+- Adds WordPress Dec 26–27 plugins under `wp-plugin-vulnerable`: `Essential Addons for Elementor <= 6.8.12` (`CVE-2026-151988` CVSS 7.5 SQLi -> `6.8.13`), `Masteriyo - LMS < 3.5.3` (`CVE-2026-152341` CVSS 8.8 CSRF -> `3.5.3`), `WP Fusion Lite < 3.48.4` (`CVE-2026-159767` -> `3.48.4`), and `Wikiloops Track Player <= 1.0.1` (`CVE-2026-1611`, `conf="low"`), plus Movable Type `CVE-2026-139968` (CVSS 9.3 Perl code injection `< 8.8.9/9.0.13/9.3.3`) enrichment.
+
+---
+
 ## [v2.38.0] - 2026-12-27 (Pro + Community MIT)
 
 **2026 Full-Year Threat DB Completion & Linux Anacron Backdoor Pack (914 Pro Rules, 63 Autofixes, 37 Recipes)**
