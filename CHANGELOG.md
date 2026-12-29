@@ -8,6 +8,47 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.41.0] - 2026-12-29 (Pro + Community MIT)
+
+**Dec 29, 2026 Threat DB Update (950 Pro Rules, 63 Autofixes, 37 Recipes, GiveWP CVE-2026-152575)**
+
+Expands SecScan Pro from 943 to 950 unique rules (+7) with 63 secrets, 63 autofixes, 37 recipes, and WordPress GiveWP CVE-2026-152575 upgrade: adds PaperCut NG/MF < 25.0.15 / < 26.0.8 actively exploited 4-step RCE/auth-bypass chain (CVE-2026-160619 CVSS 9.2, CVE-2026-160620 CVSS 9.2, CVE-2026-160616..160618, CVE-2026-150054), Apache mod_perl 1.99_09..2.0.14 heap overflow & Apache2::Status RCE (CVE-2026-151086, CVE-2026-154396..154398 -> 2.0.15+), Alinto SOGo < 5.12.13 unauthenticated session-cookie SQLi (CVE-2026-160954 CVSS 9.8), Unmark < 2026.2 unauthenticated user_token SQLi & mark_id authz bypass (CVE-2026-161347 CVSS 9.1 / CVE-2026-161348), Leantime < 3.10.0 JSON-RPC userId IDOR (CVE-2026-161341), self-hosted HaloPSA/HaloITSM/HaloCRM < 2.250.115 / < 2.264.9 Halo2Shell RCE (CVE-2026-160777 CVSS 9.8 / CVE-2026-160778 CVSS 9.2), PyPI PyGhost PyHost Cloud malware wave (MAL-2026-22331 / GHSA-rq64-rj34-7hc2), and GiveWP < 4.21.1.1 (CVE-2026-152575 CVSS 8.3 CSRF).
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Self-Hosted Infrastructure, Mail & Apache CVEs (+3 Rules)
+
+- Detects PaperCut NG/MF < 25.0.15 and 26.0.0..< 26.0.8 (plus unsupported 24.x and insecure release-station.require-shared-secret=false in server.properties) vulnerable to the actively exploited Dec 29 4-step RCE/auth-bypass chain (papercut-rce-authbypass-cve2026: CVE-2026-160619 CVSS 9.2, CVE-2026-160620 CVSS 9.2, CVE-2026-160616..160618, CVE-2026-150054).
+- Detects Apache mod_perl 1.99_09..2.0.14 across cpanfile/Makefile.PL/containers/Apache configs, exposed Apache2::Status handlers without Require local, and Linux host modules vulnerable to CVE-2026-151086 heap overflow & CVE-2026-154396..154398 RCE/file-overwrite (apache-mod-perl-rce-cve2026 -> 2.0.15+).
+- Detects Alinto SOGo 2.0.0..5.12.12 (including mailcow/sogo containers and host packages) vulnerable to CVE-2026-160954 (CVSS 9.8 Critical unauthenticated session-cookie SQLi -> 5.12.13+, sogo-session-sqli-cve2026).
+
+### PHP Web Apps, .NET Self-Hosted RCE, PyPI Malware & WordPress (+4 Rules + GiveWP Upgrade)
+
+- Adds Unmark < 2026.2 unauthenticated user_token SQLi & mark_id authz bypass (php-unmark-sqli-authz-cve2026, CVE-2026-161347 CVSS 9.1 / CVE-2026-161348), Leantime < 3.10.0 JSON-RPC userId IDOR (php-leantime-idor-cve2026, CVE-2026-161341), and self-hosted HaloPSA/HaloITSM/HaloCRM < 2.250.115 / < 2.264.9 Halo2Shell RCE (dotnet-halopsa-rce-cve2026, CVE-2026-160777 CVSS 9.8 / CVE-2026-160778 CVSS 9.2).
+- Adds PyPI PyGhost PyHost Cloud supply-chain malware detection across tg-pyhost-sync*, tg-cyber-*, tg-flash-cloud-*, pyhrev101, and impor-lang (pypi-pyghost-supplychain-malware, MAL-2026-22331 / GHSA-rq64-rj34-7hc2) and upgrades WordPress GiveWP threshold to < 4.21.1.1 covering CVE-2026-152575 (CVSS 8.3 CSRF).
+
+---
+
+## [v2.40.0] - 2026-12-28 (Pro + Community MIT)
+
+**PHP / Payment / Redis / SSRF / 2FA / Shell / JS Real-World Audit Hardening Pack (943 Pro Rules, 63 Autofixes, 37 Recipes)**
+
+Expands SecScan Pro from 922 to 943 unique rules (+21) plus 2 cross-module secscan_graph.py drift checks: adds Redis signed-JSON integrity (php-redis-unsigned-json-tamper), IPv6 transition & arbitrary SMTP SSRF guards, UTF-16/32 BOM XXE & authority-less URL scheme bypasses, strict keyset cursor date validation, late-webhook hold-expiry & CurrencyService::convertFromEurCents array-cast payment protections, refund release column consistency, Redis Lua rate-limit fail-open & optional TOTP-disable guards, outbox/duplicate-submit token redaction, template breakout, Throwable HTTP leak, double-escaped i18n, shell PID tmpfile/set-e grep, UI lock drift, and cross-module rate-limit bucket & signed-settings key drift checks.
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Redis Integrity, SSRF, Payments & Auth/2FA Audit Rules (+21 Rules)
+
+- Adds 6 Redis/SSRF/XML/URL hardening rules (php-redis-unsigned-json-tamper, php-ssrf-ipv6-transition-bypass, php-smtp-ssrf-arbitrary-port, php-xxe-bom-encoding-bypass, php-url-scheme-without-authority, php-keyset-cursor-unvalidated-date).
+- Adds 5 payment/inventory/logic rules (pay-late-webhook-after-hold-expiry, pay-mode-secret-prefix-unvalidated, pay-currency-convert-array-as-int, pay-refund-release-missing-crossing-cols, logic-age-bucket-client-trust).
+- Adds 10 auth/2FA/privacy/output/shell/UI rules (php-ratelimit-redis-failopen, php-totp-disable-optional-code, php-outbox-audit-secret-unredacted, php-duplicate-submit-token-leak, php-template-tag-breakout-or-unbound-csp, php-throwable-message-http-leak, php-double-escaped-i18n, sh-predictable-tmpfile-pid, sh-set-e-grep-abort, js-ui-lock-bypassed-controls).
+
+### Cross-Module secscan_graph.py Drift Checks (+2 Checks)
+
+- Adds graph-ratelimit-bucket-drift (verifies every auth/hold/lookup/reset rateLimitMiddleware() bucket literal across PHP routes is listed in isStrictRateBucket()) and graph-signed-settings-key-drift (verifies every sensitive getSetting/saveSetting key is in SIGNED_SETTINGS).
+
+---
+
 ## [v2.39.0] - 2026-12-28 (Pro + Community MIT)
 
 **Dec 28, 2026 Threat DB Update (922 Pro Rules, 63 Autofixes, 37 Recipes, +4 WP Plugins)**
