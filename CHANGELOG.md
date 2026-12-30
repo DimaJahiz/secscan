@@ -8,6 +8,31 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.43.0] - 2026-12-30 (Pro + Community MIT)
+
+**Native Offline Zero-Dependency MCP Server (`secscan mcp serve` & `install.py --mcp`, 958 Pro Rules)**
+
+Launches SecScan Pro's Native Offline Zero-Dependency MCP Server (`secscan mcp serve` / `secscan mcp config` / `install.py --mcp`) built in 100% pure Python 3.8+ standard library (stdio JSON-RPC 2.0, MCP 2025-06-18 / 2025-03-26 / 2024-11-05): exposes 9 strictly read-only security tools (`secscan_scan`, `secscan_graph`, `secscan_graph_query`, `secscan_sbom`, `secscan_server_audit`, `secscan_map`, `secscan_explain`, `secscan_recipes`, `secscan_probe`) and 2 resources (`secscan://info`, `secscan://recipes`) with `--root` workspace confinement, automatic secret redaction, stdout frame isolation, and one-command IDE registration for Claude Code, Cursor, Windsurf, OpenAI Codex, Antigravity, VS Code Copilot, Cline/Roo Code, Zed, and Claude Desktop.
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Native Offline Zero-Dependency MCP Server (`scripts/secscan_mcp.py`)
+
+- Pure Python 3.8+ standard library Model Context Protocol server (`secscan mcp serve`, zero `pip install`, zero Docker, zero cloud uploads) supporting MCP `2025-06-18`, `2025-03-26`, and `2024-11-05` over `stdio` JSON-RPC 2.0 (NDJSON + transparent bidirectional `Content-Length` framing).
+- Exposes 9 strictly read-only tools (`secscan_scan`, `secscan_graph`, `secscan_graph_query`, `secscan_sbom`, `secscan_server_audit`, `secscan_map`, `secscan_explain`, `secscan_recipes`, and dry-run-by-default `secscan_probe`) plus 2 info resources (`secscan://info`, `secscan://recipes`).
+
+### Zero-Trust MCP Security Hardening
+
+- Strict `--root DIR` / `SECSCAN_MCP_ROOT` workspace confinement blocking `../` path traversal and symlink escapes across all path/root tools before filesystem existence checks.
+- Automatic secret redaction on all scan snippets, `contextlib.redirect_stdout` frame isolation, 2 MB incoming message limit, zero destructive or shell-executing tools, and dual-gated remote HTTP probing (`--allow-remote-probe` + exact `allow_host` match).
+
+### One-Command Multi-IDE MCP Registration (`install.py --mcp` & `secscan mcp config`)
+
+- Upgraded `install.py --ide all --mcp` to non-destructively merge `secscan-pro` into IDE MCP JSON configs (atomic writes, symlink refusal, `--dry-run` preview) alongside all 3 Pro AI skills.
+- Added `secscan mcp config --ide claude|cursor|windsurf|codex|antigravity|vscode|generic` generating copy-pasteable JSON configs plus `claude mcp add` / `codex mcp add` one-liners, verified across 38/38 selftest suites (`selftest_v243.py` 37/37 checks, 0 self-scan findings).
+
+---
+
 ## [v2.42.0] - 2026-12-30 (Pro + Community MIT)
 
 **Dec 30, 2026 Threat DB Update (958 Pro Rules, 63 Autofixes, 37 Recipes, +3 WP Plugins)**
