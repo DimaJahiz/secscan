@@ -8,6 +8,27 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.42.0] - 2026-12-30 (Pro + Community MIT)
+
+**Dec 30, 2026 Threat DB Update (958 Pro Rules, 63 Autofixes, 37 Recipes, +3 WP Plugins)**
+
+Expands SecScan Pro from 950 to 958 unique rules (+8) with 63 secrets, 63 autofixes, 37 recipes, and +3 WordPress plugins: adds Linux kernel 3.6..<7.4 ConfusedTCP remote ICMP/TCP type-confusion memory corruption (CVE-2026-157840 -> 6.18.71 / 7.3.11 / 7.4+), CISA KEV Dec 29 GLPI GenericObject 2.12.0..2.14.14 PHP locale code-injection RCE (CVE-2026-52728 -> 2.14.15+) & Teclib GLPI < 9.5.2 (CVE-2020-15175 -> 9.5.2+), Meteor < 3.4.4 / < 3.5.5 accounts-passwordless NoSQL injection ATO (CVE-2026-162164 CVSS 9.3), Wing FTP Server < 8.2.7 Lua session loadfile() root LPE (CVE-2026-149663 CVSS 9.4), node-forge < 1.5.0 X.509 constraint validation bypass (CVE-2026-159116 / GHSA-j9p8-jr9h-jf4f), Apache httpclient5 5.6..5.6.5 / 5.7.0-alpha/beta SPKI TLS pinning bypass (CVE-2026-135460/135461 -> 5.6.6+ / 5.7.0+), Apache Karaf < 4.4.14 / 4.5.0 shell alias escalation (CVE-2026-146959) & Calcite Avatica 1.2..1.29 JdbcMeta IDOR (CVE-2026-141098 -> 1.30.0+), code-ollama <= 0.36.0 grepSearch OS command injection (CVE-2026-160496 -> 0.36.1+), plus WordPress Custom Price for WooCommerce < 1.1.34 (CVE-2026-152559), Points and Rewards for WooCommerce < 2.10.5 (CVE-2026-162143), and WP Crowdfunding < 2.3.0 (CVE-2026-159903).
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Linux Kernel, CISA KEV PHP & Self-Hosted Infrastructure (+4 Rules)
+
+- Detects Linux kernel 3.6..< 7.4 ConfusedTCP remote IPv4-ICMP/IPv6-socket type confusion memory corruption (linux-kernel-confusedtcp-cve2026, CVE-2026-157840 -> 6.18.71 / 7.3.11 / 7.4+, honoring distro changelogs on LTS branches).
+- Detects CISA KEV Dec 29 GLPI GenericObject 2.12.0..2.14.14 PHP locale code-injection RCE (CVE-2026-52728 / GHSA-6r3j-74pf-v7q5 -> 2.14.15+) and Teclib GLPI 0.70..< 9.5.2 pluginimage.send.php .htaccess deletion (CVE-2020-15175 -> 9.5.2+, php-glpi-kev-rce-cve2026).
+- Detects Meteor < 3.4.4 / 3.5.0..< 3.5.5 accounts-passwordless NoSQL injection account takeover oracle (js-meteor-passwordless-nosqli-cve2026, CVE-2026-162164 CVSS 9.3 -> 3.4.4+ / 3.5.5+) and Wing FTP Server < 8.2.7 Lua session loadfile() root LPE (host-wingftp-lpe-cve2026, CVE-2026-149663 CVSS 9.4 -> 8.2.7+).
+
+### npm, Apache Java, AI Tooling & WordPress (+4 Rules + 3 WP Plugins)
+
+- Detects node-forge < 1.5.0 improper X.509 basicConstraints/keyUsage/pathLenConstraint enforcement (npm-node-forge-cert-bypass-cve2026, CVE-2026-159116 / GHSA-j9p8-jr9h-jf4f -> 1.5.0+) and code-ollama <= 0.36.0 grepSearch OS command injection (ai-code-ollama-cmdi-cve2026, CVE-2026-160496 -> 0.36.1+).
+- Detects Apache httpclient5 5.6.0..5.6.5 / 5.7.0-alpha/beta SPKI TLS pinning bypass (java-apache-httpclient-pinning-cve2026, CVE-2026-135460/135461 -> 5.6.6+ / 5.7.0+), Apache Karaf < 4.4.14 / 4.5.0 shell:alias escalation (CVE-2026-146959) & Calcite Avatica 1.2.0..1.29.0 JdbcMeta IDOR (CVE-2026-141098 -> 1.30.0+, java-apache-karaf-avatica-cve2026), plus WordPress Custom Price for WooCommerce < 1.1.34 (CVE-2026-152559), Points and Rewards for WooCommerce < 2.10.5 (CVE-2026-162143), and WP Crowdfunding < 2.3.0 (CVE-2026-159903).
+
+---
+
 ## [v2.41.0] - 2026-12-29 (Pro + Community MIT)
 
 **Dec 29, 2026 Threat DB Update (950 Pro Rules, 63 Autofixes, 37 Recipes, GiveWP CVE-2026-152575)**

@@ -11,7 +11,7 @@ Included in Community (Free):
   * Safe single-line autofixes with automatic backup & syntax verification (`apply`, `undo`, `fix`)
   * Output formats: brief, text, json, md
 
-Need 950 rules, 63 secret signatures, Enterprise Server Guardian (server-audit CIS/ISO/SOC2/PCI), 6-language taint + cross-file taint, Offline SBOM,
+Need 958 rules, 63 secret signatures, Enterprise Server Guardian (server-audit CIS/ISO/SOC2/PCI), 6-language taint + cross-file taint, Offline SBOM,
 Weak Crypto + Post-Quantum (--pqc) Crypto-BOM, 2026 KEV/0-day threat packs, Engine 2 (`secscan graph` offline
 codebase knowledge & attack-surface graph), live HTTP/TLS surface probing (`probe`), Executive HTML & GitHub
 Code Scanning SARIF 2.1.0 reports, PR git-diff scanning (`--changed`/`--staged`), SARIF `triage`, 3-gate
@@ -44,7 +44,7 @@ import time
 from pathlib import Path
 from typing import Callable, Optional
 
-VERSION = "2.41.0"
+VERSION = "2.42.0"
 EDITION = "Community Free"
 PRO_URL = "https://getsecscan.com"
 SEV_ORDER = {"HIGH": 3, "MED": 2, "LOW": 1}
