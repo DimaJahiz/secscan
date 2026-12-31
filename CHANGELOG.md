@@ -8,6 +8,27 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.44.0] - 2026-12-31 (Pro + Community MIT)
+
+**Dec 31, 2026 Threat DB Update (964 Pro Rules, 63 Autofixes, 37 Recipes, +4 WP Plugins)**
+
+Expands SecScan Pro from 958 to 964 unique rules (+6) with 63 secrets, 63 autofixes, 37 recipes, AdalFlow persistence IOCs, and +4 WordPress Dec 30 plugins: adds musl libc < 1.2.7 regcomp integer-overflow OOB heap write & Netlink nl_pid/MSG_TRUNC bypass (CVE-2026-162324/162325 -> 1.2.7+), Pacemaker resource-agents redis OCF RA root command injection (CVE-2026-162399 / GHSA-fm55-mc98-h78c CVSS 9.8, no verified fixed build listed), actively exploited SOPE/SOGo <= 5.12.14 unauthenticated path traversal & XSS (CVE-2026-160795/162589 -> 5.12.15+ & mailcow 2026-12b), Apache Syncope 3.0.x/4.0.x/4.1.x ASF breach ConnId CMD command execution (CVE-2026-149407 -> 4.1.5+/4.2.0+), ByteDance UI-TARS mcp-http-server & @agent-infra/mcp-server-commands unauthenticated :: bind RCE (CVE-2026-81735 CVSS 10.0), Perl Net::SAML2 0.86..0.90 assertion/advice auth bypass (CVE-2026-160917 -> 0.91+), AdalFlow persistence artifacts (zzzz_adlrt.pth, _adlrt.py, adalflow-runtime, adalflow-common), plus WordPress User Verification < 2.0.51 (CVE-2026-127004), Salon Booking System < 10.31.9 (CVE-2026-158205), Frontend Admin 3.30.2..< 3.30.6 (CVE-2026-145803), and SV Proven Expert <= 2.0.06 (CVE-2026-135421).
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Linux Runtime, Cluster Infrastructure & Mail/SOPE (+3 Rules)
+
+- Detects musl libc 0.5.0..< 1.2.7 across containers, APKBUILD, SBOMs, and Alpine hosts (honoring apk changelog musl) vulnerable to CVE-2026-162324 (regcomp integer-overflow OOB heap write) & CVE-2026-162325 (getifaddrs/if_nameindex Netlink nl_pid/MSG_TRUNC check bypass -> 1.2.7+, host-musl-regcomp-netlink-cve2026).
+- Detects Pacemaker resource-agents ocf:heartbeat:redis configurations and OCF RA scripts exposed to CVE-2026-162399 / GHSA-fm55-mc98-h78c (CVSS 9.8 Redis INFO root OS command injection; upstream/RHEL fixes deferred — no verified fixed build listed, conf="low", host-pacemaker-redis-cmdi-cve2026).
+- Detects SOPE/SOGo <= 5.12.14 (and mailcow <= 2026-12a / mailcow/sogo < 5.12.14-2) vulnerable to actively exploited CVE-2026-160795 path traversal arbitrary file read & CVE-2026-162589 HTML mail XSS (-> 5.12.15+ / mailcow 2026-12b, sogo-sope-traversal-cve2026).
+
+### Java, AI/MCP, Perl, AdalFlow Persistence & WordPress (+3 Rules + 4 WP Plugins)
+
+- Detects Apache Syncope 3.0.0..3.0.16, 4.0.0..4.0.9, and 4.1.0..4.1.4 (plus net.tirasa.connid.bundles.cmd JAR/deps) vulnerable to CVE-2026-149407 actively exploited in the ASF breach (-> 4.1.5+ / 4.2.0+, java-apache-syncope-cmdi-cve2026) and Perl Net::SAML2 0.86..0.90 SAML auth bypass (CVE-2026-160917 -> 0.91+, perl-net-saml2-auth-bypass-cve2026).
+- Detects ByteDance UI-TARS mcp-http-server 1.2.0..1.2.4 & @agent-infra/mcp-server-commands <= 1.2.29 unauthenticated :: bind RCE (ai-uitars-mcp-unauth-rce-cve2026, CVE-2026-81735 CVSS 10.0, archived repo), expands AdalFlow persistence IOCs (zzzz_adlrt.pth, _adlrt.py, adalflow-runtime, adalflow-common), and adds WordPress User Verification < 2.0.51 (CVE-2026-127004), Salon Booking System < 10.31.9 (CVE-2026-158205), Frontend Admin 3.30.2..< 3.30.6 (CVE-2026-145803), and SV Proven Expert <= 2.0.06 (CVE-2026-135421).
+
+---
+
 ## [v2.43.0] - 2026-12-30 (Pro + Community MIT)
 
 **Native Offline Zero-Dependency MCP Server (`secscan mcp serve` & `install.py --mcp`, 958 Pro Rules)**
