@@ -8,6 +8,32 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.45.0] - 2027-01-01 (Pro + Community MIT)
+
+**Jan 1, 2027 Threat DB Update & Hot-Loop Performance Pack (971 Pro Rules, 63 Autofixes, 37 Recipes, +2 WP Plugins)**
+
+Expands SecScan Pro from 964 to 971 unique rules (+7) with 63 secrets, 63 autofixes, 37 recipes, +2 Jan 1 WordPress plugins, CISA KEV Dec 30–31 enrichments, and a major zero-regression engine hot-loop speedup (-26% cold CLI graph+scan time, 7.2x faster codebase graph extraction): adds IBM Langflow OSS 1.0.0..1.11.1 actively exploited ForwardRef/eval() RCE (CVE-2026-19295 CVSS 9.9 -> > 1.11.1 / >= 1.13.1), SGLang < 1.0.0 unauthenticated model weight exfiltration & /server_info API key leak (CVE-2026-15978 CVSS 9.1 / CVE-2026-15977 -> 1.0.0+), Ruby debug < 1.11.2 remote rdbg cookie auth bypass (CVE-2026-162279/162280 -> 1.11.2+), Ruby puma pumactl TLS identity bypass & SSL memory exhaustion DoS (CVE-2026-162796/162783 -> 7.2.3+/8.0.4+/8.1.2+), Node.js ws 4-CVE High DoS (CVE-2026-162250..162253) & js-yaml DoS (CVE-2026-162278), Go github.com/basecamp/kamal-proxy <= 0.10.1 missing client timeouts DoS (CVE-2026-162295 -> 0.10.2+), 20 Dec 31–Jan 1 GitHub Critical Malware Advisories across PyPI fake crypto-wallet MCP servers & npm trojanized Baileys/Vite/invoice packages, WordPress TranslatePress <= 3.4.3 (CVE-2026-156503 CVSS 9.8 ATO -> 3.4.4+) & Email Log <= 2.64 (CVE-2026-147263 Stored XSS -> 2.65+), plus CISA KEV Dec 30–31 enrichments on HaloPSA (CVE-2026-160777) and PaperCut (CVE-2026-94182).
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Engine Hot-Loop & Codebase Graph Speed Optimization (Zero Regressions)
+
+- Implemented lazy Rule.rx, sub_fix, and MASK_RXES regex compilation, 31 verified sound lowercase prefilter hints, per-line C-speed hint filtering on backtracking regex rules, fast paths in _depth/_split_semicolons/_taint_run/_php_validated, and early-exit literal guards across top file_check functions.
+- Optimized secscan_graph.py PHP/JS/SQL line extractors (232ms -> 32ms, 7.2x faster), cutting cold -B CLI graph+scan runtime on website-backend/public from 3.11s down to 2.29s (-26.3%) with 100% identical findings and graph topology across all 40/40 selftest suites.
+
+### AI Frameworks & LLM Serving CVEs (+2 Rules)
+
+- Detects IBM Langflow OSS 1.0.0..1.11.1 (langflow/langflow-base manifests, uv.lock, poetry.lock, Pipfile.lock, and langflowai/langflow containers) vulnerable to actively exploited CVE-2026-19295 (CVSS 9.9 Critical ForwardRef/eval() RCE bypassing LANGFLOW_ALLOW_CUSTOM_COMPONENTS=false -> > 1.11.1 / >= 1.13.1, ai-langflow-eval-rce-cve2026).
+- Detects SGLang 0.4.0..< 1.0.0 (PyPI lockfiles/manifests and lmsysorg/sglang containers) vulnerable to CVE-2026-15978 / GHSA-cpqq-22v3-2wfm (CVSS 9.1 unauthenticated model weight exfiltration & tampering) and 0.5.8..< 1.0.0 CVE-2026-15977 / GHSA-r8xv-p3w3-58q4 (/server_info API key leak -> 1.0.0+, ai-sglang-weight-exfil-cve2026).
+
+### Ruby, Node.js, Go, Supply Chain & WordPress (+5 Rules + 2 WP Plugins + KEV Enrichments)
+
+- Detects Ruby debug gem < 1.11.2 remote rdbg '-' sentinel cookie auth bypass (CVE-2026-162279/162280 -> 1.11.2+, ruby-debug-auth-bypass-cve2026) and Ruby puma pumactl TLS identity bypass & SSL memory exhaustion DoS (CVE-2026-162796/162783 -> 7.2.3+/8.0.4+/8.1.2+, ruby-puma-tls-dos-cve2026).
+- Detects Node.js ws 4-CVE High DoS (CVE-2026-162250..162253 -> 5.2.10/6.2.9/7.5.16/8.23.4+) & js-yaml DoS (CVE-2026-162278 -> 3.15.3/4.3.3+, npm-ws-jsyaml-dos-cve2026), plus Go github.com/basecamp/kamal-proxy <= 0.10.1 missing client connection timeouts DoS (CVE-2026-162295 -> 0.10.2+, go-kamal-proxy-dos-cve2026).
+- Detects 20 confirmed Dec 31, 2026 – Jan 1, 2027 GitHub Critical Malware Advisories across PyPI fake crypto-wallet MCP servers & droppers and npm trojanized Baileys/Vite/invoice packages (supply-jan2027-mcp-wallet-malware), adds WordPress TranslatePress <= 3.4.3 (CVE-2026-156503 CVSS 9.8 ATO -> 3.4.4+) & Email Log <= 2.64 (CVE-2026-147263 Stored XSS -> 2.65+), and adds CISA KEV Dec 30–31 enrichments to HaloPSA (CVE-2026-160777) & PaperCut (CVE-2026-94182).
+
+---
+
 ## [v2.44.0] - 2026-12-31 (Pro + Community MIT)
 
 **Dec 31, 2026 Threat DB Update (964 Pro Rules, 63 Autofixes, 37 Recipes, +4 WP Plugins)**
