@@ -11,7 +11,7 @@ Included in Community (Free):
   * Safe single-line autofixes with automatic backup & syntax verification (`apply`, `undo`, `fix`)
   * Output formats: brief, text, json, md
 
-Need 971 rules, 63 secret signatures, Native Offline MCP Server (`mcp serve`), Enterprise Server Guardian (server-audit CIS/ISO/SOC2/PCI), 6-language taint + cross-file taint, Offline SBOM,
+Need 980 rules, 63 secret signatures, Native Offline MCP Server (`mcp serve`), Enterprise Server Guardian (server-audit CIS/ISO/SOC2/PCI), 6-language taint + cross-file taint, Offline SBOM,
 Weak Crypto + Post-Quantum (--pqc) Crypto-BOM, 2026 KEV/0-day threat packs, Engine 2 (`secscan graph` offline
 codebase knowledge & attack-surface graph), live HTTP/TLS surface probing (`probe`), Executive HTML & GitHub
 Code Scanning SARIF 2.1.0 reports, PR git-diff scanning (`--changed`/`--staged`), SARIF `triage`, 3-gate
@@ -44,7 +44,7 @@ import time
 from pathlib import Path
 from typing import Callable, Optional
 
-VERSION = "2.45.0"
+VERSION = "2.46.0"
 EDITION = "Community Free"
 PRO_URL = "https://getsecscan.com"
 SEV_ORDER = {"HIGH": 3, "MED": 2, "LOW": 1}
@@ -3247,7 +3247,7 @@ def cmd_rules(args):
         cwe_str = f" ({r.cwe})" if args.cwe and r.cwe else ""
         tags = ("  [autofix]" if r.autofix else "") + ("  [pedantic]" if r.id in _PEDANTIC_RULES else "")
         print(f"{r.sev:4} {r.id:32} {r.title}{cwe_str}{tags}")
-    print(f"\nTotal rules ({EDITION}): {len(RULES)}  |  Full 971-rule engine + MCP server + server-audit + secscan graph: {PRO_URL}")
+    print(f"\nTotal rules ({EDITION}): {len(RULES)}  |  Full 980-rule engine + MCP server + server-audit + secscan graph: {PRO_URL}")
     return 0
 
 

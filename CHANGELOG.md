@@ -8,6 +8,32 @@ All notable releases for **SecScan Community (MIT)** and **SecScan Pro** are doc
 
 ---
 
+## [v2.46.0] - 2027-01-02 (Pro + Community MIT)
+
+**Jan 2, 2027 Threat DB Update (980 Pro Rules, 63 Autofixes, 37 Recipes, +4 WP Plugins)**
+
+Expands SecScan Pro from 971 to 980 unique rules (+9) with 63 secrets, 63 autofixes, 37 recipes, and +4 Jan 1–2 WordPress plugins: adds Linux kernel 3.13..<7.4 BunkerBuster IPv6 Netfilter fragment firewall bypass (CVE-2026-157642 -> 6.6.166 / 6.12.123 / 6.18.69 / 7.3.10 / 7.4+, honoring distro changelogs & disable_ipv6=1), LiteSpeed Web Server Enterprise < 6.3.7 & OpenLiteSpeed < 1.9.3 lscgid LS_STDERR_LOG root LPE (CVE-2026-163990 / GHSA-g2wg-f9qp-q764), Image::ExifTool 13.0..<13.68 Perl metadata eval RCE (CVE-2026-151084 CVSS 9.8 & CVE-2026-7580, honoring Debian DSA-6744-1 13.25+dfsg-1+deb13u1), ONLYOFFICE Document Server < 10.0.0 path traversal arbitrary file write (CVE-2026-97727 / GHSA-qjgm-chg5-jh2v CVSS 8.6 -> 10.0.0+), Dolibarr ERP CRM 8.0.0..24.0.4 unauthenticated LDAP empty-password auth bypass (CVE-2026-163740 / GHSA-p8q6-wvc4-q7xm CVSS 9.8 -> 24.0.5+), NocoBase / @nocobase/database < 2.2.59 targetCollection admin escalation (CVE-2026-163905 / GHSA-w4fp-8fph-xqfr CVSS 9.8 -> 2.2.59+), Python fastavro < 1.16.0 read_array() memory exhaustion DoS (CVE-2026-163770 / GHSA-7249-p7w2-5779 -> 1.16.0+), Apache Kyuubi 1.6.0..1.12.0 Hive JDBC client JVM RCE & LDAP auth bypass (CVE-2026-102617 / CVE-2026-86266 -> 1.12.1+), ProjectDiscovery nuclei-templates v10.5.6 / code/probes/ CI token-stealer compromise + 7 Jan 1–2 GitHub Critical Malware Advisories (amazon-payment-services@0.0.2, @gpzhang2001/sharpkit-tools-*@0.4.0, voidx-helper, cryptonia, kryptonia), plus WordPress Contest Gallery < 35.0.3 (CVE-2026-160013 CVSS 9.9 RCE), WPFunnels < 3.13.16 (CVE-2026-159974), All-in-One Video Gallery < 5.5.0 (CVE-2026-162597), and RepairBuddy < 4.1248 (CVE-2026-162599).
+
+**Highlights:** `pro_rules` · `community_rules` · `secret_rules` · `autofixes` · `recipes`
+
+### Linux Kernel, LiteSpeed/OpenLiteSpeed & ExifTool (+3 Rules)
+
+- Detects Linux kernel 3.13..< 7.4 vulnerable to CVE-2026-157642 (BunkerBuster Netfilter nf_conntrack_reasm() IPv6 fragment firewall bypass -> 6.6.166 / 6.12.123 / 6.18.69 / 7.3.10 / 7.4+), honoring Debian DSA-6739-1 / DSA-6743-1 changelogs and net.ipv6.conf.all.disable_ipv6=1 mitigation (linux-kernel-bunkerbuster-cve2026).
+- Detects LiteSpeed Web Server Enterprise < 6.3.7 and OpenLiteSpeed < 1.9.3 vulnerable to CVE-2026-163990 / GHSA-g2wg-f9qp-q764 lscgid LS_STDERR_LOG root privilege escalation across container images, .htaccess/vhost rewrite overrides, and live /usr/local/lsws installs (host-litespeed-lscgid-lpe-cve2026).
+- Detects Image::ExifTool 13.20..< 13.68 (CVE-2026-151084 CVSS 9.8 Perl metadata eval RCE) and 13.0..< 13.54 (CVE-2026-7580 GM.pm injection) across cpanfile/Makefile.PL/Dockerfiles and Linux hosts, honoring Debian DSA-6744-1 13.25+dfsg-1+deb13u1 (perl-exiftool-rce-cve2026).
+
+### ONLYOFFICE Docs, Dolibarr ERP, NocoBase, fastavro & Apache Kyuubi (+5 Rules)
+
+- Detects ONLYOFFICE Document Server (onlyoffice/documentserver < 10.0.0) path traversal arbitrary file write (CVE-2026-97727 / GHSA-qjgm-chg5-jh2v CVSS 8.6 -> 10.0.0+, onlyoffice-docserver-traversal-cve2026) and Dolibarr ERP CRM 8.0.0..24.0.4 unauthenticated LDAP empty-password auth bypass (CVE-2026-163740 / GHSA-p8q6-wvc4-q7xm CVSS 9.8 -> 24.0.5+, php-dolibarr-ldap-bypass-cve2026).
+- Detects NocoBase / @nocobase/database < 2.2.59 Repository targetCollection admin escalation (CVE-2026-163905 / GHSA-w4fp-8fph-xqfr CVSS 9.8 -> 2.2.59+, npm-nocobase-authz-cve2026), Python fastavro < 1.16.0 read_array() memory exhaustion DoS (CVE-2026-163770 -> 1.16.0+, py-fastavro-dos-cve2026), and Apache Kyuubi 1.6.0..1.12.0 Hive JDBC RCE & LDAP auth bypass (CVE-2026-102617 / CVE-2026-86266 -> 1.12.1+, java-apache-kyuubi-rce-cve2026).
+
+### Supply Chain & WordPress (+1 Rule + 4 WP Plugins)
+
+- Detects ProjectDiscovery nuclei-templates v10.5.6 / code/probes/ oast.pro CI token-stealing compromise and unpinned projectdiscovery/nuclei-action workflows alongside 7 Jan 1–2 GitHub Critical Malware Advisories (amazon-payment-services@0.0.2 GHSA-wrw6-6gfp-69c6, @gpzhang2001/sharpkit-tools-*@0.4.0, voidx-helper GHSA-q29r-8qfc-7xgx, cryptonia GHSA-6xp9-h779-vrww/GHSA-rm9m-qgwq-m8jg, kryptonia GHSA-5x3p-5cg6-hx63, supply-jan2027-nuclei-malware-wave2).
+- Adds 4 Jan 1–2, 2027 WordPress plugins to wp-plugin-vulnerable: Contest Gallery < 35.0.3 (CVE-2026-160013 CVSS 9.9 RCE), WPFunnels < 3.13.16 (CVE-2026-159974 CVSS 7.7 arbitrary file deletion), All-in-One Video Gallery < 5.5.0 (CVE-2026-162597 HTTP DoS), and RepairBuddy < 4.1248 (CVE-2026-162599 Stored XSS).
+
+---
+
 ## [v2.45.0] - 2027-01-01 (Pro + Community MIT)
 
 **Jan 1, 2027 Threat DB Update & Hot-Loop Performance Pack (971 Pro Rules, 63 Autofixes, 37 Recipes, +2 WP Plugins)**
